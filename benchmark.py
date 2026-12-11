@@ -10,6 +10,7 @@ import torch
 from huggingface_hub import snapshot_download
 from speculative_encoding.api import SpeculativeEncoder
 from speculative_encoding.models import CATALOG
+from challenge import make_one_letter_cases
 from corpus import make_cases, QUESTION
 
 SOURCE, TARGET = "ministral3-8b", "qwen3-14b"
@@ -56,6 +57,7 @@ def main():
     parser.add_argument("--pairs", type=int, required=True, help="pairs per boundary group (4 documents per pair count)")
     parser.add_argument("--seed",type=int,required=True)
     parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--suite", choices=("pilot", "one-letter"), default="pilot")
     args=parser.parse_args()
     if args.pairs<1: parser.error("positive --pairs required")
     torch.manual_seed(args.seed)
@@ -64,6 +66,8 @@ def main():
     config={"source":SOURCE,"target":TARGET,"base_revisions":{key:CATALOG[key].revision for key in (SOURCE,TARGET)},
             "translator_revision":REV,"seed":args.seed,"pairs_per_group":args.pairs,"question":QUESTION,
             "device":torch.cuda.get_device_name(),"torch":str(torch.__version__),"level":0}
+    if args.suite != "pilot":
+        config["suite"] = args.suite
     config_path=args.out/"config.json"
     if config_path.exists() and json.loads(config_path.read_text())!=config:
         raise RuntimeError("Run directory belongs to a different configuration.")
@@ -76,7 +80,11 @@ def main():
     folder=Path(snapshot_download("RampPublic/speculative-encoding",revision=REV,local_files_only=True))/"translator"
     print("Loading frozen source, target and translator",flush=True)
     enc=SpeculativeEncoder.from_pretrained(folder,source=SOURCE,target=TARGET,device="cuda",level=0)
-    cases=make_cases(enc.source_tokenizer,enc.target_tokenizer,args.pairs,args.seed)
+    generate = make_one_letter_cases if args.suite == "one-letter" else make_cases
+    cases = generate(enc.source_tokenizer, enc.target_tokenizer, args.pairs, args.seed)
+    if done and done == {case["case"] for case in cases}:
+        print("COMPLETE", json.dumps(summary(rows, 0, 0)["groups"]["all"]), flush=True)
+        return
     print(f"Dataset ready: {len(cases)} documents; {len(done)} already saved",flush=True)
     q=enc.question(QUESTION,metric="free",max_tokens=24,sampling={"temperature":0.0,"seed":args.seed})
     with log.open("a", buffering=1) as sink, torch.inference_mode():
