@@ -9,3 +9,5 @@ The strict causal variant uses the most recent source token that has finished by
 Compare native prefill, the expanded key-corrected mapper without the new path, and both variants on 64 new cases per direction (16 layouts, both groups and swap versions). Evaluate the same 20 QA articles used in the coverage experiment for a task trade-off. Primary endpoint: strict exact copying for the causal lexical path versus the expanded mapper. Report both directions, both lexical variants, first-ID extraction and QA F1. No fitting on these outputs.
 
 Also score the original shipped key-corrected mapper on the same fresh cases as a secondary reference. This permits a direct comparison to the previous release.
+
+Before the first lexical outcomes, fix a further replication at seed 38053: score all five frozen arms on 64 independently generated ID cases in each direction. Compare the same maps without any further fitting.

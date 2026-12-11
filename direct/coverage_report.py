@@ -18,14 +18,14 @@ def read_rows(path):
     return [json.loads(line) for line in path.read_text().splitlines() if line]
 
 
-def summarize(path):
+def summarize(path, ids_only=False):
     rows = read_rows(path)
     ids = [r for r in rows if r["domain"] == "identifier"]
     qa = [r for r in rows if r["domain"] == "squad"]
     expected = {(p, g, v) for p in range(16) for g in ("aligned", "mismatched") for v in range(2)}
     if len(ids) != 64 or {(r["pair"], r["group"], r["version"]) for r in ids} != expected:
         raise ValueError("Incomplete identifier cohort")
-    if len(qa) != 20 or len({r["article"] for r in qa}) != 20:
+    if len(qa) != (0 if ids_only else 20) or len({r["article"] for r in qa}) != len(qa):
         raise ValueError("Incomplete QA cohort")
     result = {}
     lexical = "causal" in ids[0]
@@ -55,7 +55,7 @@ def summarize(path):
             aligned=sum(r[arm]["strict"] for r in ids if r["group"] == "aligned"),
             mismatched=sum(r[arm]["strict"] for r in ids if r["group"] == "mismatched"),
             qa_em=sum(r[arm]["em"] for r in qa),
-            qa_f1=100 * mean(r[arm]["f1"] for r in qa),
+            qa_f1=100 * mean(r[arm]["f1"] for r in qa) if qa else None,
         )
     comparisons = (
         (
@@ -71,7 +71,7 @@ def summarize(path):
     for a, b in comparisons:
         result[a + "_vs_" + b] = {
             "strict": paired(ids, "strict", "pair", a, b),
-            "qa_f1": paired(qa, "f1", "article", a, b),
+            "qa_f1": paired(qa, "f1", "article", a, b) if qa else None,
         }
     return result
 
@@ -79,4 +79,6 @@ def summarize(path):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("rows", type=Path, help="Case directory or release JSONL file")
-    print(json.dumps(summarize(p.parse_args().rows), indent=2))
+    p.add_argument("--ids-only", action="store_true")
+    args = p.parse_args()
+    print(json.dumps(summarize(args.rows, args.ids_only), indent=2))

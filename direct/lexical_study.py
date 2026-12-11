@@ -83,20 +83,34 @@ def main():
         help="Shipped correction bundle; defaults to the direction-specific release under results/",
     )
     p.add_argument("--reference", type=Path, required=True)
+    p.add_argument(
+        "--frozen-from",
+        type=Path,
+        help="Run the prespecified ID-only replication using completed fits",
+    )
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
     gpu_idle_for_us()
     pair = ModelPair(args.direction)
     baseline = load_adapter(args.reference, pair)
     docs, weights, previous = dataset(pair)
+    seed = 38053 if args.frozen_from else 29009
     tasks = [
         dict(r, domain="identifier", question=QUESTION, refs=[r["answer"]])
-        for r in make_one_letter_cases(pair.st, pair.tt, 16, 29009)
+        for r in make_one_letter_cases(pair.st, pair.tt, 16, seed)
     ]
     new_ids = {v for r in tasks for v in ID.findall(r["document"])}
     assert not new_ids & {v for doc in docs for v in ID.findall(doc)}
     assert not new_ids & {v for r in previous for v in ID.findall(r["document"])}
-    tasks += [r for r in previous if r["domain"] == "squad"]
+    if args.frozen_from:
+        old_ids = {
+            v
+            for r in make_one_letter_cases(pair.st, pair.tt, 16, 29009)
+            for v in ID.findall(r["document"])
+        }
+        assert not new_ids & old_ids
+    else:
+        tasks += [r for r in previous if r["domain"] == "squad"]
     out = args.out
     rows = out / "rows"
     rows.mkdir(parents=True, exist_ok=True)
@@ -104,13 +118,14 @@ def main():
         direction=args.direction,
         source=pair.src_name,
         target=pair.dst_name,
-        seed=29009,
+        seed=seed,
         calibration_ids=3600,
     )
     if (out / "config.json").exists() and json.loads((out / "config.json").read_text()) != config:
         raise ValueError("Mismatched run directory")
     write_json(out / "config.json", config)
-    if not all((out / (m + ".pt")).exists() for m in MODES):
+    fit_folder = args.frozen_from or out
+    if not args.frozen_from and not all((out / (m + ".pt")).exists() for m in MODES):
         fit_maps(pair, baseline, docs, weights, out)
     shipped_path = args.shipped or Path(f"results/recolor-{args.direction}/corrections.pt")
     shipped = torch.load(shipped_path, map_location="cuda", weights_only=True)["keys"]
@@ -120,7 +135,7 @@ def main():
         "native": None,
         "shipped": shipped,
         "baseline": baseline,
-        **{m: load_adapter(out / (m + ".pt"), pair) for m in MODES},
+        **{m: load_adapter(fit_folder / (m + ".pt"), pair) for m in MODES},
     }
     for row in tasks:
         path = rows / (row["case"] + ".json")
