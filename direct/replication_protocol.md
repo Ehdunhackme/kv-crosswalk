@@ -1,0 +1,3 @@
+# Final replication
+
+The forward key correction improved exact copying on seed 6101. Freeze the original learned map and the key-corrected map. Without fitting anything further, repeat the comparison in both directions on 64 new cases (seed 8107, 16 layouts, both swap versions and tokenizer groups). The primary replication endpoint is the change in strict copying, paired by layout. Record native prefill as a control. Check the same 20 SQuAD articles from the main study for a possible task trade-off. This is a repeat measurement on the original QA sample, not an independent QA replication. This closes the pilot.
