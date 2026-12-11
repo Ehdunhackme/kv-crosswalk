@@ -37,6 +37,10 @@ def pool_overlap(x, rows):
                                          mode='sum') for stream in x])
 
 
+def join_streams(x):
+    return torch.cat((x[0], x[1]), dim=-1)[None].expand(2, -1, -1)
+
+
 def local_features(model, ids):
     layer = model.layers[0]
     hidden = layer.input_layernorm(model.decoder.embed_tokens(ids))
@@ -75,7 +79,8 @@ def features(runner, cache, source_spans, target_spans, layer):
             raw = torch.cat((keys, values), dim=0).flatten(2)
             pool = pool_overlap if runner.meta.get('alignment', 'group') == 'overlap' else pool_groups
             cache._identity_source_features[source_layer] = pool(raw, cache._identity_rows)
-        parts.append(cache._identity_source_features[source_layer])
+        part = cache._identity_source_features[source_layer]
+        parts.append(join_streams(part) if runner.meta.get('joint_kv') == 'true' else part)
     if runner.meta.get('token_identity') == 'receiver_first_layer':
         parts.append(cache._identity_local)
     return torch.cat(parts, dim=-1)

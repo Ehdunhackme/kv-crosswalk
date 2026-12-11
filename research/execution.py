@@ -18,7 +18,7 @@ class ExecutionTransfer(FastTransfer):
         return cache, spans
 
     def features(self, cache, source_spans, target_spans, layer, method=None):
-        if self.meta.get('alignment') == 'overlap' or self.meta.get('token_identity'):
+        if self.meta.get('alignment') == 'overlap' or self.meta.get('token_identity') or self.meta.get('joint_kv') == 'true':
             if method is not None:
                 raise ValueError('A token-feature adapter uses its fitted alignment')
             from research.token_features import features

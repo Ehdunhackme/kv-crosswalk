@@ -3,7 +3,7 @@ import unittest
 import torch
 
 from research.runtime import group_rows, pool_groups, tokenize
-from research.token_features import overlap_rows, pool_overlap
+from research.token_features import overlap_rows, pool_overlap, join_streams
 
 
 class Offsets:
@@ -51,6 +51,13 @@ class AlignmentTests(unittest.TestCase):
         rows = (torch.tensor(indices), torch.tensor(weights), torch.tensor(offsets))
         actual = pool_overlap(torch.tensor([[[2.0], [4.0], [9.0]]]), rows)
         torch.testing.assert_close(actual, torch.tensor([[[3.0], [9.0]]]))
+
+    def test_both_outputs_can_read_both_source_streams(self):
+        raw = torch.tensor([[[1., 2.], [3., 4.]], [[5., 6.], [7., 8.]]])
+        actual = join_streams(raw)
+        expected = torch.tensor([[1., 2., 5., 6.], [3., 4., 7., 8.]])
+        torch.testing.assert_close(actual[0], expected)
+        torch.testing.assert_close(actual[1], expected)
 
 
 if __name__ == '__main__':

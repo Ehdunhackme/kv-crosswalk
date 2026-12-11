@@ -34,7 +34,7 @@ def balanced(rows):
 
 
 def initialize(runner, rows, path, count, support, normalization='pre_norm', alignment='group', token_identity=False,
-               calibration_copy_every=0):
+               calibration_copy_every=0, joint_kv=False):
     if path.exists():
         runner.adapter(path)
         return
@@ -54,6 +54,8 @@ def initialize(runner, rows, path, count, support, normalization='pre_norm', ali
         runner.meta['alignment'] = alignment
     if token_identity:
         runner.meta['token_identity'] = 'receiver_first_layer'
+    if joint_kv:
+        runner.meta['joint_kv'] = 'true'
     runner.weights = dict(layer_support=torch.tensor(mapping, device=device),
                           theta=torch.zeros(layers * 2, 6, device=device), header=runner.header)
     stats = []
@@ -180,6 +182,7 @@ def main():
     parser.add_argument('--normalization', choices=('receiver', 'pre_norm'), default='pre_norm')
     parser.add_argument('--alignment', choices=('group', 'overlap'), default='group')
     parser.add_argument('--token-identity', action='store_true')
+    parser.add_argument('--joint-kv', action='store_true')
     parser.add_argument('--copy-every', type=int, default=0,
                         help='Replace every Nth training document with a generated identifier task')
     parser.add_argument('--dev-copy-every', type=int, default=0)
@@ -205,10 +208,10 @@ def main():
     train, dev = balanced(train), balanced(dev)[:args.dev_cases]
     gpu_idle_for_us()
     with torch.no_grad():
-        factory = ExecutionTransfer if args.alignment != 'group' or args.token_identity else Transfer
+        factory = ExecutionTransfer if args.alignment != 'group' or args.token_identity or args.joint_kv else Transfer
         runner = factory(args.direction)
         initialize(runner, train, out / 'ridge.safetensors', args.calibration, args.support,
-                   args.normalization, args.alignment, args.token_identity, args.calibration_copy_every)
+                   args.normalization, args.alignment, args.token_identity, args.calibration_copy_every, args.joint_kv)
     w = runner.weights['w']
     a = torch.nn.Parameter(torch.randn(w.shape[0], w.shape[1], args.rank, device=w.device) / math.sqrt(w.shape[1]))
     b = torch.nn.Parameter(torch.zeros(w.shape[0], args.rank, w.shape[2], device=w.device))

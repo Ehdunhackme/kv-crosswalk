@@ -17,20 +17,26 @@ def main():
     child = None
 
     def stop(signum, frame):
-        if child is not None and child.poll() is None:
-            os.killpg(child.pid, signal.SIGTERM)
-            child.wait()
         raise SystemExit(128 + signum)
 
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
-    while True:
-        child = subprocess.Popen(command, start_new_session=True)
-        code = child.wait()
-        if code == 75:
-            print('SLICE SAVED; rejoining the experiment queue', flush=True)
-            continue
-        raise SystemExit(code)
+    try:
+        while True:
+            child = subprocess.Popen(command, start_new_session=True)
+            code = child.wait()
+            if code == 75:
+                print('SLICE SAVED; rejoining the experiment queue', flush=True)
+                continue
+            raise SystemExit(code)
+    finally:
+        # Wait outside the signal handler: Popen.wait may already hold its lock.
+        if child is not None and child.poll() is None:
+            try:
+                os.killpg(child.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            child.wait()
 
 
 if __name__ == '__main__':
