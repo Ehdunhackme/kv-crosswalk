@@ -24,6 +24,18 @@ The intersection of source and receiver token-end boundaries divides the documen
 
 This follows the shared-boundary idea in KV-Lingo, with target-row averaging in this implementation. Within a group, a source state can include bytes beyond the end of a particular receiver token. That is permitted by this complete-prefix protocol: all document bytes are available before any question or answer tokens. It must not be described as a causal streaming translator.
 
+### An information limit of this pooling rule
+
+If two receiver rows get the same aligned feature vector, a deterministic tokenwise mapper produces the same unrotated key and value predictions for both. Extra source layers or a larger tokenwise network cannot distinguish those rows without another input. Receiver RoPE distinguishes key positions, but it does not separate their identical value predictions.
+
+For a group with native value vectors $v_1,\ldots,v_m$, any shared value prediction $y$ therefore has the squared-error lower bound
+
+$$\sum_{j=1}^{m}\lVert v_j-y\rVert^2 \;\geq\; \sum_{j=1}^{m}\lVert v_j-\bar v\rVert^2.$$
+
+Equality occurs at the group mean $\bar v$. The bound concerns cache reconstruction, not answer accuracy. It explains why adding parameters alone cannot recover distinctions erased by this alignment.
+
+Byte-overlap weights distinguish more receiver rows, but one source token covering several receiver tokens can still give identical inputs. The token-identity experiment appends receiver-local first-layer projections to address that remaining ambiguity. It still needs contextual source states to model context-dependent changes in deeper layers; this must be checked with an identity-only ablation if the experiment succeeds.
+
 ## Projection and normalization
 
 For receiver layer `l`, the mapper concatenates aligned states from three neighboring source layers around the same relative depth. Separate affine maps translate keys and values. The source and receiver have independent layer counts, KV-head layouts, token counts and header lengths.

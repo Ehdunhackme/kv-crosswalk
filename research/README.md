@@ -27,7 +27,7 @@ Mean continuation KL on 32 fixed development cases. Lower is closer to the nativ
 
 The manifest includes **all 12,961 questions** across 10,606 documents. Unicode byte-fallback tokens retain their overlapping spans. Rotary positions are computed from the receiver configuration, removing the old export's 4,096-token table limit. Native cache reimport produced identical next-token logits on the longest document in each task, in both directions. Preparing the complete manifest does not mean model evaluation has finished.
 
-The data audit found zero overlapping full documents between training, development and these evaluation splits after Unicode normalization, case folding and whitespace normalization. This check does not cover partial passages or base-model pretraining.
+The full-document audit found zero duplicates across fitting, development and evaluation after Unicode normalization, case folding and whitespace normalization. A stricter passage scan found 34 evaluation documents sharing at least 32 normalized words with fitting or development data. Five QuALITY documents matched publisher/transcriber notices. The complete benchmark retains every question, and the subgroup report also separates examples without these phrase matches. Neither audit covers paraphrases or base-model pretraining.
 
 ## Work record
 

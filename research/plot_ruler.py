@@ -69,7 +69,7 @@ def main():
     draw(data, args.out, differences=True)
     (args.out / 'ruler-provenance.json').write_text(json.dumps(dict(summary=str(args.summary),
         sha256=sha256(args.summary.read_bytes()).hexdigest(), generator='python -m research.plot_ruler',
-        note='128 questions per task/length; task-specific generations; confidence intervals in the source summary; independently generated lengths.'), indent=2))
+        note='128 questions per task/length; 512-token chat generation budget; confidence intervals in the source summary; independently generated lengths.'), indent=2))
 
 
 if __name__ == '__main__':
