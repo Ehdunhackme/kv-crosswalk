@@ -144,7 +144,7 @@ def answer_logits(pair, cache, prefix_n, seq, question_n):
     return pair.dst.logits(hidden[question_n - 1 :]).float()
 
 
-def train(pair, base, rows, out):
+def train(pair, base, rows, out, *, peak_lr=0.0007, end_lr=0.0002, negative_weight=0.0):
     w, b = base["maps"]["learned"]
     rank = 16
     with torch.no_grad():
@@ -165,7 +165,7 @@ def train(pair, base, rows, out):
         torch.randn(w.shape[0], w.shape[1], rank, device=w.device) / math.sqrt(w.shape[1])
     )
     z = torch.nn.Parameter(torch.zeros(w.shape[0], rank, w.shape[2], device=w.device))
-    opt = torch.optim.Adam([a, z], lr=0.0007)
+    opt = torch.optim.Adam([a, z], lr=peak_lr)
     progress = out / "training.pt"
     start = 0
     if progress.exists():
@@ -204,9 +204,10 @@ def train(pair, base, rows, out):
             )
             del native, x
         rate = (
-            0.0007 * (i + 1) / 16
+            peak_lr * (i + 1) / 16
             if i < 16
-            else 0.0002 + 0.0005 * (1 + math.cos(math.pi * (i - 16) / (len(rows) - 17))) / 2
+            else end_lr
+            + (peak_lr - end_lr) * (1 + math.cos(math.pi * (i - 16) / (len(rows) - 17))) / 2
         )
         opt.param_groups[0]["lr"] = rate
         adjusted = initial + ((feat * x_scale) @ a @ z) * y_scale
@@ -216,6 +217,21 @@ def train(pair, base, rows, out):
         )
         ce = F.cross_entropy(student, labels)
         loss = 0.75 * ce - 0.25 * (teacher * student.log_softmax(-1)).sum(-1).mean()
+        if negative_weight and r.get("negatives"):
+            penalties = []
+            gold_tokens = target + [pair.tt.eos_token_id]
+            for negative in r["negatives"]:
+                other = pair.tt.encode(negative, add_special_tokens=False) + [pair.tt.eos_token_id]
+                divergence = next(
+                    (j for j, (g, h) in enumerate(zip(gold_tokens, other)) if g != h), None
+                )
+                if divergence is not None:
+                    scores = student[divergence]
+                    penalties.append(
+                        F.softplus(1 + scores[other[divergence]] - scores[gold_tokens[divergence]])
+                    )
+            if penalties:
+                loss = loss + negative_weight * torch.stack(penalties).mean()
         opt.zero_grad()
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_([a, z], 1.0, error_if_nonfinite=True)

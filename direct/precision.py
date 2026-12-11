@@ -64,10 +64,11 @@ def records_for_fit():
     return rows
 
 
-def new_passages():
+def new_passages(seed=132097, exclude=()):
     seen = {r["document"] for r in squad("dev", 40) + fresh_qa()}
+    seen.update(exclude)
     titles = {r["article"] for r in squad("dev", 48)[24:]}
-    rng = random.Random(132097)
+    rng = random.Random(seed)
     rows = []
     payload = json.loads(Path(".cache/squad/dev-v1.1.json").read_bytes())
     for article in payload["data"]:
@@ -104,12 +105,12 @@ def new_passages():
     return rows
 
 
-def cases(pair):
+def cases(pair, seeds=(91081, 102101, 121021), qa_seed=132097, exclude=()):
     rows, used = [], set()
     for name, seed, count in (
-        ("first", 91081, 32),
-        ("repeat", 102101, 32),
-        ("new_format", 121021, 8),
+        ("first", seeds[0], 32),
+        ("repeat", seeds[1], 32),
+        ("new_format", seeds[2], 8),
     ):
         batch = make_one_letter_cases(pair.st, pair.tt, count, seed)
         values = {v for r in batch for v in ID.findall(r["document"])}
@@ -132,7 +133,7 @@ def cases(pair):
                     question=QUESTION.replace("North", r["decoy_depot"]),
                 )
             rows.append(row)
-    return rows + new_passages()
+    return rows + new_passages(qa_seed, exclude)
 
 
 def main():
