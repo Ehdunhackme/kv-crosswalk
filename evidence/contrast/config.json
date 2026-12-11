@@ -1,0 +1,11 @@
+{
+  "source": "ministral3-8b",
+  "target": "qwen3-14b",
+  "seed": 140051,
+  "training_examples": 1024,
+  "preceding_updates": 1280,
+  "lexical_mode": "cover",
+  "rank": 16,
+  "negative_weight": 0.25,
+  "evaluation_cases": 312
+}
