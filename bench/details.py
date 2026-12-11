@@ -52,7 +52,7 @@ def build(folder):
         )
     lines += [
         "",
-        "BoolQ uses the supplied passage. HotpotQA includes titles and all distractor paragraphs. QuALITY preserves the story and presents its four choices in the question suffix. Qasper preserves the full paper context provided by LongBench. All arms receive task-equivalent instructions using their own tokenizer and chat layout. The Qwen question-only control gets the same question with an empty document. These are subset scores under project prompts.",
+        "BoolQ uses the supplied passage. HotpotQA includes titles and all distractor paragraphs. QuALITY preserves the story and presents its four choices in the question suffix. Qasper preserves the full paper context provided by LongBench. All arms receive task-equivalent instructions using their own tokenizer and chat layout. The Qwen question-only control gets the same question with an empty document. These are subset scores under project prompts. Across the 339 distinct public documents, no full document matched any of the 2,944 adapter-training texts, including after case and whitespace normalization. This check covers the adapter training data. [Overlap audit](evidence/public-bench/overlap.json)",
         "",
         "## Answer quality",
         "",

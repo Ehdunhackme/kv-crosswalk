@@ -130,3 +130,5 @@ To regenerate the inputs and run the GPU benchmark, prepare the pinned models as
     bin/public-bench plot
 
 The data-preparation step checks both tokenizers' offsets. The runner checks the adapter hash and refuses to combine differing run configurations. The GPU benchmark writes one result per item and can resume in its original output folder. The timing suite rewarms each length. Run `python -m bench.report --audit` to verify the packaged scores again. The benchmark methods, sample exclusions and latency boundaries are in [BENCHMARKS.md](BENCHMARKS.md).
+
+To repeat the full-document overlap check against the adapter’s calibration and training examples after reconstructing the evaluation inputs, run `HF_HUB_OFFLINE=1 python -m bench.overlap` inside the prepared project environment.
