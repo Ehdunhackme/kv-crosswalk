@@ -94,4 +94,6 @@ RULER uses the pinned NVIDIA generators with 128 examples per task/length, share
 
 The final chat-protocol RULER runs allow **512 generated tokens for every arm**. The original 30-token variable-tracing budget cut both native models off during their answer introductions in the separate development run. `python -m research.ruler_budget --source .cache/research-v2/ruler/manifest.jsonl --out .cache/research-v2/ruler/manifest.jsonl` preserves the original manifest and changes only `max_tokens`. Its provenance file records both hashes. This adjustment precedes the full RULER evaluation; the original-budget development outputs remain available.
 
+The passage audit also covers the complete RULER manifest. It flags 25 of 4,992 generated documents, all in the QA tasks, for passages of at least 32 normalized words shared with fitting data. The final report keeps all cases and adds a passage-match sensitivity analysis; a different synthetic seed alone does not establish absence of shared text.
+
 The pinned QA generator could loop forever when its document-count decrement crossed below the number of required evidence documents. [The recorded patch](patches/ruler-qa-minimum.patch) preserves that minimum and raises an explicit error if the evidence itself cannot fit. It does not discard questions or trim their evidence.

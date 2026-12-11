@@ -1,5 +1,6 @@
 """Find exact normalized-word passages shared with fitting or development data."""
 
+import argparse
 from collections import Counter, defaultdict
 from hashlib import sha256
 import json
@@ -20,7 +21,11 @@ def fingerprint(tokens):
 
 def main():
     root = Path('.cache/research-v2')
-    paths = [root / name for name in ('train.jsonl', 'dev.jsonl', 'full-manifest.jsonl')]
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--manifest', type=Path, default=root / 'full-manifest.jsonl')
+    parser.add_argument('--out', type=Path, default=root / 'passage-overlap.json')
+    args = parser.parse_args()
+    paths = [root / 'train.jsonl', root / 'dev.jsonl', args.manifest]
     source, index = [], defaultdict(list)
     seen = set()
     for path, split in zip(paths[:2], ('train', 'development')):
@@ -79,7 +84,7 @@ def main():
         counts[f'{row["task"]}/questions'] += 1
         for role in checked[row['docid']]:
             counts[f'{row["task"]}/{role}_shared_questions'] += 1
-    write_json(root / 'passage-overlap.json', dict(
+    write_json(args.out, dict(
         inputs={str(path): sha256(path.read_bytes()).hexdigest() for path in paths},
         method='Exact matches of at least 32 NFKC/casefolded word tokens; 16-word source anchors every 16 positions; every evaluation offset checked; hash hits verified by token equality.',
         limitations='Shared wording may be boilerplate. This is a diagnostic, not an automatic leakage label. Shorter matches, paraphrases and model pretraining are not covered.',
