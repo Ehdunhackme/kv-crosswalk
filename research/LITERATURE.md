@@ -2,6 +2,8 @@
 
 Reviewed on 12 December 2026. The source manifest records the retrieved full text, title, URL and content hash for 35 papers. The notes below identify the method or evaluation detail that affects this project. Conference status and results belong to the cited work. Direct transfer studies receive the most implementation attention.
 
+[Public implementation references](ENGINEERING_REFERENCES.md) cover OneTriangle's client SDK and a separate community implementation. They are tracked separately from the paper count.
+
 The CacheBridge notes refer to [version 2](https://arxiv.org/html/2609.00891v2), whose method differs from the first version. Versioned URLs recovered from the saved full text are included in the source manifest. The review discussions may concern a different submission revision, so their claims are kept separate from our measurements.
 
 ## Cross-model transfer and cache repair

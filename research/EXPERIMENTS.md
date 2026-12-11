@@ -19,6 +19,8 @@ The first timing probe used four measured documents at each of 4k and 16k receiv
 
 The next control crosses two prefill settings, 1,024-token chunks and one full pass, with PyTorch's `highest` and `high` FP32 matrix-multiplication settings. It compares generated answers on 64 development examples and next-token distributions on the longest document in each public task. The latter test uses documents and prompts to check numerical stability, without selecting parameters from benchmark answer scores. Final quality and latency must use the same selected execution settings.
 
+The completed forward control kept QA F1 at 81.4 in all four settings. Full-pass source prefill with `high` precision changed one choice answer, lowering accuracy from 78.1% to 75.0% on 32 cases. It is not numerically identical. In the four-document timing probe, median full-request transfer time fell from 414 to 333 ms at 4k and from 1,642 to 1,151 ms at 16k. Native receiver medians were 263 and 1,093 ms in the faster run. This is an implementation improvement, but total transfer still lost to native prefill. Cached-source handoff medians were 143 and 476 ms; those exclude source prefill and network transport.
+
 ## Exact-token retrieval
 
 The separate synthetic development set revealed zero exact retrieval on its first completed 4k UUID tasks for the plain mapper. Native controls are evaluated on the same examples. The complete set has a different seed from the final RULER benchmark and excludes its public QA corpora.
@@ -37,6 +39,12 @@ The `identity-overlap-pilot` combines these changes in a 128-update development 
 Receiver token features are not free or obtainable from a stock sender cache alone. A portable implementation needs a receiver-derived token lookup table, whose storage, lookup time and provenance must be reported. This remains a pair-specific adapter.
 
 A training-only generated-copy curriculum is implemented as a further option, disabled in the initial identity pilot. It generates registries of random codes from its own seed, preserves the queried entry, and varies length and evidence position. It does not read RULER examples. The purpose is to test whether continuation distillation needs explicit copying examples; it must be checked for regressions on natural QA.
+
+The 128-update identity/overlap fit completed. On the same first 32 natural-development questions, QA F1 rose from 54.0 after ridge fitting to 56.9 after distillation, and choice accuracy rose from 62.5% to 68.8%. Its copying check is pending. Its smaller optimization budget prevents a clean comparison against the 384-update plain adapter.
+
+The next matched pilots use 128 calibration documents and 128 updates, replacing one of four training examples with a generated copying task. They compare ordinary grouped features, joint source K/V features, and overlap features with receiver token identity. The joint variant gives each output stream both source keys and values. It increases parameter count and is motivated by the public implementation references in [ENGINEERING_REFERENCES.md](ENGINEERING_REFERENCES.md). These are candidates, not demonstrated improvements.
+
+An oracle development diagnostic replaces all mapped keys, or all mapped values, with native receiver states. It needs full receiver prefill and therefore cannot demonstrate a deployable speedup. Its purpose is to determine which part of the cache destroys exact retrieval before adding further model capacity.
 
 ## Final evaluation conditions
 
