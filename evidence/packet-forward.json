@@ -1,0 +1,27 @@
+{
+  "case": "000-aligned-0",
+  "expected": "NHZ-KOT-34",
+  "study_output": "VRG-TOY-78",
+  "max_cache_abs_diff": 0.0,
+  "bit_equal": true,
+  "receiver": {
+    "target": "qwen3-14b",
+    "text": "VRG-TOY-78",
+    "prefix_tokens": 99,
+    "question_tokens": 39,
+    "receiver_forward_lengths": [
+      39,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "packet_tensors": [
+      "kv"
+    ]
+  }
+}

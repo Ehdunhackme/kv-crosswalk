@@ -1,0 +1,50 @@
+{
+  "case": "000-aligned-0",
+  "expected": "NHZ-KOT-34",
+  "study_output": "NHS-KYL-78\n\n*(Correction: Based on your original list, the correct ID is:)*\n**NHS-KYL-",
+  "max_cache_abs_diff": 0.0,
+  "bit_equal": true,
+  "receiver": {
+    "target": "ministral3-8b",
+    "text": "NHS-KYL-78\n\n*(Correction: Based on your original list, the correct ID is:)*\n**NHS-KYL-",
+    "prefix_tokens": 104,
+    "question_tokens": 28,
+    "receiver_forward_lengths": [
+      28,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "packet_tensors": [
+      "kv"
+    ]
+  }
+}

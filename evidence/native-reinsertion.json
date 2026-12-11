@@ -1,0 +1,12 @@
+{
+  "case": "000-aligned-0",
+  "rotary_max_absolute_roundtrip_error": {
+    "ministral3-8b": 1.9073486328125e-06,
+    "qwen3-14b": 1.52587890625e-05
+  },
+  "separate_header_absolute_margin_difference": 0.250002384185791,
+  "separate_header_text": "FWX-KDS-04",
+  "native_text": "FWX-KDS-04",
+  "reinserted_text": "FWX-KDS-04",
+  "absolute_margin_difference": 0.0
+}

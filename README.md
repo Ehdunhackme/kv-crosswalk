@@ -1,37 +1,42 @@
-# kv-crosswalk
+# KV Crosswalk
 
-An exact-recall benchmark for a frozen cross-tokenizer cache translator. It asks whether a receiver can copy an identifier exactly when two tokenizers place different boundaries inside it. This experiment evaluates one supported transfer direction. Testing generalization to untrained pairs requires a separate experiment.
+A source-KV-only cache translator for models with different tokenizers. The sender builds a receiver-shaped key/value cache from its own model's cache and token offsets. A fresh receiver imports the packet and answers a question. The two measured directions are Ministral 3 8B → Qwen3 14B and Qwen3 14B → Ministral 3 8B.
 
-## Experiment
+**Correcting the mapped keys improved exact copying in the forward direction.** With frozen weights on a fresh set of 64 one-letter ID swaps, the original adapter copied 5/64 and the key-corrected adapter copied 22/64. Native Qwen copied 64/64. In reverse, the corresponding results were 0/64, 2/64 and 64/64. One model pair and short inputs limit the claim.
 
-The source is Ministral 3 8B. The target is Qwen3 14B. The released Ramp Labs / Base Labs translator consumes source hidden states, predicts target states and constructs a target KV cache. All weights stay frozen. The native control is the same target reading the full document itself.
+[Three-page research brief](kv-crosswalk-brief.pdf) · [Related work and method](RESEARCH.md) · [Reproduction](REPRODUCE.md) · [Checkpoint hashes](CHECKPOINTS.md)
 
-Each synthetic manifest lists six depots. Only the North depot’s ID changes between two versions of a manifest. Both models get the same question. IDs share one ASCII format, and the two boundary groups have the same templates, distractors and record positions. We measure the actual character offsets of the two tokenizers within the full document. The aligned group has identical internal boundaries. The mismatched group has at least one difference. IDs themselves differ between groups, so this is a comparison by mismatch, not a causal estimate of tokenization alone.
+## What changed the result?
 
-The primary score is whether the full stripped answer equals the reference, including capitalization and hyphens. A secondary score accepts surrounding prose if it contains exactly one well-formed ID and that ID is correct. A paired score requires correct responses to both versions of the fact. Per-case JSON includes the original document, expected answer, both model outputs and boundary offsets.
+A learned gate chooses among up to three source tokens whose text has finished by the end of the current receiver token. The gate improves neither direction's strict copying over a fixed gate in the original 32-case comparison. A diagnostic on a different seed found a more consequential intervention. Replacing native cache rows at both competing IDs restored 14/16 answers forward and 16/16 reverse. Replacing the same number of non-ID positions restored 0/16 in each direction. These repairs use the native receiver cache and serve as diagnostic controls.
 
-## Reproduce
+To build an intervention usable at inference, I fitted a per-head correction to match the mean and covariance of mapped keys to native keys on calibration data. I folded it into the existing affine projection. The mapping operation keeps the same parameter count and requires no native document prefill. The gate and baseline fit used 64 synthetic manifests and 64 passages from distinct SQuAD training articles. All language-model weights stayed frozen.
 
-Use a dedicated Linux CUDA node and a new directory at ~/kv-crosswalk. This setup uses a project-private Python environment and caches. The upstream translator and model snapshots are pinned. The evaluation uses the Hugging Face engine and eager translator. Package installation and weight download require network access. The benchmark itself can run offline.
+| Exact copies | Forward original | Forward corrected | Forward native | Reverse original | Reverse corrected | Reverse native |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First correction test, 32 cases | 3 | 18 | 32 | 0 | 0 | 32 |
+| Independent replication, 64 cases | 5 | 22 | 64 | 0 | 2 | 64 |
 
-    mkdir -p vendor logs results .cache bin
-    git clone https://github.com/b10-tv/speculative-encoding.git vendor/speculative-encoding
-    git -C vendor/speculative-encoding checkout 8521061a90e6607ee4faa3f07a8a47210ab1bc39
-    bash bin/setup
-    source env.sh
-    .venv/bin/python bin/fetch.py
-    ./bin/run --pairs 2 --seed 41 --out results/smoke
-    ./bin/run --pairs 40 --seed 73 --out results/pilot
+On the replication, the forward paired change was 26.6 percentage points (descriptive 95% layout-bootstrap interval 15.6 to 39.1). The reverse change was 3.1 points (0.0 to 9.4). Each direction used the same 16 layouts with both tokenizer groups and both swap versions.
 
-The smoke test contains eight documents. The main pilot contains 160 documents (40 pairs in each of two groups). Rerunning with the same arguments resumes from completed rows. A per-project file lock prevents duplicate benchmark jobs. The benchmark checks for other compute processes on GPU 0 before loading models and between documents. If it stops because the GPU is busy, resume after it is free.
+On 20 extractive questions from distinct SQuAD development articles, mean F1 changed from 27.4 to 45.7 forward and from 27.4 to 37.3 reverse. Native F1 was 90.2 and 89.0 respectively. These are the same QA questions across comparison stages. Raw outputs let you inspect the receiver's no-document baseline, partial answers and formatting errors.
 
-Read results/pilot/summary.json for live counts and cases.jsonl for individual outputs. The timer includes both control runs and benchmarking overhead. It is not a serving-speed measurement.
+## Try the artifacts
 
-## Sources
+To recompute the tables from the included predictions on a CPU:
 
-- [Released implementation](https://github.com/b10-tv/speculative-encoding)
-- [Translator weights](https://huggingface.co/RampPublic/speculative-encoding)
-- [Many-to-many research report](https://labs.ramp.com/research/speculative-encoding-many-to-many-cache-translation/)
-- [OneTriangle’s cross-family work](https://onetriangle.ai/blog/cross-family-cache-memory)
+    python -m direct.report evidence
 
-The benchmark source is MIT-licensed. The model weights and upstream implementation remain under their respective licenses.
+To run the sender and receiver using the supplied forward key-corrected checkpoint:
+
+    bash bin/prepare-direct
+    bin/kvx handoff pack --adapter forward-key-corrected.safetensors --document examples/manifest.txt --out manifest-cache.safetensors
+    bin/kvx handoff answer --cache manifest-cache.safetensors --question "What is the confirmation ID for the North depot? Reply with only the exact ID, preserving the case and hyphens."
+
+The audited example returned `MBF-CCT-63`. The receiver imported 101 prefix positions, processed the 39-token question suffix and continued one token at a time. The exported packet contained one KV tensor and model metadata. Independent forward and reverse packets matched their in-process reference tensors bit for bit. See the four packet traces in [evidence](evidence/).
+
+## Scope
+
+The pipeline uses the same implementation in both directions and fits separate maps. Both checkpoints expose eight KV heads of width 128. The measurements cover exact-offset ASCII text, short contexts and one unordered pair. Mapping timings are component measurements on one H100. Whole-request serving speed, production accuracy, generalization to other checkpoints and tokenizer-normalization edge cases require separate evaluation.
+
+[Research protocols and implementation](direct/) · [Raw predictions and controls](evidence/) · [Code license](LICENSE) · [Data and model attribution](DATA_LICENSE.md)

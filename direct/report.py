@@ -25,7 +25,7 @@ def paired(batch, metric, unit, first="learned", second="window"):
     clusters = defaultdict(list)
     for r in batch:
         clusters[r[unit]].append(float(r[first][metric]) - float(r[second][metric]))
-    values = [mean(v) for v in clusters.values()]
+    values = [mean(clusters[k]) for k in sorted(clusters)]
     rng = random.Random(3130)
     draws = sorted(mean(rng.choices(values, k=len(values))) for _ in range(5000))
     return {

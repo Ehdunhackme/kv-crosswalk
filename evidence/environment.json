@@ -1,0 +1,20 @@
+{
+  "python": "3.12.16",
+  "pytorch": "2.11.0+cu130",
+  "cuda_runtime": "13.0",
+  "packages": {
+    "transformers": "5.23.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.3.5",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "1.33.0"
+  },
+  "upstream_commit": "8521061a90e6607ee4faa3f07a8a47210ab1bc39",
+  "protocol_commits": {
+    "direct_pilot": "8bd4bdb",
+    "gate_comparison": "1e5f6a2",
+    "native_repairs": "b6246ee",
+    "moment_correction": "c3feb42",
+    "frozen_replication": "8b60059"
+  }
+}
