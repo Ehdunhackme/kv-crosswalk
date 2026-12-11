@@ -251,6 +251,50 @@ def latency(s, dest):
     save(f, dest / "first-token-latency.png")
 
 
+def format_check(s, dest):
+    f = plt.figure(figsize=(10.4, 5.7))
+    title(
+        f,
+        "What happens when Qwen must choose yes or no?",
+        "The same mapped cache and same 48 questions; only the answer-selection rule changes.",
+    )
+    ax = f.add_axes([0.10, 0.20, 0.84, 0.50])
+    free = [s["sweep"][str(n)]["transfer"]["score"] for n in LENGTHS]
+    ranked = [s["diagnostic"][str(n)]["transfer"]["score"] for n in LENGTHS]
+    valid = [100 * s["diagnostic"][str(n)]["transfer"]["valid_greedy_labels"] / 48 for n in LENGTHS]
+    styles = [
+        (free, COL["transfer"], "o", "-", "Free answer correct"),
+        (ranked, COL["target"], "s", "-", "Restricted choice correct"),
+        (valid, COL["source"], "^", "--", "Free answer starts with yes/no"),
+    ]
+    for values, color, mark, ls, label in styles:
+        ax.plot(LENGTHS, values, marker=mark, ls=ls, color=color, lw=2, ms=6, label=label)
+    handles, labels = ax.get_legend_handles_labels()
+    f.legend(
+        handles,
+        labels,
+        ncol=3,
+        bbox_to_anchor=(0.07, 0.815),
+        loc="center left",
+        frameon=False,
+        borderaxespad=0,
+        fontsize=10,
+    )
+    ax.axhline(50, lw=1, color="#889694", ls=":", zorder=0)
+    ax.set_ylim(-2, 103)
+    ax.set_ylabel("Share of questions (%)")
+    ax.set_yticks([0, 25, 50, 75, 100])
+    xlength(ax)
+    f.text(
+        0.07,
+        0.063,
+        "Dotted reference: 50% chance on this balanced set. The restricted decoder picks the more probable legal label.",
+        fontsize=9,
+        color="#52656B",
+    )
+    save(f, dest / "label-ranking.png")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--summary", type=Path, default=Path("evidence/public-bench/summary.json"))
@@ -259,7 +303,7 @@ def main():
     args.out.mkdir(exist_ok=True, parents=True)
     style()
     s = json.loads(args.summary.read_text())
-    for draw in (benchmark, lengths, latency):
+    for draw in (benchmark, lengths, latency, format_check):
         draw(s, args.out)
 
 

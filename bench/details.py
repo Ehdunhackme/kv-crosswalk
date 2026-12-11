@@ -118,6 +118,26 @@ def build(folder):
             )
             + " |"
         )
+    lines.extend(
+        [
+            "",
+            "### Free generation and restricted label selection",
+            "",
+            "| Qwen tokens | Mapped free accuracy | Mapped yes/no ranking | Free answers starting with yes/no |",
+            "| ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for n in LENGTHS:
+        a = s["diagnostic"][str(n)]["transfer"]
+        lines.append(
+            f"| {n:,} | {s['sweep'][str(n)]['transfer']['score']:.1f} | {a['score']:.1f} | {a['valid_greedy_labels']}/48 |"
+        )
+    lines.extend(
+        [
+            "",
+            "![Free answers, legal-label accuracy and format compliance](figures/label-ranking.png)",
+        ]
+    )
     d = s["paired_length_change"]["transfer"]
     lines += [
         "",

@@ -87,7 +87,7 @@ def main():
     args.out.mkdir(exist_ok=True, parents=True)
     rows = [json.loads(line) for line in (ROOT / "manifest.jsonl").read_text().splitlines()]
     for r in rows:
-        if r["task"] not in ("boolq", "quality"):
+        if r["task"] not in ("boolq", "quality", "sweep"):
             continue
         dest = args.out / (r["task"] + "-" + r["case"] + ".json")
         if dest.exists():
