@@ -3,6 +3,7 @@ import unittest
 import torch
 
 from research.runtime import group_rows, pool_groups, tokenize
+from research.token_features import overlap_rows, pool_overlap
 
 
 class Offsets:
@@ -36,6 +37,20 @@ class AlignmentTests(unittest.TestCase):
     def test_backward_offsets_fail(self):
         with self.assertRaises(ValueError):
             tokenize(Offsets([(1, 2), (0, 1)]), 'ab')
+
+    def test_overlap_preserves_distinct_receiver_rows(self):
+        source = [(0, 1), (1, 3), (3, 6)]
+        target = [(0, 2), (2, 3), (3, 6)]
+        indices, weights, offsets = overlap_rows(source, target)
+        rows = (torch.tensor(indices), torch.tensor(weights), torch.tensor(offsets))
+        actual = pool_overlap(torch.tensor([[[2.0], [4.0], [8.0]]]), rows)
+        torch.testing.assert_close(actual, torch.tensor([[[3.0], [4.0], [8.0]]]))
+
+    def test_overlap_retains_byte_fallback_multiplicity(self):
+        indices, weights, offsets = overlap_rows([(0, 2), (0, 2), (2, 3)], [(0, 2), (2, 3)])
+        rows = (torch.tensor(indices), torch.tensor(weights), torch.tensor(offsets))
+        actual = pool_overlap(torch.tensor([[[2.0], [4.0], [9.0]]]), rows)
+        torch.testing.assert_close(actual, torch.tensor([[[3.0], [9.0]]]))
 
 
 if __name__ == '__main__':

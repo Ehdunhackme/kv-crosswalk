@@ -7,7 +7,7 @@ import torch
 
 from bench.scoring import score
 from common import gpu_idle_for_us, write_json
-from research.runtime import Transfer
+from research.execution import ExecutionTransfer
 from research.train import balanced, example, prepare, loss_for
 
 
@@ -22,7 +22,7 @@ def main():
     out = folder / 'development'
     out.mkdir(exist_ok=True)
     dev = balanced([json.loads(line) for line in Path('.cache/research-v2/dev.jsonl').open()])[:32]
-    runner = Transfer(args.direction)
+    runner = ExecutionTransfer(args.direction)
     results = defaultdict(list)
     for name in ('ridge', 'best'):
         runner.adapter(folder / (name + '.safetensors'))

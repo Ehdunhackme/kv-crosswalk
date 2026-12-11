@@ -17,6 +17,7 @@ from common import gpu_idle_for_us, write_json
 from direct.handoff import save_packet
 from direct.pilot import Ridge, rope
 from research.runtime import Transfer, prefill, tokenize
+from research.execution import ExecutionTransfer
 
 
 def clip(text, tokenizer, limit):
@@ -32,7 +33,7 @@ def balanced(rows):
     return [pool[index % len(pool)] for index in range(max(len(short), len(long))) for pool in (short, long)]
 
 
-def initialize(runner, rows, path, count, support, normalization='pre_norm'):
+def initialize(runner, rows, path, count, support, normalization='pre_norm', alignment='group', token_identity=False):
     if path.exists():
         runner.adapter(path)
         return
@@ -48,6 +49,10 @@ def initialize(runner, rows, path, count, support, normalization='pre_norm'):
                        target=runner.target_name, method='group', key_normalization=normalization,
                        source_revision=CATALOG[runner.source_name].revision,
                        target_revision=CATALOG[runner.target_name].revision)
+    if alignment != 'group':
+        runner.meta['alignment'] = alignment
+    if token_identity:
+        runner.meta['token_identity'] = 'receiver_first_layer'
     runner.weights = dict(layer_support=torch.tensor(mapping, device=device),
                           theta=torch.zeros(layers * 2, 6, device=device), header=runner.header)
     stats = []
@@ -161,13 +166,18 @@ def main():
     parser.add_argument('--accumulate', type=int, default=4)
     parser.add_argument('--dev-cases', type=int, default=32)
     parser.add_argument('--normalization', choices=('receiver', 'pre_norm'), default='pre_norm')
+    parser.add_argument('--alignment', choices=('group', 'overlap'), default='group')
+    parser.add_argument('--token-identity', action='store_true')
+    parser.add_argument('--copy-every', type=int, default=0,
+                        help='Replace every Nth training document with a generated identifier task')
     args = parser.parse_args()
     torch.manual_seed(20261212)
     torch.set_float32_matmul_precision('high')
     out = Path('results/research-v2') / args.run / args.direction
     out.mkdir(exist_ok=True, parents=True)
     tracked = [Path(__file__), Path('research/runtime.py'), Path('.cache/research-v2/train.jsonl'),
-               Path('.cache/research-v2/dev.jsonl')]
+               Path('.cache/research-v2/dev.jsonl'), Path('research/execution.py'),
+               Path('research/fast_runtime.py'), Path('research/token_features.py'), Path('research/copy_curriculum.py')]
     hashes = {str(path): sha256(path.read_bytes()).hexdigest() for path in tracked}
     config = dict(vars(args), seed=20261212, torch=str(torch.__version__), gpu=torch.cuda.get_device_name(),
                   sha256=hashes)
@@ -181,8 +191,10 @@ def main():
     train, dev = balanced(train), balanced(dev)[:args.dev_cases]
     gpu_idle_for_us()
     with torch.no_grad():
-        runner = Transfer(args.direction)
-        initialize(runner, train, out / 'ridge.safetensors', args.calibration, args.support, args.normalization)
+        factory = ExecutionTransfer if args.alignment != 'group' or args.token_identity else Transfer
+        runner = factory(args.direction)
+        initialize(runner, train, out / 'ridge.safetensors', args.calibration, args.support,
+                   args.normalization, args.alignment, args.token_identity)
     w = runner.weights['w']
     a = torch.nn.Parameter(torch.randn(w.shape[0], w.shape[1], args.rank, device=w.device) / math.sqrt(w.shape[1]))
     b = torch.nn.Parameter(torch.zeros(w.shape[0], args.rank, w.shape[2], device=w.device))
@@ -215,7 +227,12 @@ def main():
         opt.zero_grad(set_to_none=True)
         values, lengths = [], []
         for micro in range(args.accumulate):
-            text, sequence, first = example(runner, train, step * args.accumulate + micro)
+            index = step * args.accumulate + micro
+            if args.copy_every and (index + 1) % args.copy_every == 0:
+                from research.copy_curriculum import example as copy_example
+                text, sequence, first = copy_example(runner, index)
+            else:
+                text, sequence, first = example(runner, train, index)
             prepared = prepare(runner, text, sequence, first)
             loss = loss_for(runner, prepared, a, b, first) / args.accumulate
             loss.backward()

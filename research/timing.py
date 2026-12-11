@@ -81,7 +81,8 @@ def measure(runner, row, arms):
             del prefix
             # A handoff starts with source states, without previously aligned features.
             cache = captured['cache']
-            for name in ('_crosswalk_features', '_crosswalk_groups', '_crosswalk_target_spans'):
+            for name in ('_crosswalk_features', '_crosswalk_groups', '_crosswalk_target_spans',
+                         '_identity_source_features', '_identity_target_spans', '_identity_rows', '_identity_local'):
                 if hasattr(cache, name):
                     delattr(cache, name)
             runner.source_cache = lambda text: (cache, captured['spans'])
@@ -122,7 +123,7 @@ def main():
                   source_chunk=args.source_chunk, matmul_precision=args.matmul_precision,
                   native_protocol=native_protocol(),
                   code_sha256={str(p): sha256(p.read_bytes()).hexdigest() for p in
-                               (Path(__file__), Path('research/runtime.py'), Path('research/fast_runtime.py'), Path('research/execution.py'))},
+                               (Path(__file__), Path('research/runtime.py'), Path('research/fast_runtime.py'), Path('research/execution.py'), Path('research/token_features.py'))},
                   boundary='host text to greedy first token; tokenization included; no network or disk',
                   handoff_requirement='Source cache includes captured pre-normalization keys when the source applies key normalization.',
                   seed=20261212)

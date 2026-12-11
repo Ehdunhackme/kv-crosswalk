@@ -44,7 +44,7 @@ def main():
                   start=args.start, count=args.count, settings=SETTINGS,
                   data_sha256=sha256(Path('.cache/research-v2/dev.jsonl').read_bytes()).hexdigest(),
                   code_sha256={str(p): sha256(p.read_bytes()).hexdigest() for p in
-                               (Path(__file__), Path('research/runtime.py'), Path('research/fast_runtime.py'), Path('research/execution.py'))})
+                               (Path(__file__), Path('research/runtime.py'), Path('research/fast_runtime.py'), Path('research/execution.py'), Path('research/token_features.py'), Path('research/train.py'))})
     config = json.loads(json.dumps(config))
     if (args.out / 'config.json').exists() and json.loads((args.out / 'config.json').read_text()) != config:
         raise ValueError('Changed execution-control configuration')
