@@ -12,7 +12,7 @@ def build(folder):
     lines = [
         "# Public benchmark results",
         "",
-        "KV Crosswalk maps a Ministral 3 8B document cache into Qwen3 14B. These runs use one frozen checkpoint, the original complete public documents and no native retries. Each answer uses greedy decoding with a 32-token limit. Input IDs, document fingerprints, output text and scores are available per item. [Raw evidence](evidence/public-bench/) · [Fixed protocol](bench/protocol.md) · [Run instructions](REPRODUCE.md)",
+        "KV Crosswalk maps a Ministral 3 8B document cache into Qwen3 14B. These runs use one frozen checkpoint, the original complete public documents and no native retries. Each answer uses greedy decoding with a 32-token limit. Dataset item IDs, document fingerprints, output text and scores are available per item. [Raw evidence](evidence/public-bench/) · [Fixed protocol](bench/protocol.md) · [Run instructions](REPRODUCE.md)",
         "",
         "## Public splits and coverage",
         "",

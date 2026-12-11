@@ -1,6 +1,7 @@
 from collections import Counter
 from statistics import median
 from bench.report import ARMS, estimates
+from bench.scoring import leading_label
 
 
 def choice_summaries(base, ranked, controls):
@@ -28,6 +29,10 @@ def choice_summaries(base, ranked, controls):
         s[t] = estimates(rs, "docid")
         for a in ARMS:
             s[t][a]["median_allowed_mass"] = median(r[a]["mass"] for r in rs)
+        for a in ARMS:
+            s[t][a]["valid_greedy_labels"] = sum(
+                leading_label(t, r[a]["text"]) is not None for r in base if r["task"] == t
+            )
     assert len(controls) == 38 and len({(r["task"], r["case"]) for r in controls}) == 38
     counts = Counter()
     for c in controls:

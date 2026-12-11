@@ -3,12 +3,15 @@ from collections import Counter
 from direct.data import normalized
 
 
+def leading_label(task, text):
+    pattern = r"^\s*\(?([A-D])(?:\b|\))" if task == "quality" else r"^\s*(yes|no)\b"
+    match = re.match(pattern, text, re.IGNORECASE)
+    return match.group(1).lower() if match else None
+
+
 def score(task, text, refs):
     if task in ("boolq", "sweep", "quality"):
-        pattern = r"^\s*\(?([A-D])(?:\b|\))" if task == "quality" else r"^\s*(yes|no)\b"
-        match = re.match(pattern, text, re.IGNORECASE)
-        label = match.group(1).lower() if match else None
-        return float(label == refs[0].lower())
+        return float(leading_label(task, text) == refs[0].lower())
     pred = normalized(text)
 
     def f1(ref):
