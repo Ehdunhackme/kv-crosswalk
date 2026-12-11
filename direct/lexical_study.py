@@ -77,6 +77,11 @@ def fit_maps(pair, baseline, docs, weights, folder):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--direction", choices=PAIRS, required=True)
+    p.add_argument(
+        "--shipped",
+        type=Path,
+        help="Shipped correction bundle; defaults to the direction-specific release under results/",
+    )
     p.add_argument("--reference", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args()
@@ -107,8 +112,13 @@ def main():
     write_json(out / "config.json", config)
     if not all((out / (m + ".pt")).exists() for m in MODES):
         fit_maps(pair, baseline, docs, weights, out)
+    shipped_path = args.shipped or Path(f"results/recolor-{args.direction}/corrections.pt")
+    shipped = torch.load(shipped_path, map_location="cuda", weights_only=True)["keys"]
+    if (shipped["source"], shipped["target"]) != (pair.src_name, pair.dst_name):
+        raise ValueError("Shipped reference direction differs")
     methods = {
         "native": None,
+        "shipped": shipped,
         "baseline": baseline,
         **{m: load_adapter(out / (m + ".pt"), pair) for m in MODES},
     }

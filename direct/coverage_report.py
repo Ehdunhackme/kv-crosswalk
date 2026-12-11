@@ -28,7 +28,13 @@ def summarize(path):
     if len(qa) != 20 or len({r["article"] for r in qa}) != 20:
         raise ValueError("Incomplete QA cohort")
     result = {}
-    for arm in ("native", "previous", "expanded"):
+    lexical = "causal" in ids[0]
+    arms = (
+        ("native", "shipped", "baseline", "causal", "cover")
+        if lexical
+        else ("native", "previous", "expanded")
+    )
+    for arm in arms:
         for r in ids:
             output = r[arm]["text"]
             first = ID.search(output)
@@ -51,8 +57,22 @@ def summarize(path):
             qa_em=sum(r[arm]["em"] for r in qa),
             qa_f1=100 * mean(r[arm]["f1"] for r in qa),
         )
-    result["strict_change"] = paired(ids, "strict", "pair", "expanded", "previous")
-    result["qa_change"] = paired(qa, "f1", "article", "expanded", "previous")
+    comparisons = (
+        (
+            ("causal", "baseline"),
+            ("cover", "baseline"),
+            ("cover", "causal"),
+            ("causal", "shipped"),
+            ("cover", "shipped"),
+        )
+        if lexical
+        else (("expanded", "previous"),)
+    )
+    for a, b in comparisons:
+        result[a + "_vs_" + b] = {
+            "strict": paired(ids, "strict", "pair", a, b),
+            "qa_f1": paired(qa, "f1", "article", a, b),
+        }
     return result
 
 

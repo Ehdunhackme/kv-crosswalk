@@ -7,3 +7,5 @@ Concatenate the source model's first-layer value vector to the usual aligned sou
 The strict causal variant uses the most recent source token that has finished by the target row's end. The completed-prompt variant uses the source token containing the last byte of the target row. The latter can use the rest of that one source token when a receiver boundary falls inside it and is an offline prefill condition. Their parameter counts match. The ordinary deeper features stay prefix-causal in both.
 
 Compare native prefill, the expanded key-corrected mapper without the new path, and both variants on 64 new cases per direction (16 layouts, both groups and swap versions). Evaluate the same 20 QA articles used in the coverage experiment for a task trade-off. Primary endpoint: strict exact copying for the causal lexical path versus the expanded mapper. Report both directions, both lexical variants, first-ID extraction and QA F1. No fitting on these outputs.
+
+Also score the original shipped key-corrected mapper on the same fresh cases as a secondary reference. This permits a direct comparison to the previous release.
