@@ -62,6 +62,50 @@ def rows_for_fit():
     return rows
 
 
+def fresh_qa():
+    earlier = squad("dev", 40)
+    titles = {r["article"] for r in earlier[20:]}
+    seen = {r["document"] for r in earlier}
+    rng = random.Random(56813)
+    # squad() above verified this exact file's SHA-256.
+    articles = json.loads(Path(".cache/squad/dev-v1.1.json").read_bytes())["data"]
+    selected = []
+    for article in articles:
+        if article["title"] not in titles:
+            continue
+        options = []
+        for para in article["paragraphs"]:
+            doc = para["context"]
+            if (
+                doc in seen
+                or not doc.isascii()
+                or not 45 <= len(doc.split()) <= 140
+                or doc.strip() != doc
+            ):
+                continue
+            for qa in para["qas"]:
+                refs = list(dict.fromkeys(a["text"] for a in qa["answers"]))
+                if refs and max(len(ref.split()) for ref in refs) <= 8:
+                    options.append(
+                        dict(
+                            case=qa["id"],
+                            document=doc,
+                            question=qa["question"]
+                            + " Reply with just the short answer from the passage.",
+                            refs=refs,
+                            article=article["title"],
+                            domain="squad",
+                            task="qa_new",
+                        )
+                    )
+        if not options:
+            raise ValueError("No unused QA paragraph in " + article["title"])
+        selected.append(rng.choice(options))
+    if len(selected) != 20:
+        raise ValueError("Incomplete fresh QA cohort")
+    return selected
+
+
 def evaluation(st, tt):
     tasks = []
     used = set()
@@ -84,7 +128,7 @@ def evaluation(st, tt):
                 dict(r, case=task + "-" + r["case"], task=task, domain="identifier", question=query)
             )
     tasks.extend(dict(r, task="qa") for r in squad("dev", 40)[20:])
-    return tasks
+    return tasks + fresh_qa()
 
 
 def finish_prefix(pair, y, n):
