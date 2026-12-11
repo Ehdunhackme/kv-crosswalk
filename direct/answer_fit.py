@@ -235,6 +235,46 @@ def train(pair, base, rows, out):
         return dict(base, maps={"learned": (new_w, b)}, correction="keys", answer_updates=len(rows))
 
 
+def score_generation(pair, ev, folder, arms, direction):
+    with torch.no_grad():
+        for r in ev:
+            path = folder / (r["case"] + ".json")
+            if path.exists():
+                continue
+            gpu_idle_for_us()
+            captured = pair.capture(r["document"])
+            ts = pair.receiver_spans(r["document"])
+            q = prompts.render_question(
+                pair.tt,
+                r["question"],
+                model=pair.dst_name,
+                metric="free",
+                max_tokens=32,
+                sampling={"temperature": 0.0},
+            )
+            rec = dict(r)
+            for arm, fit in arms:
+                gpu_idle_for_us()
+                prefix = None if fit is None else pair.map_cache(captured, ts, "learned", fit)
+                ids = (
+                    pair.th + pair.tt.encode(r["document"], add_special_tokens=False)
+                    if fit is None
+                    else None
+                )
+                text = answer_batch(pair.dst, pair.tt, prefix, ids, [q])[0]["text"]
+                if r["domain"] == "identifier":
+                    hit = ID.search(text)
+                    rec[arm] = dict(
+                        text=text,
+                        strict=text.strip() == r["answer"],
+                        first=bool(hit and hit.group() == r["answer"]),
+                    )
+                else:
+                    rec[arm] = dict(text=text, **qa_score(text, r["refs"]))
+            write_json(path, rec)
+            print("Scored", direction, r["case"], flush=True)
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--direction", required=True, choices=PAIRS)
@@ -279,43 +319,9 @@ def main():
         tmp = ckpt.with_suffix(".tmp")
         torch.save(tuned, tmp)
         tmp.replace(ckpt)
-    with torch.no_grad():
-        for r in ev:
-            path = folder / (r["case"] + ".json")
-            if path.exists():
-                continue
-            gpu_idle_for_us()
-            captured = pair.capture(r["document"])
-            ts = pair.receiver_spans(r["document"])
-            q = prompts.render_question(
-                pair.tt,
-                r["question"],
-                model=pair.dst_name,
-                metric="free",
-                max_tokens=32,
-                sampling={"temperature": 0.0},
-            )
-            rec = dict(r)
-            for arm, fit in (("native", None), ("shipped", base), ("tuned", tuned)):
-                gpu_idle_for_us()
-                prefix = None if fit is None else pair.map_cache(captured, ts, "learned", fit)
-                ids = (
-                    pair.th + pair.tt.encode(r["document"], add_special_tokens=False)
-                    if fit is None
-                    else None
-                )
-                text = answer_batch(pair.dst, pair.tt, prefix, ids, [q])[0]["text"]
-                if r["domain"] == "identifier":
-                    hit = ID.search(text)
-                    rec[arm] = dict(
-                        text=text,
-                        strict=text.strip() == r["answer"],
-                        first=bool(hit and hit.group() == r["answer"]),
-                    )
-                else:
-                    rec[arm] = dict(text=text, **qa_score(text, r["refs"]))
-            write_json(path, rec)
-            print("Scored", args.direction, r["case"], flush=True)
+    score_generation(
+        pair, ev, folder, (("native", None), ("shipped", base), ("tuned", tuned)), args.direction
+    )
     print("COMPLETE", args.direction, flush=True)
 
 
