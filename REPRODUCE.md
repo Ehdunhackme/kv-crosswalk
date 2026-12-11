@@ -52,3 +52,24 @@ To export a different already-fitted baseline, run:
 The offline native-repair conditions are intentionally confined to the research runner. Mapping timers in the evidence cover the eager mapping operation on this GPU. They exclude tokenization, network transport, startup and decoding. They cannot establish a serving speedup.
 
 To regenerate the three-page brief from the released numbers, install ReportLab in a document environment and run `python -m direct.brief evidence kv-crosswalk-brief.pdf`.
+
+## Reproduce the adapter improvement experiments
+
+After running the original calibration and key correction, the following commands refit the expanded and lexical adapters, evaluate a second ID seed with frozen weights, and train the answer-supervised update. The answer-fit experiment can also run directly after the original key correction. Keep separate output folders per direction and method.
+
+    for d in forward reverse; do
+      bin/kvx coverage --direction "$d" --reference "results/recolor-$d/corrections.pt" --out "results/coverage-$d"
+      bin/kvx lexical_study --direction "$d" --reference "results/coverage-$d/adapter.pt" --out "results/lexical-$d"
+      bin/kvx lexical_study --direction "$d" --reference "results/coverage-$d/adapter.pt" --frozen-from "results/lexical-$d" --out "results/lexical-rep-$d"
+      bin/kvx answer_fit --direction "$d" --source-fit "results/recolor-$d/corrections.pt" --out "results/answer-fit-$d"
+      python -m direct.coverage_export --mode tuned --study "results/answer-fit-$d" --reference "results/deploy-$d/key-corrected.safetensors" --out "results/answer-fit-$d/answer-tuned.safetensors"
+      bin/kvx demo --direction "$d" --fit-dir "results/answer-fit-$d" --adapter "results/answer-fit-$d/answer-tuned.safetensors" --out "results/answer-deploy-$d"
+    done
+
+Run the evidence exporters with `python -m direct.coverage_release` followed by `python -m direct.answer_release`. To audit the raw generations in the source archive on a CPU and rebuild the follow-up report:
+
+    python -m direct.coverage_release --audit-only
+    python -m direct.answer_release --audit-only
+    python -m direct.improvement_report evidence IMPROVEMENTS.md
+
+To try either tuned weight file, use the same sender and receiver commands above and substitute the corresponding answer-tuned safetensors path.
