@@ -90,3 +90,14 @@ The new weights plug into the existing handoff commands. For ID questions, the s
 
     bin/kvx guarded_answer check --cache manifest-cache.safetensors --document examples/manifest.txt --question "What is the confirmation ID for the North depot? Reply with only the exact ID, preserving the case and hyphens." --policy spelling
     bin/kvx guarded_answer check --cache manifest-cache.safetensors --document examples/manifest.txt --question "What is the confirmation ID for the North depot? Reply with only the exact ID, preserving the case and hyphens." --policy native-on-miss
+
+## Forward near-miss refinement
+
+After the precision study, run the single predeclared smaller-to-larger follow-up. It trains once on fresh counterfactual records, then evaluates two independent seeds, a changed layout and new passage questions.
+
+    bin/kvx contrast --out results/contrast-forward
+    python -m direct.coverage_export --mode contrast --study results/contrast-forward --reference results/deploy-forward/key-corrected.safetensors --out results/contrast-forward/near-miss.safetensors
+    bin/kvx demo --direction forward --fit-dir results/contrast-forward --adapter results/contrast-forward/near-miss.safetensors --out results/contrast-deploy-forward
+    python -m direct.contrast_report
+
+With the packaged predictions, `python -m direct.contrast_report --audit` verifies the complete follow-up using the standard library.
