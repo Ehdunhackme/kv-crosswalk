@@ -4,7 +4,7 @@ A source-KV-only cache translator for models with different tokenizers. The send
 
 ## Final smaller-to-larger replication
 
-On two untouched 128-prompt ID tests, the forward adapter with near-miss training copied 125/128 and 119/128 exactly. Both models stayed frozen. Testing also included a different record format and independent passage questions. [Final results and scope](NEAR-PERFECT.md) · [Case-level evidence](evidence/contrast/)
+On two untouched 128-prompt ID tests, the forward adapter with near-miss training copied 125/128 and 119/128 exactly. In a live conditional run, retrying the original document only for an absent ID gave 256/256 exact main-set answers with 12 native retries. Both models stayed frozen. Testing also included a different record format and independent passage questions. [Final results and scope](NEAR-PERFECT.md) · [Case-level evidence](evidence/contrast/)
 
 ## Exact copying on two new holdouts
 

@@ -33,4 +33,10 @@ A sender that retains the document can check whether the returned ID occurs anyw
 
 The benchmark uses short inputs and IDs of one shape. End-to-end latency, long contexts and other model families were outside this test. The sender assumes a completed prompt because a source token can cross a receiver-token boundary.
 
+## Live conditional routing
+
+With the exported forward weights, we fed a separate run only the documents and questions and performed each native retry on demand. It answered 256/256 main prompts exactly, including 12 native retries. On the changed format it answered 31/32 exactly with 3 retries. A wrong answer that is a real ID can pass the membership check. Both models were resident on one GPU for this verification; serving latency was not measured.
+
+[Raw live outputs](evidence/contrast/live-routes.jsonl)
+
 [Precision study in both directions](PRECISION.md) · [Final training protocol](direct/contrast_protocol.md) · [Raw cases and packet check](evidence/contrast/) · [Reproduce](REPRODUCE.md)

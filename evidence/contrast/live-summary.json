@@ -1,0 +1,17 @@
+{
+  "first": {
+    "n": 128,
+    "correct": 128,
+    "retried": 3
+  },
+  "new_format": {
+    "n": 32,
+    "correct": 31,
+    "retried": 3
+  },
+  "repeat": {
+    "n": 128,
+    "correct": 128,
+    "retried": 9
+  }
+}
