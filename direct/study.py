@@ -37,6 +37,17 @@ def aligned(method, x, ss, ts, theta=None):
     return soft_rows(x, ss, ts, theta if method == "learned" else None)
 
 
+def adapter_features(method, x, ss, ts, adapter):
+    features = aligned(method, x, ss, ts, adapter["theta"])
+    if "lexical_mode" in adapter:
+        from direct.lexical import append_lexical
+
+        return append_lexical(
+            features, x, ss, ts, adapter["lexical_mode"], adapter["lexical_scale"]
+        )
+    return features
+
+
 class ModelPair:
     def __init__(self, direction):
         self.src_name, self.dst_name = PAIRS[direction]
@@ -67,7 +78,7 @@ class ModelPair:
 
     def map_cache(self, capture, ts, method, adapter):
         ss, x = capture
-        features = aligned(method, x, ss, ts, adapter["theta"])
+        features = adapter_features(method, x, ss, ts, adapter)
         w, b = adapter["maps"][method]
         y = features @ w + b
         layers, _, hlen, heads, width = self.head.shape

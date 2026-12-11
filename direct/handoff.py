@@ -66,10 +66,13 @@ def export(args):
         "source": pair.src_name,
         "target": pair.dst_name,
         "method": args.method,
-        "correction": args.correction or "none",
+        "correction": args.correction or fit.get("correction", "none"),
         "source_revision": CATALOG[pair.src_name].revision,
         "target_revision": CATALOG[pair.dst_name].revision,
     }
+    if "lexical_mode" in fit:
+        meta["lexical_mode"] = fit["lexical_mode"]
+        tensors["lexical_scale"] = fit["lexical_scale"]
     save_packet(args.out, tensors, meta)
     print(args.out, flush=True)
 
@@ -89,6 +92,12 @@ def map_packet(meta, tensors, src, st, tt, text):
     ss, x, _ = block(src, st, sh, text)
     x = x[tensors["streams"].to(x.device)]
     features = aligned(meta["method"], x, ss, ts, tensors["theta"].to(x.device))
+    if "lexical_mode" in meta:
+        from direct.lexical import append_lexical
+
+        features = append_lexical(
+            features, x, ss, ts, meta["lexical_mode"], tensors["lexical_scale"].to(x.device)
+        )
     y = features @ tensors["w"].to(x.device) + tensors["b"].to(x.device)
     head = tensors["header"].to(x.device)
     layers, _, _, heads, width = head.shape

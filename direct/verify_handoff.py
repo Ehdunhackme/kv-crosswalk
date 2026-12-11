@@ -15,6 +15,7 @@ def main():
     p.add_argument("--fit", required=True, type=Path)
     p.add_argument("--cache", required=True, type=Path)
     p.add_argument("--correction", choices=["keys", "values"])
+    p.add_argument("--case-arm", choices=["learned", "keys", "values", "expanded"])
     p.add_argument("--case", required=True, type=Path)
     p.add_argument("--receiver", required=True, type=Path)
     p.add_argument("--out", required=True, type=Path)
@@ -37,12 +38,15 @@ def main():
     result = dict(
         case=row["case"],
         expected=row["answer"],
-        study_output=row[args.correction or "learned"]["text"],
+        study_output=row[args.case_arm or args.correction or "learned"]["text"],
         max_cache_abs_diff=error,
         bit_equal=bool(torch.equal(actual, reference)),
         receiver=receiver,
     )
-    if not result["bit_equal"] or receiver["text"] != row[args.correction or "learned"]["text"]:
+    if (
+        not result["bit_equal"]
+        or receiver["text"] != row[args.case_arm or args.correction or "learned"]["text"]
+    ):
         raise ValueError(f"Independent handoff disagrees: {result}")
     write_json(args.out, result)
 

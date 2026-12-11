@@ -72,7 +72,11 @@ def calibrate(pair, old, docs, weights):
     }
     del stats
     print("Fitting key correction", flush=True)
-    return fit_correction(pair, uncorrected, docs, weights)["keys"]
+    return dict(
+        fit_correction(pair, uncorrected, docs, weights)["keys"],
+        correction="keys",
+        calibration_ids=3600,
+    )
 
 
 def main():

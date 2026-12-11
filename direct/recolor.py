@@ -10,7 +10,7 @@ from corpus import QUESTION
 from common import gpu_idle_for_us, score, write_json, score_questions, log_scores
 from direct.data import study_data
 from direct.pilot import block
-from direct.study import ModelPair, PAIRS, load_adapter, aligned
+from direct.study import ModelPair, PAIRS, load_adapter, adapter_features
 
 
 def fold(w, b, mu_p, mu_y, transform):
@@ -37,7 +37,7 @@ def fit_correction(pair, adapter, docs, weights=None):
         gpu_idle_for_us()
         ss, x = pair.capture(doc)
         ts, y, _ = block(pair.dst, pair.tt, pair.th, doc)
-        pred = aligned("learned", x, ss, ts, adapter["theta"]) @ w + b
+        pred = adapter_features("learned", x, ss, ts, adapter) @ w + b
         for data, total, cov in ((pred, p_sum, p_cov), (y, y_sum, y_cov)):
             z = data.reshape(data.shape[0], len(ts), heads, width).transpose(1, 2).double()
             total.add_(z.sum(2, keepdim=True), alpha=weight)
@@ -60,7 +60,8 @@ def fit_correction(pair, adapter, docs, weights=None):
         weights[parity::2] = corrected[0][parity::2]
         bias[parity::2] = corrected[1][parity::2]
         result[name] = {
-            "theta": adapter["theta"],
+            **adapter,
+            "correction": name,
             "maps": {"learned": (weights, bias)},
             "source": pair.src_name,
             "target": pair.dst_name,

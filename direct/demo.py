@@ -46,8 +46,10 @@ def main():
     run("direct.handoff", "pack", "--adapter", path, "--document", doc, "--out", cache)
     receiver = args.out / "receiver.json"
     run("direct.handoff", "answer", "--cache", cache, "--question", QUESTION, "--json", receiver)
+    case_arm = ["--case-arm", "expanded"] if "expanded" in row else []
     run(
         "direct.verify_handoff",
+        *case_arm,
         "--direction",
         args.direction,
         "--fit",
