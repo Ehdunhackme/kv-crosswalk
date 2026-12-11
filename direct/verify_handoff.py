@@ -16,7 +16,7 @@ def main():
     p.add_argument("--cache", required=True, type=Path)
     p.add_argument("--correction", choices=["keys", "values"])
     p.add_argument(
-        "--case-arm", choices=["learned", "keys", "values", "expanded", "causal", "cover"]
+        "--case-arm", choices=["learned", "keys", "values", "expanded", "causal", "cover", "tuned"]
     )
     p.add_argument("--case", required=True, type=Path)
     p.add_argument("--receiver", required=True, type=Path)

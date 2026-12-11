@@ -19,6 +19,7 @@ def main():
     p.add_argument("--fit-dir", type=Path, required=True)
     p.add_argument("--corrected", action="store_true")
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--adapter", type=Path, help="Audit an already exported adapter")
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     cases = sorted(args.fit_dir.joinpath("rows").glob("*.json"))
@@ -29,24 +30,37 @@ def main():
     fit = args.fit_dir / ("corrections.pt" if args.corrected else "adapter.pt")
     extra = ["--correction", "keys"] if args.corrected else []
     path = args.out / ("key-corrected.safetensors" if args.corrected else "learned.safetensors")
-    run(
-        "direct.handoff",
-        "export",
-        "--direction",
-        args.direction,
-        "--fit",
-        fit,
-        *extra,
-        "--out",
-        path,
-    )
+    if args.adapter:
+        path = args.adapter
+    else:
+        run(
+            "direct.handoff",
+            "export",
+            "--direction",
+            args.direction,
+            "--fit",
+            fit,
+            *extra,
+            "--out",
+            path,
+        )
     doc = args.out / "document.txt"
     doc.write_text(row["document"], encoding="utf-8")
     cache = args.out / "cache.safetensors"
     run("direct.handoff", "pack", "--adapter", path, "--document", doc, "--out", cache)
     receiver = args.out / "receiver.json"
-    run("direct.handoff", "answer", "--cache", cache, "--question", QUESTION, "--json", receiver)
-    case_arm = ["--case-arm", "expanded"] if "expanded" in row else []
+    run(
+        "direct.handoff",
+        "answer",
+        "--cache",
+        cache,
+        "--question",
+        row.get("question", QUESTION),
+        "--json",
+        receiver,
+    )
+    arm = next((name for name in ("tuned", "expanded") if name in row), None)
+    case_arm = ["--case-arm", arm] if arm else []
     run(
         "direct.verify_handoff",
         *case_arm,

@@ -70,6 +70,8 @@ def export(args):
         "source_revision": CATALOG[pair.src_name].revision,
         "target_revision": CATALOG[pair.dst_name].revision,
     }
+    if "answer_updates" in fit:
+        meta["answer_updates"] = str(fit["answer_updates"])
     if "lexical_mode" in fit:
         meta["lexical_mode"] = fit["lexical_mode"]
         tensors["lexical_scale"] = fit["lexical_scale"]
