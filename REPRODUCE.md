@@ -101,3 +101,12 @@ After the precision study, run the single predeclared smaller-to-larger follow-u
     python -m direct.contrast_report
 
 With the packaged predictions, `python -m direct.contrast_report --audit` verifies the complete follow-up using the standard library.
+
+To run the optional native-on-miss policy on all 288 ID prompts with the exported forward adapter, generate the prompt-only input, run the receiver and conditional fallback, then score the generated strings against the held-out references. The verifier checks the route decisions and full outputs for every case.
+
+    python -m direct.live_audit prompts
+    bin/kvx live_routes --adapter results/contrast-forward/near-miss.safetensors --prompts results/contrast-live/prompts.jsonl --out results/contrast-live/rows
+    python -m direct.live_audit release
+    python -m direct.contrast_report
+
+To verify the live results from the archive on a CPU, run `python -m direct.live_audit audit`.
