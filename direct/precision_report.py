@@ -175,6 +175,22 @@ def main():
             packet.write_text("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in rows))
             (args.out / f"{d}-config.json").write_bytes((src / "config.json").read_bytes())
         rows = read_rows(packet)
+        cfg = json.loads((args.out / f"{d}-config.json").read_text())
+        direction = (
+            ("ministral3-8b", "qwen3-14b") if d == "forward" else ("qwen3-14b", "ministral3-8b")
+        )
+        assert (cfg["source"], cfg["target"]) == direction
+        assert (cfg["training_examples"], cfg["seed"], cfg["rank"], cfg["lexical_mode"]) == (
+            1280,
+            110021,
+            16,
+            "cover",
+        )
+        previous = read_rows(args.out.parent / "answer-fit" / f"{d}.jsonl")
+        assert not {r["document"] for r in rows} & {r["document"] for r in previous}
+        assert not {
+            v for r in rows if r["domain"] == "identifier" for v in ID.findall(r["document"])
+        } & {v for r in previous if r["domain"] == "identifier" for v in ID.findall(r["document"])}
         summary[d] = summarize(rows)
         prompts[d] = {
             r["case"]: (r["document"], r["question"], r.get("answer", r.get("refs"))) for r in rows
