@@ -1,0 +1,57 @@
+{
+  "forward": {
+    "identifier": {
+      "receiver_rows": 6270,
+      "crossing": 170,
+      "max_future_bytes": 2,
+      "counts_by_extra_bytes": {
+        "0": 6100,
+        "1": 160,
+        "2": 10
+      }
+    },
+    "squad": {
+      "receiver_rows": 2800,
+      "crossing": 91,
+      "max_future_bytes": 7,
+      "counts_by_extra_bytes": {
+        "0": 2709,
+        "1": 20,
+        "2": 28,
+        "3": 15,
+        "4": 9,
+        "5": 9,
+        "6": 3,
+        "7": 7
+      }
+    }
+  },
+  "reverse": {
+    "identifier": {
+      "receiver_rows": 6712,
+      "crossing": 612,
+      "max_future_bytes": 5,
+      "counts_by_extra_bytes": {
+        "0": 6100,
+        "1": 202,
+        "2": 26,
+        "5": 384
+      }
+    },
+    "squad": {
+      "receiver_rows": 2773,
+      "crossing": 64,
+      "max_future_bytes": 7,
+      "counts_by_extra_bytes": {
+        "0": 2709,
+        "1": 16,
+        "2": 7,
+        "3": 20,
+        "4": 7,
+        "5": 8,
+        "6": 2,
+        "7": 4
+      }
+    }
+  }
+}

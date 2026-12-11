@@ -1,0 +1,50 @@
+{
+  "coverage-forward": {
+    "direction": "forward",
+    "source": "ministral3-8b",
+    "target": "qwen3-14b",
+    "seed": 17011,
+    "extra_seed": 16001,
+    "documents": 704,
+    "unique_training_ids": 3600,
+    "natural_weight": 10
+  },
+  "coverage-reverse": {
+    "direction": "reverse",
+    "source": "qwen3-14b",
+    "target": "ministral3-8b",
+    "seed": 17011,
+    "extra_seed": 16001,
+    "documents": 704,
+    "unique_training_ids": 3600,
+    "natural_weight": 10
+  },
+  "lexical-forward": {
+    "direction": "forward",
+    "source": "ministral3-8b",
+    "target": "qwen3-14b",
+    "seed": 29009,
+    "calibration_ids": 3600
+  },
+  "lexical-reverse": {
+    "direction": "reverse",
+    "source": "qwen3-14b",
+    "target": "ministral3-8b",
+    "seed": 29009,
+    "calibration_ids": 3600
+  },
+  "lexical-rep-forward": {
+    "direction": "forward",
+    "source": "ministral3-8b",
+    "target": "qwen3-14b",
+    "seed": 38053,
+    "calibration_ids": 3600
+  },
+  "lexical-rep-reverse": {
+    "direction": "reverse",
+    "source": "qwen3-14b",
+    "target": "ministral3-8b",
+    "seed": 38053,
+    "calibration_ids": 3600
+  }
+}
