@@ -73,3 +73,20 @@ Run the evidence exporters with `python -m direct.coverage_release` followed by 
     python -m direct.improvement_report evidence IMPROVEMENTS.md
 
 To try either tuned weight file, use the same sender and receiver commands above and substitute the corresponding answer-tuned safetensors path.
+
+## Exact-ID precision study
+
+Start from the completed lexical and 384-update answer studies above. For each direction, train and score the new adapter, export its portable weights and audit a separate sender/receiver run.
+
+    for d in forward reverse; do
+      bin/kvx precision --direction "$d" --out "results/precision-$d"
+      python -m direct.coverage_export --study "results/precision-$d" --mode precision --reference "results/deploy-$d/key-corrected.safetensors" --out "results/precision-$d/lexical-tuned.safetensors"
+      bin/kvx demo --direction "$d" --fit-dir "results/precision-$d" --adapter "results/precision-$d/lexical-tuned.safetensors" --out "results/precision-deploy-$d"
+    done
+
+Run `python -m direct.precision_report` after both evaluations. To audit the packaged predictions and report with the Python standard library, use `python -m direct.precision_report --audit`.
+
+The new weights plug into the existing handoff commands. For ID questions, the sender may optionally check a returned answer against the IDs in its retained document. The spelling policy can fix a unique one-character neighbor. Native-on-miss passes the document to a fresh native receiver only when the answer is absent from the document. Use the same source document used to prepare the cache. Each wrapper invocation launches fresh models and is intended to reproduce functionality.
+
+    bin/kvx guarded_answer check --cache manifest-cache.safetensors --document examples/manifest.txt --question "What is the confirmation ID for the North depot? Reply with only the exact ID, preserving the case and hyphens." --policy spelling
+    bin/kvx guarded_answer check --cache manifest-cache.safetensors --document examples/manifest.txt --question "What is the confirmation ID for the North depot? Reply with only the exact ID, preserving the case and hyphens." --policy native-on-miss
