@@ -63,11 +63,26 @@ A separate forward repair experiment computed the first 1, 4, 8 or 16 receiver l
 
 The reverse 64-question repair check also found no improvement: plain transfer scored 64.07 QA F1 and 56.25% choice accuracy; first-layer replacement scored 63.41 and 56.25%; sink/tail repair scored 59.59 and 56.25%; combining them scored 59.94 and 56.25%. Native Ministral scored 62.50 and 78.125%. These exploratory estimates do not support a general QA advantage over native inference.
 
-The 16k training-text profiler attributed about 208 ms of device work to document-wide cumulative sums used by group pooling. An isolated backend computes the same group averages directly with segmented reductions. CPU checks cover differing boundaries, byte-fallback multiplicity and 22k single-token groups. Generated-answer, longest-document and timing comparisons are required before adopting it; equivalent real-number formulas do not imply bit-identical floating-point outputs.
+The 16k training-text profiler attributed about 208 ms of device work to document-wide cumulative sums used by group pooling. An isolated backend computes the same group averages directly with segmented reductions. CPU checks cover differing boundaries, byte-fallback multiplicity, 22k single-token groups and joint-K/V feature order. Equivalent real-number formulas do not imply bit-identical floating-point outputs.
+
+The first completed forward control used the earlier separate-K/V adapter. On 64 private natural questions, segment pooling preserved QA F1 at 81.40 and changed one choice answer, raising accuracy from 75.0% to 78.125%. Next-token argmax agreed on the longest document in each public task; the logits were not bitwise equal. Four measured documents per length, after warmup, gave these median milliseconds:
+
+| Length | Cumulative-sum total | Segment total | Native receiver in segment trial | Segment cached-source handoff |
+| --- | ---: | ---: | ---: | ---: |
+| 4k | 305.6 | 251.2 | 251.4 | 90.3 |
+| 16k | 1,139.1 | 939.8 | 1,088.1 | 266.1 |
+
+At 16k the segment mapping component fell from 424.3 to 209.3 ms. This small diagnostic is the first fresh-request result below native prefill for this implementation, not a final speed claim. Both models remain resident and network transport is excluded. The joint adapter and reverse direction need their own controls before using this backend for final quality and timing.
 
 ## Portable execution
 
-The forward sender/receiver process control passed: a sender process with only Ministral produced the packet; a separate receiver process with only Qwen imported it and matched the two-model reference cache bitwise. Both answered the example correctly. The receiver processed the 39-token question suffix followed by single-token decoding, without prefilling the 101-token transferred document cache. This validates the process boundary on one example, not broad answer quality or a network speedup. The reverse control is queued separately.
+Both sender/receiver process controls passed. Each sender process loaded only its source model; a separate receiver process loaded only its target model and matched the two-model reference cache bitwise. Both directions answered their example correctly. Forward, the receiver processed the 39-token question suffix followed by single-token decoding, without prefilling the 101-token transferred document cache. Reverse, those lengths were 28 and 108. This validates the process boundary on one example per direction, not broad answer quality or a network speedup.
+
+## Described-method reference
+
+`described-reference-01` implements the public uncentered ridge equation with fixed regularizer 0.01 and zero bias, then rank-16 continuation distillation with eight documents per update. The default 384 updates see the same number of training examples as the joint candidate's 768 four-document updates. Its objective uses natural document continuations only, without answer labels or the generated-copy curriculum. FP64 calibration statistics and solve stabilize the absolute regularizer; exported maps are FP32. Two numerical tests compare against augmented least squares and verify rank-deficient large-scale inputs.
+
+This is an independent adaptation, not OneTriangle's weights or serving system. Shared-boundary alignment, pre-normalization capture, three depth-nearest layers, calibration data, learning rate and warmup length are explicit project choices. The reference specification records these choices and its source hashes. Native sink/tail repair remains a separately charged inference option. A favorable result against this reference would not establish superiority to the company's unpublished implementation.
 
 ## Final evaluation conditions
 

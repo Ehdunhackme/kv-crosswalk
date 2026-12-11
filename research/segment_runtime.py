@@ -6,6 +6,7 @@ from torch.nn import functional as F
 from direct.pilot import rope
 from research.execution import ExecutionTransfer
 from research.runtime import group_rows
+from research.token_features import join_streams
 
 
 def group_bags(source, target, device):
@@ -30,8 +31,7 @@ class SegmentTransfer(ExecutionTransfer):
 
     def features(self, cache, source_spans, target_spans, layer, method=None):
         if (not self.segment_enabled or (method or self.meta['method']) != 'group'
-                or self.meta.get('alignment') == 'overlap' or self.meta.get('token_identity')
-                or self.meta.get('joint_kv') == 'true'):
+                or self.meta.get('alignment') == 'overlap' or self.meta.get('token_identity')):
             return super().features(cache, source_spans, target_spans, layer, method)
         if not hasattr(cache, '_crosswalk_features'):
             cache._crosswalk_features = {}
@@ -51,5 +51,6 @@ class SegmentTransfer(ExecutionTransfer):
                 values = stored.values[0, :, len(self.sh):].transpose(0, 1).float()[None]
                 raw = torch.cat((keys, values), dim=0).flatten(2)
                 cache._crosswalk_features[source_layer] = pool_bags(raw, cache._crosswalk_groups)
-            parts.append(cache._crosswalk_features[source_layer])
+            part = cache._crosswalk_features[source_layer]
+            parts.append(join_streams(part) if self.meta.get('joint_kv') == 'true' else part)
         return torch.cat(parts, dim=-1)
