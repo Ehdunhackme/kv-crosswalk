@@ -14,6 +14,7 @@ def main():
     parser.add_argument('--run', required=True)
     parser.add_argument('--mode', choices=('group', 'joint', 'identity'), required=True)
     parser.add_argument('--steps', type=int, default=128)
+    parser.add_argument('--support', type=int, default=3)
     parser.add_argument('--reuse-native')
     parser.add_argument('--manifest', default='.cache/research-v2/synthetic-dev/manifest.jsonl')
     parser.add_argument('--full-development', action='store_true')
@@ -21,7 +22,7 @@ def main():
     root = Path('results/research-v2') / args.run / args.direction
     root.mkdir(parents=True, exist_ok=True)
     train = ['train', '--direction', args.direction, '--run', args.run, '--steps', str(args.steps),
-             '--calibration', '128', '--learning-rate', '0.00001', '--accumulate', '4',
+             '--calibration', '128', '--support', str(args.support), '--learning-rate', '0.00001', '--accumulate', '4',
              '--copy-every', '4', '--dev-copy-every', '4', '--calibration-copy-every', '4']
     if args.mode == 'joint':
         train.append('--joint-kv')
