@@ -2,7 +2,7 @@
 
 This study evaluates **Ministral 3 8B → Qwen3 14B** and **Qwen3 14B → Ministral 3 8B** with separate adapters. The base models stay frozen. The mapper learns from SQuAD and QuALITY training documents, with article-level development separation.
 
-[35-paper literature review](LITERATURE.md) · [Fixed protocol](protocol.md) · [Source manifest](sources.json)
+[35-paper literature review](LITERATURE.md) · [Method and information boundaries](METHOD.md) · [Fixed protocol](protocol.md) · [Source manifest](sources.json)
 
 ## What changed
 
@@ -83,3 +83,5 @@ The report recomputes scores from saved generations and checks every expected ca
 The OneTriangle post uses different model pairs and serving conditions. Its published numbers cannot serve as a direct baseline for this pair. A stronger result requires a matched comparison with its described mapping and repair method, including source prefill, alignment, mapping, receiver work and uncertainty. Reverse transfer is particularly relevant when the larger source model has already processed the context; a fresh larger-model prefill has its own cost.
 
 RULER uses the pinned NVIDIA generators with 128 examples per task/length, shared Qwen-sized text across directions, and official string-match metrics. The project separates the final question from the cached prefix and uses the models' chat templates, so these results must be labeled as this protocol rather than a reproduced RULER leaderboard score. The raw generated examples and corpus hashes are retained locally for exact reruns.
+
+The pinned QA generator could loop forever when its document-count decrement crossed below the number of required evidence documents. [The recorded patch](patches/ruler-qa-minimum.patch) preserves that minimum and raises an explicit error if the evidence itself cannot fit. It does not discard questions or trim their evidence.

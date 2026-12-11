@@ -5,7 +5,9 @@
     "title": "Cache-to-Cache: Direct Semantic Communication Between Large Language Models",
     "url": "https://arxiv.org/html/2510.03215",
     "characters": 87784,
-    "sha256": "9efdd094666b49efa4ad184868a3ba29fa0d400da15f9de308aeb11ee1e9fd19"
+    "sha256": "9efdd094666b49efa4ad184868a3ba29fa0d400da15f9de308aeb11ee1e9fd19",
+    "versioned_url": "https://arxiv.org/html/2510.03215v2",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2601.06123",
@@ -13,7 +15,9 @@
     "title": "Latent Space Communication via K-V Cache Alignment",
     "url": "https://arxiv.org/html/2601.06123",
     "characters": 52141,
-    "sha256": "438e9d163a1b77b1d44ee9d4c6dcecab0d6366f7f39818f6b40ed465362b5f16"
+    "sha256": "438e9d163a1b77b1d44ee9d4c6dcecab0d6366f7f39818f6b40ed465362b5f16",
+    "versioned_url": "https://arxiv.org/html/2601.06123v1",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2605.22863",
@@ -21,7 +25,9 @@
     "title": "Latent Cache Flow: Model-to-Model Communication Without Text",
     "url": "https://arxiv.org/html/2605.22863",
     "characters": 48225,
-    "sha256": "d5f2a6e721d00b19c0096efabfd54f63acee0d9a7f1a6f0bb14bb80f88205d3b"
+    "sha256": "d5f2a6e721d00b19c0096efabfd54f63acee0d9a7f1a6f0bb14bb80f88205d3b",
+    "versioned_url": "https://arxiv.org/html/2605.22863v2",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2606.13594",
@@ -29,7 +35,9 @@
     "title": "See What I See, Know What I Think: Dense Latent Communication Across Heterogeneous Agents",
     "url": "https://arxiv.org/html/2606.13594",
     "characters": 76010,
-    "sha256": "c258226b519f3b73feb64d3742538bffb3e430e18c5bc3de2618bdda010ce46b"
+    "sha256": "c258226b519f3b73feb64d3742538bffb3e430e18c5bc3de2618bdda010ce46b",
+    "versioned_url": "https://arxiv.org/html/2606.13594v2",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2608.03893",
@@ -37,7 +45,9 @@
     "title": "Cross-Model KV Cache Transfer in LLM Families: A Closed-Form Linear Mapping for Prefill Reuse",
     "url": "https://arxiv.org/html/2608.03893",
     "characters": 70374,
-    "sha256": "868480dd73d808fb5ebf89a71ea8ccfe5c260773353f31b9e9c13d62ff9fdbe5"
+    "sha256": "868480dd73d808fb5ebf89a71ea8ccfe5c260773353f31b9e9c13d62ff9fdbe5",
+    "versioned_url": "https://arxiv.org/html/2608.03893v1",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2609.32610",
@@ -45,7 +55,9 @@
     "title": "KV-Lingo: Learning KV-Cache Translators with Distillation",
     "url": "https://arxiv.org/html/2609.32610",
     "characters": 279527,
-    "sha256": "00e56163c8fcdfea0c2d648fbe9b1b04ad41b455653190ee9d47ce330fda555d"
+    "sha256": "00e56163c8fcdfea0c2d648fbe9b1b04ad41b455653190ee9d47ce330fda555d",
+    "versioned_url": "https://arxiv.org/html/2609.32610v1",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2609.00891",
@@ -53,7 +65,9 @@
     "title": "CacheBridge: Efficient Cross-Model KV Transfer for Multi-Model LLM Serving",
     "url": "https://arxiv.org/html/2609.00891",
     "characters": 113294,
-    "sha256": "17af7cb81c2a45881d4705e336da03751f8a07ad4e7adb8fe9d3cf6dee3d2e1c"
+    "sha256": "17af7cb81c2a45881d4705e336da03751f8a07ad4e7adb8fe9d3cf6dee3d2e1c",
+    "versioned_url": "https://arxiv.org/html/2609.00891v2",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2608.30963",
@@ -61,7 +75,9 @@
     "title": "A Universal Context-Reuse Layer for Cross-Model KV Sharing",
     "url": "https://arxiv.org/html/2608.30963",
     "characters": 35228,
-    "sha256": "52bfee6d03caf6329dd84212ebff3289b015ba443ba6b7777a868dfba92f97a9"
+    "sha256": "52bfee6d03caf6329dd84212ebff3289b015ba443ba6b7777a868dfba92f97a9",
+    "versioned_url": "https://arxiv.org/html/2608.30963v1",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2607.28979",
@@ -69,7 +85,9 @@
     "title": "KV Cache Translation across Heterogeneous Large Language Models",
     "url": "https://arxiv.org/html/2607.28979",
     "characters": 147763,
-    "sha256": "0d5c21eacee4bb6f61a3435f060a1df95af1e5443d6dd8d7b9ad5ed0b377d0f7"
+    "sha256": "0d5c21eacee4bb6f61a3435f060a1df95af1e5443d6dd8d7b9ad5ed0b377d0f7",
+    "versioned_url": "https://arxiv.org/html/2607.28979v2",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2411.02820",
@@ -77,7 +95,9 @@
     "title": "DroidSpeak: KV Cache Sharing for Cross-LLM Communication and Multi-LLM Serving",
     "url": "https://arxiv.org/html/2411.02820",
     "characters": 72715,
-    "sha256": "d884d9f52d54b86a24ff08ddd3ec8e6ed7158e3e95571bebf18cff0c759d736a"
+    "sha256": "d884d9f52d54b86a24ff08ddd3ec8e6ed7158e3e95571bebf18cff0c759d736a",
+    "versioned_url": "https://arxiv.org/html/2411.02820v4",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2405.16444",
@@ -85,7 +105,9 @@
     "title": "CacheBlend : Fast Large Language Model Serving for RAG with Cached Knowledge Fusion",
     "url": "https://arxiv.org/html/2405.16444",
     "characters": 74393,
-    "sha256": "e4b0464df9c4b66e3dd2bcad173a38e997b73df95d43d16b218078be878c3ae3"
+    "sha256": "e4b0464df9c4b66e3dd2bcad173a38e997b73df95d43d16b218078be878c3ae3",
+    "versioned_url": "https://arxiv.org/html/2405.16444v3",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2309.17453",
@@ -93,7 +115,9 @@
     "title": "Efficient Streaming Language Models with Attention Sinks",
     "url": "https://arxiv.org/html/2309.17453",
     "characters": 70570,
-    "sha256": "f1a8b51d6ac4f128118c9b25d1fc6c318de1ef4116beec5aa37d0c4e59d564d3"
+    "sha256": "f1a8b51d6ac4f128118c9b25d1fc6c318de1ef4116beec5aa37d0c4e59d564d3",
+    "versioned_url": "https://arxiv.org/html/2309.17453v4",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2306.14048",
@@ -101,7 +125,9 @@
     "title": "H 2 \u200b O \\textsc{H}_{2}\\textsc{O} : Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models",
     "url": "https://arxiv.org/html/2306.14048",
     "characters": 161235,
-    "sha256": "bd8d6292d687f4a2db640b6f015280e24d1405c3480fe08949da735aa273d906"
+    "sha256": "bd8d6292d687f4a2db640b6f015280e24d1405c3480fe08949da735aa273d906",
+    "versioned_url": "https://arxiv.org/html/2306.14048v3",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2404.14469",
@@ -109,7 +135,9 @@
     "title": "SnapKV: LLM Knows What You are Looking for Before Generation",
     "url": "https://arxiv.org/html/2404.14469",
     "characters": 50804,
-    "sha256": "6ab92ed5ba493b3ebec51f2f3d3010397e128ba379db2954bb0fb38c8b237aa4"
+    "sha256": "6ab92ed5ba493b3ebec51f2f3d3010397e128ba379db2954bb0fb38c8b237aa4",
+    "versioned_url": "https://arxiv.org/html/2404.14469v2",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2406.02069",
@@ -117,7 +145,9 @@
     "title": "PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling",
     "url": "https://arxiv.org/html/2406.02069",
     "characters": 88612,
-    "sha256": "cf7ff8e5b14cfb84888185d9e6cb09250eaa11363aab2b8780d02d2845cd5fd7"
+    "sha256": "cf7ff8e5b14cfb84888185d9e6cb09250eaa11363aab2b8780d02d2845cd5fd7",
+    "versioned_url": "https://arxiv.org/html/2406.02069v4",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2407.11550",
@@ -125,7 +155,9 @@
     "title": "Ada-KV: Optimizing KV Cache Eviction by Adaptive Budget Allocation for Efficient LLM Inference",
     "url": "https://arxiv.org/html/2407.11550",
     "characters": 102814,
-    "sha256": "9f85f0e38f73f306433de0920c9c952eea0781f03a74dbf30fa55992a2b2d512"
+    "sha256": "9f85f0e38f73f306433de0920c9c952eea0781f03a74dbf30fa55992a2b2d512",
+    "versioned_url": "https://arxiv.org/html/2407.11550v5",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2406.10774",
@@ -133,7 +165,9 @@
     "title": "Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference",
     "url": "https://arxiv.org/html/2406.10774",
     "characters": 40912,
-    "sha256": "a2bf6f1af32d968903c63a83bdc9e9a2ac36b6f061d4390e63cff93c77f3ed42"
+    "sha256": "a2bf6f1af32d968903c63a83bdc9e9a2ac36b6f061d4390e63cff93c77f3ed42",
+    "versioned_url": "https://arxiv.org/html/2406.10774v2",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2402.02750",
@@ -141,7 +175,9 @@
     "title": "KIVI : A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
     "url": "https://arxiv.org/html/2402.02750",
     "characters": 58752,
-    "sha256": "a27d5adc1d975904d32e6f6e5968aa12811a83d3fe63ddd9a9906d23a212b4a7"
+    "sha256": "a27d5adc1d975904d32e6f6e5968aa12811a83d3fe63ddd9a9906d23a212b4a7",
+    "versioned_url": "https://arxiv.org/html/2402.02750v2",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2401.18079",
@@ -149,7 +185,9 @@
     "title": "KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization",
     "url": "https://arxiv.org/html/2401.18079",
     "characters": 97448,
-    "sha256": "1db6046d8404fad86567ea74cedc6e506eaca2d3e83f7e580106d62ce0e8b347"
+    "sha256": "1db6046d8404fad86567ea74cedc6e506eaca2d3e83f7e580106d62ce0e8b347",
+    "versioned_url": "https://arxiv.org/html/2401.18079v6",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2310.07240",
@@ -157,7 +195,9 @@
     "title": "CacheGen: KV Cache Compression and Streaming for Fast Large Language Model Serving",
     "url": "https://arxiv.org/html/2310.07240",
     "characters": 114510,
-    "sha256": "e73b54914a563072705903a19805d421b9d748f539fa87c123d1940c716d3db9"
+    "sha256": "e73b54914a563072705903a19805d421b9d748f539fa87c123d1940c716d3db9",
+    "versioned_url": "https://arxiv.org/html/2310.07240v6",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2309.06180",
@@ -165,7 +205,9 @@
     "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
     "url": "https://arxiv.org/html/2309.06180",
     "characters": 80716,
-    "sha256": "4e972971d3f0f87e81a29f178ecf1330bd494d6602efc3974575eb8922b8e215"
+    "sha256": "4e972971d3f0f87e81a29f178ecf1330bd494d6602efc3974575eb8922b8e215",
+    "versioned_url": "https://arxiv.org/html/2309.06180v1",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2205.14135",
@@ -173,7 +215,9 @@
     "title": "FlashAttention : Fast and Memory-Efficient Exact Attention with IO-Awareness",
     "url": "https://arxiv.org/html/2205.14135",
     "characters": 132973,
-    "sha256": "688ae972d835c9d5e469e56e2974ae6174b2a2213f41e2b15389a0a8ad89ed1c"
+    "sha256": "688ae972d835c9d5e469e56e2974ae6174b2a2213f41e2b15389a0a8ad89ed1c",
+    "versioned_url": "https://arxiv.org/html/2205.14135v2",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2307.08691",
@@ -181,7 +225,9 @@
     "title": "FlashAttention-2 : Faster Attention with Better Parallelism and Work Partitioning",
     "url": "https://arxiv.org/html/2307.08691",
     "characters": 46668,
-    "sha256": "b961cbf936406ff075926ace4e86903381acf6e3b526828205c4f3479348f942"
+    "sha256": "b961cbf936406ff075926ace4e86903381acf6e3b526828205c4f3479348f942",
+    "versioned_url": "https://arxiv.org/html/2307.08691v1",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2305.13245",
@@ -189,7 +235,9 @@
     "title": "GQA : Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
     "url": "https://arxiv.org/html/2305.13245",
     "characters": 24819,
-    "sha256": "604bf89fc7ea321637fe1caac97517a7e93996f46be478c80e08aaea50f54e26"
+    "sha256": "604bf89fc7ea321637fe1caac97517a7e93996f46be478c80e08aaea50f54e26",
+    "versioned_url": "https://arxiv.org/html/2305.13245v3",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2104.09864",
@@ -197,7 +245,9 @@
     "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
     "url": "https://arxiv.org/html/2104.09864",
     "characters": 61034,
-    "sha256": "21209ba9004f914ed2c04074a9529a60d7446e47cbcb4222e5160868de65dcfa"
+    "sha256": "21209ba9004f914ed2c04074a9529a60d7446e47cbcb4222e5160868de65dcfa",
+    "versioned_url": "https://arxiv.org/html/2104.09864v5",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2309.00071",
@@ -205,7 +255,9 @@
     "title": "YaRN: Efficient Context Window Extension of Large Language Models",
     "url": "https://arxiv.org/html/2309.00071",
     "characters": 59227,
-    "sha256": "5a2c0c6a3071b43e66f28cb7a27ccde654c1722b55a7a6bf657d0b24a0cc034d"
+    "sha256": "5a2c0c6a3071b43e66f28cb7a27ccde654c1722b55a7a6bf657d0b24a0cc034d",
+    "versioned_url": "https://arxiv.org/html/2309.00071v3",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2308.14508",
@@ -213,7 +265,9 @@
     "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
     "url": "https://arxiv.org/html/2308.14508",
     "characters": 67480,
-    "sha256": "769261a0c5daced63331ee4fb1a024000b0323f7e778bd3ab8dede7b32d5ca2c"
+    "sha256": "769261a0c5daced63331ee4fb1a024000b0323f7e778bd3ab8dede7b32d5ca2c",
+    "versioned_url": "https://arxiv.org/html/2308.14508v2",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2412.15204",
@@ -221,7 +275,9 @@
     "title": "LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks Thanks: Equal contribution. Author contributions are listed in Appendix A .",
     "url": "https://arxiv.org/html/2412.15204",
     "characters": 86978,
-    "sha256": "594b6a63fc6c9f1dba0275d0549fc8023bb217d4dc76de473719935c3c48c868"
+    "sha256": "594b6a63fc6c9f1dba0275d0549fc8023bb217d4dc76de473719935c3c48c868",
+    "versioned_url": "https://arxiv.org/html/2412.15204v2",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2404.06654",
@@ -229,7 +285,9 @@
     "title": "Ruler : What\u2019s the Real Context Size of Your Long-Context Language Models?",
     "url": "https://arxiv.org/html/2404.06654",
     "characters": 84220,
-    "sha256": "148b6d641b4992ad2afe21aae710bccf03a1e4062eb5f1f3e35ef4c58d4bae8e"
+    "sha256": "148b6d641b4992ad2afe21aae710bccf03a1e4062eb5f1f3e35ef4c58d4bae8e",
+    "versioned_url": "https://arxiv.org/html/2404.06654v3",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2307.03172",
@@ -237,7 +295,9 @@
     "title": "Lost in the Middle: How Language Models Use Long Contexts",
     "url": "https://arxiv.org/html/2307.03172",
     "characters": 60665,
-    "sha256": "d585d641f4c2fedb4c25da1b7f2be7087ae39a78ad1f6122e3f3e01eece16be6"
+    "sha256": "d585d641f4c2fedb4c25da1b7f2be7087ae39a78ad1f6122e3f3e01eece16be6",
+    "versioned_url": "https://arxiv.org/html/2307.03172v3",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2112.08608",
@@ -245,7 +305,9 @@
     "title": "QuALITY: Question Answering with Long Input Texts, Yes!",
     "url": "https://arxiv.org/html/2112.08608",
     "characters": 87656,
-    "sha256": "754ff1a993f73bd95fd18cd156d26c035712fd1d22d3f83312f20c3687125819"
+    "sha256": "754ff1a993f73bd95fd18cd156d26c035712fd1d22d3f83312f20c3687125819",
+    "versioned_url": "https://arxiv.org/html/2112.08608v2",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2105.03011",
@@ -253,7 +315,9 @@
     "title": "A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers",
     "url": "https://arxiv.org/html/2105.03011",
     "characters": 49842,
-    "sha256": "a2ef33088aea6f3aeddb61891e7e196ce7f805f457cee3d6af446b77aafa64b7"
+    "sha256": "a2ef33088aea6f3aeddb61891e7e196ce7f805f457cee3d6af446b77aafa64b7",
+    "versioned_url": "https://arxiv.org/html/2105.03011v1",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "2405.14366",
@@ -261,7 +325,9 @@
     "title": "MiniCache:\nKV Cache Compression in Depth Dimension for Large Language Models",
     "url": "https://arxiv.org/html/2405.14366",
     "characters": 81106,
-    "sha256": "3a78ae8dca8869f3ac5bbd05763d16fb76462b570029a367f9ea1aed5a9e0623"
+    "sha256": "3a78ae8dca8869f3ac5bbd05763d16fb76462b570029a367f9ea1aed5a9e0623",
+    "versioned_url": "https://arxiv.org/html/2405.14366v2",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "1905.10044",
@@ -269,7 +335,9 @@
     "title": "BoolQ: Exploring the Surprising Difficulty of Natural Yes/No Questions",
     "url": "https://arxiv.org/html/1905.10044",
     "characters": 53738,
-    "sha256": "793f8e4fdc684be0c90384ed6d0fb163485adaeb6874380044ccac02116cf176"
+    "sha256": "793f8e4fdc684be0c90384ed6d0fb163485adaeb6874380044ccac02116cf176",
+    "versioned_url": "https://arxiv.org/html/1905.10044v1",
+    "reviewed_on": "2026-12-12"
   },
   {
     "id": "1809.09600",
@@ -277,6 +345,8 @@
     "title": "HotpotQA : A Dataset for Diverse, Explainable Multi-hop Question Answering",
     "url": "https://arxiv.org/html/1809.09600",
     "characters": 49372,
-    "sha256": "ea477403414f81a99daa37f7f609cf40b55819bc620a292e476c3b684ee15932"
+    "sha256": "ea477403414f81a99daa37f7f609cf40b55819bc620a292e476c3b684ee15932",
+    "versioned_url": "https://arxiv.org/html/1809.09600v1",
+    "reviewed_on": "2026-12-12"
   }
 ]

@@ -1,0 +1,53 @@
+# Method and information boundaries
+
+The current experiment translates a complete document prefix before the receiver sees the question. It fits one adapter per ordered model pair. It does not establish a universal adapter for unseen models or support incremental token-by-token cache updates.
+
+```mermaid
+flowchart LR
+    D[Document] --> S[Sender tokenizer and prefill]
+    D --> T[Receiver tokenizer: byte offsets]
+    S --> K[Source keys and values]
+    K --> A[Shared-boundary groups]
+    T --> A
+    A --> M[Layerwise affine maps]
+    M --> R[Receiver normalization and RoPE]
+    R --> C[Native header + translated document cache]
+    C --> G[Receiver generation]
+    Q[Question] --> G
+```
+
+## Token alignment
+
+Each tokenizer supplies spans in the original text. The runtime converts character offsets to UTF-8 byte offsets. It keeps repeated spans caused by byte-fallback tokens and assigns whitespace gaps to the following token.
+
+The intersection of source and receiver token-end boundaries divides the document into groups. A group's source states are averaged, and every receiver token in that group receives that average before projection. For a toy span `[0, 6)`, three source pieces and two receiver pieces can therefore share one complete group. No padding tokens are invented and no source piece is silently dropped.
+
+This follows the shared-boundary idea in KV-Lingo, with target-row averaging in this implementation. Within a group, a source state can include bytes beyond the end of a particular receiver token. That is permitted by this complete-prefix protocol: all document bytes are available before any question or answer tokens. It must not be described as a causal streaming translator.
+
+## Projection and normalization
+
+For receiver layer `l`, the mapper concatenates aligned states from three neighboring source layers around the same relative depth. Separate affine maps translate keys and values. The source and receiver have independent layer counts, KV-head layouts, token counts and header lengths.
+
+The first pilot removes source RoPE, projects stored keys, restores the receiver's key-norm magnitude, and applies receiver RoPE. The revised experiment maps pre-normalization keys and then applies the receiver's actual key normalization and RoPE. Source layers with key normalization retain their pre-normalization keys during prefill; this adds a sidecar to the ordinary source cache. Source layers without key normalization can recover unrotated keys from their stored cache.
+
+The receiver header is computed natively once. Document keys use receiver positions beginning immediately after that header. The implementation uses the model's configured rotary frequencies at the actual sequence length. Removing the old 4k lookup-table limit does not extend a model beyond its configured context window.
+
+## Fitting and selection
+
+Centered ridge regression initializes the affine maps from 128 training documents. Each document contributes at most 192 uniformly spaced positions, while the model still processes the complete selected prefix. The calibration lengths cycle through 512, 1k, 2k and 4k tokens.
+
+A rank-32 residual then changes each map. Both base models remain frozen; gradients pass through the receiver into the adapter. The loss is forward KL from the receiver's native-cache next-token distribution to its translated-cache distribution. Training alternates natural-text continuations with question-and-answer continuations. Question-answer examples include a short instruction-boundary region in the loss, so answer formatting is trained as well as content.
+
+The current run uses 384 optimizer updates, four documents per update, AdamW, a learning rate of `1e-5`, a 32-update warmup and gradient clipping at 1.0. Training prefixes reach roughly 8k for continuation examples, with question-answer documents capped at 12,288 tokens. Longer test documents therefore measure length generalization. Thirty-two development loss cases select a checkpoint every 64 updates; the initial ridge map is eligible to win. Separate generated-answer checks test whether lower KL improves the intended behavior.
+
+The article split and training data hashes are fixed. Full-document overlap is checked against the complete public evaluation manifest. There is one training seed in the current experiment. Evaluation bootstrap intervals quantify variation across documents, not variation from retraining the adapter.
+
+## Native repair and serving costs
+
+Development ablations test native initial-token replacement, receiver recomputation of the last 128 document tokens, and native first-layer KV projection. Tail recomputation attends to the translated earlier cache, so it is an approximate repair. Its states are not equivalent to full native prefill.
+
+The first layer's keys and values depend on token embeddings and local normalization/projection, before that layer attends across the document. They can be computed without running deeper receiver layers. This experiment still uses receiver-derived weights; a sender-only implementation would need the projection data or a precomputed token lookup table. BF16 matrix shapes can introduce small numerical differences from the native full-prefix calculation, which the control records.
+
+The portable plain mapper exports receiver key-normalization weights, rotary frequencies and the native header alongside the fitted maps. Its sender process loads its own model and the receiver tokenizer. The receiver process loads its own model and a KV-only packet, then reads the question. Sender-side mapping produces the full receiver KV payload, so cross-family transfer alone does not reduce transport bytes.
+
+Full-request timing includes tokenization, source prefill, mapping, receiver cache import and first-token selection. Cached-source handoff timing excludes source prefill and states the sidecar requirement. Native timing uses a single optimized full-prompt prefill. All current measurements use one H100 at batch one; they do not measure network transfer or concurrent vLLM serving.

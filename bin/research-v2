@@ -8,6 +8,6 @@ command="$1"
 shift
 case "$command" in
   coverage) exec .venv/bin/python -u -m research.coverage "$@" ;;
-  diagnostic|train|evaluate|development|long_control|portable|runtime_control|timing|repair) exec flock .cache/experiment.lock .venv/bin/python -u -m "research.$command" "$@" ;;
+  diagnostic|train|evaluate|development|long_control|portable|runtime_control|timing|repair|execution_control) exec flock .cache/experiment.lock .venv/bin/python -u -m "research.$command" "$@" ;;
   *) echo "Unknown research command" >&2; exit 2 ;;
 esac

@@ -129,7 +129,7 @@ def generate(args):
                 counts[key] = 0
                 for line in (dest / str(length) / task / 'validation.jsonl').open():
                     row = json.loads(line)
-                    marker = '\nWhat are all the special magic' if settings['task'] == 'niah' else '\nQuestion:'
+                    marker = '\nWhat ' if settings['task'] == 'niah' else '\nQuestion:'
                     split = row['input'].rfind(marker)
                     if split < 0:
                         raise ValueError(f'Cannot identify question boundary in {task}')

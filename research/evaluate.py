@@ -6,17 +6,18 @@ from pathlib import Path
 import time
 
 import torch
-from speculative_encoding import prompts
-from speculative_encoding.serving.hf_engine import answer_batch
 
 from common import gpu_idle_for_us, write_json
 from research.metrics import score_result
-from research.fast_runtime import FastTransfer
-from research.runtime import prefill, tensor_from_cache
+from research.execution import ExecutionTransfer
+from research.inference import native_prefix, decode, native_protocol
 
 
-class Evaluator(FastTransfer):
+class Evaluator(ExecutionTransfer):
     def answer(self, row, arm, limit):
+        empty_key = (row['question'], limit)
+        if arm == 'empty' and empty_key in getattr(self, '_empty_answers', {}):
+            return dict(self._empty_answers[empty_key], reused_question_only=True)
         key = (arm, row['docid'])
         if getattr(self, '_prefix_key', None) != key:
             self._prefix = None
@@ -24,14 +25,16 @@ class Evaluator(FastTransfer):
                 prefix = self.mapped(row['doc'])
             else:
                 model, tok, header = (self.src, self.st, self.sh) if arm == 'source' else (self.dst, self.tt, self.th)
-                ids = header + ([] if arm == 'empty' else tok.encode(row['doc'], add_special_tokens=False))
-                prefix = tensor_from_cache(prefill(model, ids))
+                prefix = native_prefix(model, tok, header, '' if arm == 'empty' else row['doc'])
             self._prefix = prefix
             self._prefix_key = key
         model, tok, name = (self.src, self.st, self.source_name) if arm == 'source' else (self.dst, self.tt, self.target_name)
-        question = prompts.render_question(tok, row['question'], model=name, metric='free',
-                                           max_tokens=limit, sampling={'temperature': 0.0})
-        return answer_batch(model, tok, self._prefix, None, [question], top_logprobs=0)[0]
+        answer = decode(model, tok, name, self._prefix, row['question'], limit)
+        if arm == 'empty':
+            if not hasattr(self, '_empty_answers'):
+                self._empty_answers = {}
+            self._empty_answers[empty_key] = dict(text=answer['text'], finish_reason=answer.get('finish_reason'))
+        return answer
 
 
 @torch.inference_mode()
@@ -46,7 +49,12 @@ def main():
     parser.add_argument('--max-tokens', type=int, default=128)
     parser.add_argument('--limit', type=int, default=0)
     parser.add_argument('--reuse-native', type=Path)
+    parser.add_argument('--source-chunk', type=int, default=1024, help='Zero prefills the source in one pass')
+    parser.add_argument('--matmul-precision', choices=('highest', 'high'), default='highest')
     args = parser.parse_args()
+    if args.source_chunk < 0:
+        parser.error('--source-chunk must be nonnegative')
+    torch.set_float32_matmul_precision(args.matmul_precision)
     args.out.mkdir(exist_ok=True, parents=True)
     manifest_path = args.manifest
     rows = [json.loads(line) for line in manifest_path.open()]
@@ -56,8 +64,10 @@ def main():
                   manifest_sha256=sha256(manifest_path.read_bytes()).hexdigest(),
                   tasks=args.tasks, arms=args.arms, max_tokens=args.max_tokens, limit=args.limit,
                   reuse_native=str(args.reuse_native) if args.reuse_native else None,
+                  source_chunk=args.source_chunk, matmul_precision=args.matmul_precision,
+                  native_protocol=native_protocol(),
                   code_sha256={str(p): sha256(p.read_bytes()).hexdigest() for p in
-                               (Path(__file__), Path('research/runtime.py'), Path('research/fast_runtime.py'), Path('bench/scoring.py'), Path('research/metrics.py'))})
+                               (Path(__file__), Path('research/runtime.py'), Path('research/fast_runtime.py'), Path('research/execution.py'), Path('bench/scoring.py'), Path('research/metrics.py'), Path('research/inference.py'))})
     config_path = args.out / 'config.json'
     if config_path.exists() and json.loads(config_path.read_text()) != config:
         raise ValueError('Cannot resume with a changed checkpoint, manifest or generation configuration')
@@ -70,10 +80,10 @@ def main():
     reusable = None
     if args.reuse_native:
         reusable = json.loads((args.reuse_native / 'config.json').read_text())
-        if reusable['direction'] == args.direction or any(reusable[k] != config[k] for k in
-                ('manifest_sha256', 'max_tokens', 'code_sha256')):
-            raise ValueError('Native reuse requires opposite direction and identical data, generation and code')
+        if any(reusable[k] != config[k] for k in ('manifest_sha256', 'max_tokens', 'native_protocol')):
+            raise ValueError('Native reuse requires identical data, models, generation and native inference protocol')
     runner = Evaluator(args.direction)
+    runner.source_chunk = args.source_chunk
     runner.adapter(args.adapter)
     counts = Counter()
     for arm in args.arms:
@@ -91,7 +101,12 @@ def main():
             gpu_idle_for_us()
             started = time.perf_counter()
             try:
-                reused_path = args.reuse_native / row['task'] / ('target' if arm == 'source' else 'source') / path.name if reusable and arm in ('source', 'target') else None
+                reused_path = None
+                if reusable and arm != 'transfer':
+                    same_direction = reusable['direction'] == args.direction
+                    if same_direction or arm in ('source', 'target'):
+                        old_arm = arm if same_direction else ('target' if arm == 'source' else 'source')
+                        reused_path = args.reuse_native / row['task'] / old_arm / path.name
                 if reused_path:
                     result = json.loads(reused_path.read_text())
                     if result['status'] != 'ok' or result['case'] != row['case'] or result['docid'] != row['docid']:
@@ -103,6 +118,7 @@ def main():
                     result = dict(case=row['case'], docid=row['docid'], task=row['task'], arm=arm,
                                   lengths=row['lengths'], status='ok', text=answer['text'],
                                   finish_reason=answer.get('finish_reason'),
+                                  reused_question_only=answer.get('reused_question_only', False),
                                   score=score_result(row, answer['text']),
                                   seconds=time.perf_counter() - started)
             except (torch.OutOfMemoryError, ValueError) as error:

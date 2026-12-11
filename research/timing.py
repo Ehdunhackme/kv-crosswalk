@@ -11,7 +11,8 @@ from speculative_encoding.encode import cache_from_prefix
 
 from bench.data import extend
 from common import gpu_idle_for_us, write_json
-from research.fast_runtime import FastTransfer
+from research.execution import ExecutionTransfer
+from research.inference import native_protocol
 
 
 def sync_time():
@@ -107,12 +108,21 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--lengths', type=int, nargs='+', default=[256, 512, 1024, 2048, 4096, 8192, 16384])
     parser.add_argument('--cases', type=int, default=16)
+    parser.add_argument('--source-chunk', type=int, default=1024)
+    parser.add_argument('--matmul-precision', choices=('highest', 'high'), default='highest')
     args = parser.parse_args()
+    if args.source_chunk < 0:
+        parser.error('--source-chunk must be nonnegative')
+    torch.set_float32_matmul_precision(args.matmul_precision)
     args.out.mkdir(parents=True, exist_ok=True)
     config = dict(direction=args.direction, lengths=args.lengths, cases=args.cases,
                   adapter_sha256=sha256(args.adapter.read_bytes()).hexdigest(),
                   device=torch.cuda.get_device_name(), torch=str(torch.__version__),
-                  native='single full-prompt SDPA prefill', transfer='source chunked prefill plus mapping and receiver suffix',
+                  native='single full-prompt SDPA prefill', transfer='source prefill plus mapping and receiver suffix',
+                  source_chunk=args.source_chunk, matmul_precision=args.matmul_precision,
+                  native_protocol=native_protocol(),
+                  code_sha256={str(p): sha256(p.read_bytes()).hexdigest() for p in
+                               (Path(__file__), Path('research/runtime.py'), Path('research/fast_runtime.py'), Path('research/execution.py'))},
                   boundary='host text to greedy first token; tokenization included; no network or disk',
                   handoff_requirement='Source cache includes captured pre-normalization keys when the source applies key normalization.',
                   seed=20261212)
@@ -120,7 +130,8 @@ def main():
         raise ValueError('Changed timing configuration')
     write_json(args.out / 'config.json', config)
     gpu_idle_for_us()
-    runner = FastTransfer(args.direction)
+    runner = ExecutionTransfer(args.direction)
+    runner.source_chunk = args.source_chunk
     runner.adapter(args.adapter)
     dev = [json.loads(line) for line in Path('.cache/research-v2/dev.jsonl').open()]
     dev = [row for row in dev if len(runner.tt.encode(row['doc'], add_special_tokens=False)) < 140]
