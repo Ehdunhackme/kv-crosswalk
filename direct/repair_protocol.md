@@ -1,0 +1,5 @@
+# Native-cache repairs
+
+This diagnostic was designed after the forward comparison showed 5/32 exact IDs for all four alignment methods. Use a new seed, 4021, fixed before the first repair result. Use 16 new manifests per direction (four layouts, two boundary groups and both swap versions), with the already fitted learned adapter. Use its ordinary cache and the native document cache as endpoints.
+
+In separate diagnostic arms replace all document keys, all document values, or both keys and values at the character spans of the correct ID and the one-letter decoy. Selecting both IDs preserves the swap symmetry. Compare the two-ID intervention to an equal number of randomly selected non-ID document token positions. The random control excludes all six ID spans, uses a fixed per-layout seed, and matches count without matching distance or content. Use the same fixed receiver header in every arm. Keep selected masks in the evidence. Count strict free-response matches and two-candidate preference. Comparisons are paired by case. These interventions require native document states and cannot be used for prefill savings.
