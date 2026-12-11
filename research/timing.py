@@ -1,4 +1,5 @@
 import argparse
+import gc
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -41,6 +42,8 @@ def receiver_first(runner, prefix, question):
 def measure(runner, row, arms):
     results = {}
     for arm in arms:
+        gc.collect()
+        torch.cuda.synchronize()
         torch.cuda.reset_peak_memory_stats()
         if arm in ('target', 'source'):
             model, tok, header, name = (runner.dst, runner.tt, runner.th, runner.target_name) if arm == 'target' else (
@@ -125,6 +128,7 @@ def main():
                   code_sha256={str(p): sha256(p.read_bytes()).hexdigest() for p in
                                (Path(__file__), Path('research/runtime.py'), Path('research/fast_runtime.py'), Path('research/execution.py'), Path('research/token_features.py'))},
                   boundary='host text to greedy first token; tokenization included; no network or disk',
+                  memory_scope='Peak allocated CUDA bytes with both models and the adapter resident; not a standalone native-serving footprint.',
                   handoff_requirement='Source cache includes captured pre-normalization keys when the source applies key normalization.',
                   seed=20261212)
     if (args.out / 'config.json').exists() and json.loads((args.out / 'config.json').read_text()) != config:
