@@ -6,6 +6,8 @@ The target is accurate, faster context handoff for Ministral 3 8B ↔ Qwen3 14B.
 
 Use training-split documents for fitting and a disjoint, article-level development split for checkpoint selection. Keep benchmark questions and reference answers out of training. Previously published benchmark items may be used to diagnose failure mechanisms, with this use stated explicitly. Final evaluation must enumerate every case in BoolQ validation, HotpotQA distractor validation, QuALITY dev and LongBench Qasper test. Record context-window failures and runtime errors per case. A completed run requires one terminal outcome per expected case and explicit coverage counts. Expand long-context evaluation with RULER and LongBench tasks after runtime validation.
 
+Successful completion requires every expected result to have a resolved output; saved errors do not count as successful cases. The fixed RULER grid contains 13 task configurations, three lengths (4k, 8k and 16k), and 128 questions per task/length. Before its first full evaluation, the generation allowance was fixed at 512 tokens for all arms after the independent development run revealed native-answer truncation under the generator's short budgets. Retain those original-budget development outputs and identify their protocol when comparing pilots.
+
 ## Initial experiments
 
 1. Check the memory-bounded runtime against the original export. Test both directions and native cache reinsertion.

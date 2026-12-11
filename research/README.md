@@ -80,11 +80,11 @@ The full evaluator defaults to all questions and four arms: transfer, native rec
 ```bash
 bin/research-v2 evaluate --direction forward \
   --adapter results/research-v2/prenorm-kl-01/forward/best.safetensors \
-  --out results/research-v2/full-forward
+  --out results/research-v2/full-forward --matmul-precision high --source-chunk 0
 bin/research-v2 evaluate --direction reverse \
   --adapter results/research-v2/prenorm-kl-01/reverse/best.safetensors \
   --out results/research-v2/full-reverse \
-  --reuse-native results/research-v2/full-forward
+  --reuse-native results/research-v2/full-forward --matmul-precision high --source-chunk 0
 python -m research.report --forward results/research-v2/full-forward \
   --reverse results/research-v2/full-reverse --out results/research-v2/full-summary.json
 python -m research.plot_full --summary results/research-v2/full-summary.json

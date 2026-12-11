@@ -132,3 +132,37 @@ To regenerate the inputs and run the GPU benchmark, prepare the pinned models as
 The data-preparation step checks both tokenizers' offsets. The runner checks the adapter hash and refuses to combine differing run configurations. The GPU benchmark writes one result per item and can resume in its original output folder. The timing suite rewarms each length. Run `python -m bench.report --audit` to verify the packaged scores again. The benchmark methods, sample exclusions and latency boundaries are in [BENCHMARKS.md](BENCHMARKS.md).
 
 To repeat the full-document overlap check against the adapter’s calibration and training examples after reconstructing the evaluation inputs, run `HF_HUB_OFFLINE=1 python -m bench.overlap` inside the prepared project environment.
+
+## Expanded bidirectional study
+
+The complete-split study has a separate [research guide](research/README.md), [fixed protocol](research/protocol.md) and [experiment ledger](research/EXPERIMENTS.md). Its manifests and outputs live under `.cache/research-v2` and `results/research-v2`; they do not replace the original 430-question evidence. The guide records the source revision needed to resume completed fits. New source hashes require a new run name.
+
+The redesigned historical figures use the unchanged released summary:
+
+```bash
+source env.sh
+PYTHONPATH=".cache/bench-tools:$PYTHONPATH" .venv/bin/python -m research.plot \
+  --summary evidence/public-bench/summary.json --out figures
+```
+
+Each copying pilot keeps its fit, portable export, UUID generation check and natural-question check in one GPU lease. The base language models remain frozen:
+
+```bash
+bin/research-v2 copy_study --direction forward --run group-copy-pilot --mode group
+bin/research-v2 copy_study --direction forward --run joint-copy-pilot --mode joint
+bin/research-v2 copy_study --direction forward --run identity-copy-pilot --mode identity
+```
+
+These are development experiments with 128 updates. They are not complete public benchmark runs. The pilot checkpoint is selected by the fixed mixture of natural and independently generated copying loss cases. Its UUID answer check uses the original development generation budget; the final RULER protocol uses 512 tokens.
+
+For the baseline native-key/value diagnosis and its figure:
+
+```bash
+bin/research-v2 oracle_copy --direction forward \
+  --adapter results/research-v2/prenorm-kl-01/forward/best.safetensors \
+  --out results/research-v2/prenorm-kl-01/forward/oracle-copy
+PYTHONPATH=".cache/bench-tools:$PYTHONPATH" .venv/bin/python -m research.plot_copy_diagnostic \
+  --run results/research-v2/prenorm-kl-01 --directions forward
+```
+
+The native substitutions require full receiver prefill. Their answer scores are diagnostic controls and must not be combined with a fast mapper's timing to claim a quality-versus-speed result.

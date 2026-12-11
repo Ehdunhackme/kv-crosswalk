@@ -8,7 +8,7 @@ KV Crosswalk studies document-cache transfer between **Ministral 3 8B and Qwen3 
 
 ## Earlier benchmark results
 
-We tested the frozen adapter on **430 questions across 339 documents**, including Wikipedia passages, fiction and scientific papers. Native Qwen scored higher on all four tasks. For each comparison, both native models and the sender received the same complete document and question. The mapped path used no native retries.
+We tested the frozen adapter on **430 questions across 339 documents**, including Wikipedia passages, fiction and scientific papers. Native Qwen scored higher on all four tasks. Every arm evaluated the same document-and-question pairs. The transferred prefix was built from the document before the receiver read the question. The mapped path used no native retries.
 
 ![Four public task scores with 95 percent document-bootstrap intervals](figures/public-quality.png)
 
