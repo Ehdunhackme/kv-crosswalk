@@ -60,7 +60,7 @@ def initialize(runner, rows, path, count, support, normalization='pre_norm', ali
     for index, row in enumerate(balanced(rows)[:count]):
         gpu_idle_for_us()
         text = row['doc']
-        if calibration_copy_every and (index + 1) % calibration_copy_every == 0:
+        if calibration_copy_every and (index + index // calibration_copy_every + 1) % calibration_copy_every == 0:
             from research.copy_curriculum import example as copy_example
             text, _, _ = copy_example(runner, index, seed_offset=1_000_000)
         text = clip(text, runner.tt, (512, 1024, 2048, 4096)[index % 4])
