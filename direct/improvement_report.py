@@ -1,8 +1,11 @@
 """Render the follow-up results directly from the two audited summaries."""
 
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
+
+from direct.coverage_report import ID, read_rows
 
 
 def render(evidence):
@@ -50,6 +53,51 @@ def render(evidence):
             )
             counts.append(f"{before}/64 → {after}/64")
         out.append("| " + " | ".join([d.title()] + counts) + " |")
+    out += [
+        "",
+        "### What did the tuned receiver get wrong?",
+        "",
+        "For each unsuccessful North-depot prompt, we classified the first ID-shaped string in the generated answer. An invented ID has the expected format but appears nowhere in the document.",
+        "",
+        "| Direction | Misses out of 128 | Right ID with extra text | One-letter decoy | Other depot ID | Invented ID | No ID found |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    examples = []
+    for d in ("forward", "reverse"):
+        mistakes = Counter()
+        examples_for_direction = []
+        for row in read_rows(evidence / "answer-fit" / (d + ".jsonl")):
+            if row["task"] not in ("test", "replication") or row["tuned"]["strict"]:
+                continue
+            hit = ID.search(row["tuned"]["text"])
+            value = hit.group() if hit else None
+            if value is None:
+                group = "missing"
+            elif value == row["answer"]:
+                group = "format"
+            elif value == row["decoy"]:
+                group = "decoy"
+            elif value in ID.findall(row["document"]):
+                group = "depot"
+            else:
+                group = "invented"
+                examples_for_direction.append((row["case"], row["answer"], value))
+            mistakes[group] += 1
+        out.append(
+            "| "
+            + " | ".join(
+                [d.title(), str(sum(mistakes.values()))]
+                + [str(mistakes[k]) for k in ("format", "decoy", "depot", "invented", "missing")]
+            )
+            + " |"
+        )
+        if examples_for_direction:
+            case, answer, value = sorted(examples_for_direction)[0]
+            examples.append(
+                f"{d.title()} case `{case}` expected `{answer}` and produced `{value}`."
+            )
+    if examples:
+        out.extend(["", " ".join(examples)])
     out += [
         "",
         "## Passage questions",
