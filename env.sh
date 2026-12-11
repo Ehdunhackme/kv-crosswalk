@@ -1,4 +1,4 @@
-export XK_ROOT="$HOME/kv-crosswalk"
+export XK_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export VIRTUAL_ENV="$XK_ROOT/.venv"
 export PATH="$VIRTUAL_ENV/bin:$XK_ROOT/.tools/bin:$PATH"
 export UV_CACHE_DIR="$XK_ROOT/.cache/uv"

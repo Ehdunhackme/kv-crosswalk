@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p vendor logs results .cache
+rev=8521061a90e6607ee4faa3f07a8a47210ab1bc39
+if [[ ! -d vendor/speculative-encoding/.git ]]; then
+  git clone https://github.com/b10-tv/speculative-encoding.git vendor/speculative-encoding
+  git -C vendor/speculative-encoding checkout "$rev"
+fi
+test "$(git -C vendor/speculative-encoding rev-parse HEAD)" = "$rev"
+if [[ ! -x .venv/bin/python ]]; then bash bin/setup; fi
+source env.sh
+.venv/bin/python - <<'PY'
+from huggingface_hub import snapshot_download
+from speculative_encoding.models import CATALOG
+from direct.data import squad
+for key in ("ministral3-8b","qwen3-14b"):
+    model=CATALOG[key]
+    snapshot_download(model.hf_id,revision=model.revision,ignore_patterns=["consolidated*","*.bin","onnx/*","original/*","*.gguf"],max_workers=3)
+squad("train",64)
+squad("dev",20)
+PY

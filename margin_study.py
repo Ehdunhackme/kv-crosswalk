@@ -32,25 +32,7 @@ def add_archive(row, seed):
     return "\n".join(records)
 
 
-def score_questions(tokenizer, question, candidates):
-    questions = []
-    lengths = []
-    for candidate in candidates:
-        ids = tokenizer.encode(candidate, add_special_tokens=False)
-        if not ids or tokenizer.decode(ids) != candidate:
-            raise ValueError(f"Candidate does not round-trip: {candidate}")
-        item = question.to_dict()
-        item.update(metric="nll", continuation_ids=list(question.after_ids) + ids, max_tokens=0)
-        questions.append(item)
-        lengths.append(len(ids))
-    return questions, lengths
-
-
-def log_scores(responses, lengths):
-    values = [-float(item["nll"]) * length for item, length in zip(responses, lengths, strict=True)]
-    if not all(map(math.isfinite, values)):
-        raise ValueError("Nonfinite sequence log probability")
-    return {"correct_logp": values[0], "decoy_logp": values[1], "margin": values[0] - values[1]}
+from common import score_questions, log_scores
 
 
 def main():

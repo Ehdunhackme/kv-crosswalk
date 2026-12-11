@@ -13,26 +13,7 @@ from speculative_encoding.models import CATALOG
 from challenge import make_one_letter_cases
 from corpus import make_cases, QUESTION
 
-SOURCE, TARGET = "ministral3-8b", "qwen3-14b"
-REV = "eec4d43036a15035817418be2e4591b8e42a06cf"
-ID_PATTERN = re.compile(r"(?<![A-Za-z0-9])[A-Z]{3}-[A-Z]{3}-[0-9]{2}(?![A-Za-z0-9])")
-
-
-def gpu_idle_for_us():
-    out = subprocess.check_output(["nvidia-smi", "-i", "0", "--query-compute-apps=pid", "--format=csv,noheader,nounits"],text=True)
-    foreign = [s for s in out.splitlines() if s.strip().isdigit() and int(s.strip())!=os.getpid()]
-    if foreign:
-        raise RuntimeError(f"Other compute processes on GPU 0: {foreign}. Exiting at a resumable boundary.")
-
-
-def write_json(path, obj):
-    tmp=path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(obj,indent=2)+"\n")
-    tmp.replace(path)
-
-
-def score(text, answer):
-    return {"text":text, "strict":text.strip()==answer, "unique_id":ID_PATTERN.findall(text)==[answer]}
+from common import SOURCE, TARGET, REV, gpu_idle_for_us, write_json, score
 
 
 def summary(rows, seconds, gpu_mib):

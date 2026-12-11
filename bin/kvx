@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source env.sh
+export HF_HUB_OFFLINE=1
+case "${1:-}" in
+  pilot|study|check|repair|recolor|replicate|handoff|demo) cmd="$1"; shift ;;
+  *) echo 'Usage: bin/kvx {pilot|study|check|repair|recolor|replicate|handoff|demo} [options]' >&2; exit 2 ;;
+esac
+exec flock -n .cache/experiment.lock .venv/bin/python -u -m "direct.$cmd" "$@"

@@ -1,4 +1,5 @@
 """Build sparse, prefix-causal alignment rows from exact byte offsets."""
+
 from bisect import bisect_right
 
 
