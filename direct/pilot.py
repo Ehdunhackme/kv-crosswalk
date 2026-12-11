@@ -67,12 +67,12 @@ class Ridge:
         self.sy = self.cross.new_zeros(streams, 1, target_width)
         self.count = 0
 
-    def add(self, x, y):
-        self.gram.baddbmm_(x.transpose(1, 2), x)
-        self.cross.baddbmm_(x.transpose(1, 2), y)
-        self.sx += x.sum(1, keepdim=True)
-        self.sy += y.sum(1, keepdim=True)
-        self.count += x.shape[1]
+    def add(self, x, y, weight=1):
+        self.gram.baddbmm_(x.transpose(1, 2), x, alpha=weight)
+        self.cross.baddbmm_(x.transpose(1, 2), y, alpha=weight)
+        self.sx.add_(x.sum(1, keepdim=True), alpha=weight)
+        self.sy.add_(y.sum(1, keepdim=True), alpha=weight)
+        self.count += x.shape[1] * weight
 
     def solve(self):
         mx, my = self.sx / self.count, self.sy / self.count

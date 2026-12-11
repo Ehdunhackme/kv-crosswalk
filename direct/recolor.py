@@ -22,7 +22,7 @@ def fold(w, b, mu_p, mu_y, transform):
     return folded, bias
 
 
-def fit_correction(pair, adapter, docs):
+def fit_correction(pair, adapter, docs, weights=None):
     w, b = adapter["maps"]["learned"]
     heads, width = pair.head.shape[-2:]
     shape = (w.shape[0], heads)
@@ -31,16 +31,18 @@ def fit_correction(pair, adapter, docs):
     p_cov = w.new_zeros(*shape, width, width, dtype=torch.float64)
     y_cov = torch.zeros_like(p_cov)
     count = 0
-    for doc in docs:
+    if weights is None:
+        weights = [1] * len(docs)
+    for doc, weight in zip(docs, weights, strict=True):
         gpu_idle_for_us()
         ss, x = pair.capture(doc)
         ts, y, _ = block(pair.dst, pair.tt, pair.th, doc)
         pred = aligned("learned", x, ss, ts, adapter["theta"]) @ w + b
         for data, total, cov in ((pred, p_sum, p_cov), (y, y_sum, y_cov)):
             z = data.reshape(data.shape[0], len(ts), heads, width).transpose(1, 2).double()
-            total.add_(z.sum(2, keepdim=True))
-            cov.add_(z.transpose(-1, -2) @ z)
-        count += len(ts)
+            total.add_(z.sum(2, keepdim=True), alpha=weight)
+            cov.add_(z.transpose(-1, -2) @ z, alpha=weight)
+        count += len(ts) * weight
     mp, my = p_sum / count, y_sum / count
     cp = p_cov / count - mp.transpose(-1, -2) @ mp
     cy = y_cov / count - my.transpose(-1, -2) @ my
