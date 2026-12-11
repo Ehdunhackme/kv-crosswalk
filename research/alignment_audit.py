@@ -15,9 +15,25 @@ from research.token_features import overlap_rows
 
 def collided_rows(signatures, token_ids):
     groups = defaultdict(list)
-    for signature, token in zip(signatures, token_ids, strict=True):
-        groups[signature].append(token)
-    return sum(len(tokens) for tokens in groups.values() if len(set(tokens)) > 1)
+    for index, (signature, token) in enumerate(zip(signatures, token_ids, strict=True)):
+        groups[signature].append((index, token))
+    return {index for entries in groups.values() if len({token for _, token in entries}) > 1
+            for index, _ in entries}
+
+
+def needle_rows(row, target):
+    text = row['doc'].encode()
+    spans = []
+    for answer in row['refs']:
+        value = answer.encode()
+        start = text.find(value)
+        if start < 0:
+            raise ValueError('Synthetic retrieval reference is absent from its document')
+        while start >= 0:
+            spans.append((start, start + len(value)))
+            start = text.find(value, start + len(value))
+    return {index for index, (start, end) in enumerate(target)
+            if any(start < right and left < end for left, right in spans)}
 
 
 def main():
@@ -44,16 +60,27 @@ def main():
             indices, weights, offsets = overlap_rows(source, target)
             ends = offsets[1:] + [len(indices)]
             overlap_signatures = [(tuple(indices[a:b]), tuple(weights[a:b])) for a, b in zip(offsets, ends)]
+            group_collisions = collided_rows(group_signatures, target_ids)
+            overlap_collisions = collided_rows(overlap_signatures, target_ids)
             block = counters[f'{direction}/{task}']
             block.update(documents=1, source_tokens=len(source_ids), target_tokens=len(target_ids),
-                         group_different_token_collisions=collided_rows(group_signatures, target_ids),
-                         overlap_different_token_collisions=collided_rows(overlap_signatures, target_ids))
+                         group_different_token_collisions=len(group_collisions),
+                         overlap_different_token_collisions=len(overlap_collisions))
+            if task.startswith('ruler_niah'):
+                needles = needle_rows(row, target)
+                block.update(needle_tokens=len(needles), group_needle_collisions=len(needles & group_collisions),
+                             overlap_needle_collisions=len(needles & overlap_collisions),
+                             needle_documents_with_group_collisions=int(bool(needles & group_collisions)),
+                             needle_documents_with_overlap_collisions=int(bool(needles & overlap_collisions)))
     write_json(args.out, dict(manifest_sha256=sha256(args.manifest.read_bytes()).hexdigest(),
                counts={key: dict(value) for key, value in counters.items()},
                interpretation='Counts receiver rows with different token IDs but identical source-alignment weights. This proves an input collision, not a measured downstream error or a native-KV reconstruction error. Documents are deduplicated within each task.'))
     print(json.dumps({key: dict(documents=value['documents'],
                                group_percent=100 * value['group_different_token_collisions'] / value['target_tokens'],
-                               overlap_percent=100 * value['overlap_different_token_collisions'] / value['target_tokens'])
+                               overlap_percent=100 * value['overlap_different_token_collisions'] / value['target_tokens'],
+                               needle_group_percent=100 * value['group_needle_collisions'] / value['needle_tokens'] if value['needle_tokens'] else None,
+                               needle_overlap_percent=100 * value['overlap_needle_collisions'] / value['needle_tokens'] if value['needle_tokens'] else None,
+                               needle_documents_with_group_collisions=value['needle_documents_with_group_collisions'])
                       for key, value in counters.items()}, indent=2))
 
 

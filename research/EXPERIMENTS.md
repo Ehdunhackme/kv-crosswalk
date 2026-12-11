@@ -27,6 +27,8 @@ The original-budget development run also found a protocol failure: both native m
 
 Shared-boundary pooling assigns identical unrotated features to multiple receiver tokens in one group. This discards distinctions that ordinary semantic QA may tolerate but exact identifier copying cannot. Two concrete changes test that mechanism:
 
+The token audit limits this explanation: only 2 of the 16 forward single-UUID cases at 4k had a direct different-token collision within the answer's token spans. The multiple-value and multiple-query answer spans had none, despite zero transferred retrieval. Pooling collisions therefore do not explain most failures by themselves. The audit does not rule out errors in other document tokens or in the fitted projections. A copying-curriculum comparator without added token features is needed before attributing improvements to the new alignment.
+
 1. **Byte-overlap alignment:** weight source states by their overlap with each individual receiver token, retaining distinct rows when the spans permit it. The sparse implementation also retains repeated Unicode byte-fallback spans.
 2. **Receiver token identity:** append the receiver's local first-layer key and value projections to every layer's mapping input. These depend on each token's embedding, before attention across the document. They give the mapper token-specific information when one source token covers multiple receiver tokens.
 
