@@ -2,6 +2,12 @@
 
 A source-KV-only cache translator for models with different tokenizers. The sender builds a receiver-shaped key/value cache from its own model's cache and token offsets. A fresh receiver imports the packet and answers a question. The two measured directions are Ministral 3 8B → Qwen3 14B and Qwen3 14B → Ministral 3 8B.
 
+## Exact copying on two new holdouts
+
+The completed-prompt lexical adapter copied 124 and 122 of 128 IDs forward and 124 and 128 of 128 reverse on the two sets. Each tested ID was absent from training. The study also measures exact copying after tokenizer splits, performance on a new record format and 24 passage questions, and how often a native retry would be needed. [Results and conditions](PRECISION.md) · [Raw prompts and predictions](evidence/precision/)
+
+## Previous answer-tuned adapter
+
 Training the cache adapter against the receiver’s answers raised exact ID copying from 55/128 to 107/128 for Ministral → Qwen and from 9/128 to 124/128 for Qwen → Ministral. Native prefill scored 128/128 in each direction. The comparison pools two held-out ID sets. Both base models stayed frozen.
 
 [Follow-up results and remaining errors](IMPROVEMENTS.md) · [Raw generations](evidence/answer-fit/) · [Reproduction](REPRODUCE.md) · [Checkpoint hashes](CHECKPOINTS.md)

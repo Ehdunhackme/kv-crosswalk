@@ -1,0 +1,316 @@
+{
+  "forward": {
+    "first": {
+      "native": {
+        "exact": 128,
+        "aligned": 64,
+        "spelling_repair_exact": 128,
+        "repaired": 0,
+        "fallback": 0,
+        "fallback_exact": 128,
+        "valid_but_wrong": 0,
+        "mismatched": 64,
+        "both_swaps": 64,
+        "n": 128
+      },
+      "previous": {
+        "exact": 111,
+        "aligned": 59,
+        "spelling_repair_exact": 115,
+        "repaired": 4,
+        "fallback": 11,
+        "fallback_exact": 122,
+        "valid_but_wrong": 6,
+        "mismatched": 52,
+        "both_swaps": 50,
+        "n": 128
+      },
+      "tuned": {
+        "exact": 124,
+        "aligned": 62,
+        "spelling_repair_exact": 124,
+        "repaired": 0,
+        "fallback": 2,
+        "fallback_exact": 126,
+        "valid_but_wrong": 2,
+        "mismatched": 62,
+        "both_swaps": 61,
+        "n": 128
+      },
+      "gain": {
+        "points": 10.15625,
+        "low": 3.125,
+        "high": 17.96875,
+        "clusters": 32
+      }
+    },
+    "repeat": {
+      "native": {
+        "exact": 128,
+        "aligned": 64,
+        "spelling_repair_exact": 128,
+        "repaired": 0,
+        "fallback": 0,
+        "fallback_exact": 128,
+        "valid_but_wrong": 0,
+        "mismatched": 64,
+        "both_swaps": 64,
+        "n": 128
+      },
+      "previous": {
+        "exact": 114,
+        "aligned": 61,
+        "spelling_repair_exact": 119,
+        "repaired": 5,
+        "fallback": 14,
+        "fallback_exact": 128,
+        "valid_but_wrong": 0,
+        "mismatched": 53,
+        "both_swaps": 54,
+        "n": 128
+      },
+      "tuned": {
+        "exact": 122,
+        "aligned": 63,
+        "spelling_repair_exact": 122,
+        "repaired": 0,
+        "fallback": 5,
+        "fallback_exact": 127,
+        "valid_but_wrong": 1,
+        "mismatched": 59,
+        "both_swaps": 59,
+        "n": 128
+      },
+      "gain": {
+        "points": 6.25,
+        "low": 0.0,
+        "high": 14.84375,
+        "clusters": 32
+      }
+    },
+    "new_format": {
+      "native": {
+        "exact": 32,
+        "aligned": 16,
+        "spelling_repair_exact": 32,
+        "repaired": 0,
+        "fallback": 0,
+        "fallback_exact": 32,
+        "valid_but_wrong": 0,
+        "mismatched": 16,
+        "both_swaps": 16,
+        "n": 32
+      },
+      "previous": {
+        "exact": 25,
+        "aligned": 15,
+        "spelling_repair_exact": 25,
+        "repaired": 0,
+        "fallback": 5,
+        "fallback_exact": 30,
+        "valid_but_wrong": 2,
+        "mismatched": 10,
+        "both_swaps": 11,
+        "n": 32
+      },
+      "tuned": {
+        "exact": 25,
+        "aligned": 15,
+        "spelling_repair_exact": 25,
+        "repaired": 0,
+        "fallback": 4,
+        "fallback_exact": 29,
+        "valid_but_wrong": 3,
+        "mismatched": 10,
+        "both_swaps": 11,
+        "n": 32
+      },
+      "gain": {
+        "points": 0.0,
+        "low": -9.375,
+        "high": 9.375,
+        "clusters": 8
+      }
+    },
+    "qa": {
+      "native": {
+        "f1": 83.55820105820105,
+        "exact": 17,
+        "n": 24
+      },
+      "previous": {
+        "f1": 62.22222222222222,
+        "exact": 12,
+        "n": 24
+      },
+      "tuned": {
+        "f1": 76.17521367521367,
+        "exact": 17,
+        "n": 24
+      },
+      "gain": {
+        "points": 13.952991452991453,
+        "low": -3.6111111111111116,
+        "high": 33.18376068376068,
+        "clusters": 24
+      }
+    }
+  },
+  "reverse": {
+    "first": {
+      "native": {
+        "exact": 128,
+        "aligned": 64,
+        "spelling_repair_exact": 128,
+        "repaired": 0,
+        "fallback": 0,
+        "fallback_exact": 128,
+        "valid_but_wrong": 0,
+        "mismatched": 64,
+        "both_swaps": 64,
+        "n": 128
+      },
+      "previous": {
+        "exact": 125,
+        "aligned": 62,
+        "spelling_repair_exact": 126,
+        "repaired": 1,
+        "fallback": 3,
+        "fallback_exact": 128,
+        "valid_but_wrong": 0,
+        "mismatched": 63,
+        "both_swaps": 62,
+        "n": 128
+      },
+      "tuned": {
+        "exact": 124,
+        "aligned": 62,
+        "spelling_repair_exact": 125,
+        "repaired": 1,
+        "fallback": 4,
+        "fallback_exact": 128,
+        "valid_but_wrong": 0,
+        "mismatched": 62,
+        "both_swaps": 61,
+        "n": 128
+      },
+      "gain": {
+        "points": -0.78125,
+        "low": -3.90625,
+        "high": 1.5625,
+        "clusters": 32
+      }
+    },
+    "repeat": {
+      "native": {
+        "exact": 128,
+        "aligned": 64,
+        "spelling_repair_exact": 128,
+        "repaired": 0,
+        "fallback": 0,
+        "fallback_exact": 128,
+        "valid_but_wrong": 0,
+        "mismatched": 64,
+        "both_swaps": 64,
+        "n": 128
+      },
+      "previous": {
+        "exact": 125,
+        "aligned": 64,
+        "spelling_repair_exact": 127,
+        "repaired": 2,
+        "fallback": 2,
+        "fallback_exact": 127,
+        "valid_but_wrong": 1,
+        "mismatched": 61,
+        "both_swaps": 61,
+        "n": 128
+      },
+      "tuned": {
+        "exact": 128,
+        "aligned": 64,
+        "spelling_repair_exact": 128,
+        "repaired": 0,
+        "fallback": 0,
+        "fallback_exact": 128,
+        "valid_but_wrong": 0,
+        "mismatched": 64,
+        "both_swaps": 64,
+        "n": 128
+      },
+      "gain": {
+        "points": 2.34375,
+        "low": 0.0,
+        "high": 5.46875,
+        "clusters": 32
+      }
+    },
+    "new_format": {
+      "native": {
+        "exact": 32,
+        "aligned": 16,
+        "spelling_repair_exact": 32,
+        "repaired": 0,
+        "fallback": 0,
+        "fallback_exact": 32,
+        "valid_but_wrong": 0,
+        "mismatched": 16,
+        "both_swaps": 16,
+        "n": 32
+      },
+      "previous": {
+        "exact": 26,
+        "aligned": 14,
+        "spelling_repair_exact": 27,
+        "repaired": 2,
+        "fallback": 4,
+        "fallback_exact": 30,
+        "valid_but_wrong": 2,
+        "mismatched": 12,
+        "both_swaps": 12,
+        "n": 32
+      },
+      "tuned": {
+        "exact": 27,
+        "aligned": 13,
+        "spelling_repair_exact": 27,
+        "repaired": 1,
+        "fallback": 4,
+        "fallback_exact": 31,
+        "valid_but_wrong": 1,
+        "mismatched": 14,
+        "both_swaps": 12,
+        "n": 32
+      },
+      "gain": {
+        "points": 3.125,
+        "low": -15.625,
+        "high": 15.625,
+        "clusters": 8
+      }
+    },
+    "qa": {
+      "native": {
+        "f1": 81.45833333333333,
+        "exact": 17,
+        "n": 24
+      },
+      "previous": {
+        "f1": 88.34054834054834,
+        "exact": 18,
+        "n": 24
+      },
+      "tuned": {
+        "f1": 90.49062049062049,
+        "exact": 18,
+        "n": 24
+      },
+      "gain": {
+        "points": 2.1500721500721496,
+        "low": -10.714285714285715,
+        "high": 14.65007215007215,
+        "clusters": 24
+      }
+    }
+  }
+}

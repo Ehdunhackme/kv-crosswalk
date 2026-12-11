@@ -1,0 +1,21 @@
+{
+  "case": "first-024-mismatched-0",
+  "adapter": "results/precision-forward/lexical-tuned.safetensors",
+  "expected": "OVL-ZUH-96",
+  "spelling": {
+    "target": "qwen3-14b",
+    "raw": "OLV-ZUH-96",
+    "validation": "unresolved",
+    "native_prefix_tokens": 0,
+    "route": "unresolved",
+    "text": "OLV-ZUH-96"
+  },
+  "native-on-miss": {
+    "target": "qwen3-14b",
+    "raw": "OLV-ZUH-96",
+    "validation": "unresolved",
+    "native_prefix_tokens": 103,
+    "route": "native",
+    "text": "OVL-ZUH-96"
+  }
+}

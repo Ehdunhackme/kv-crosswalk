@@ -1,0 +1,9 @@
+{
+  "source": "qwen3-14b",
+  "target": "ministral3-8b",
+  "seed": 110021,
+  "training_examples": 1280,
+  "rank": 16,
+  "lexical_mode": "cover",
+  "evaluation_cases": 312
+}

@@ -1,0 +1,26 @@
+{
+  "case": "first-000-aligned-0",
+  "expected": "HGP-YDR-99",
+  "study_output": "HGP-YDR-99",
+  "max_cache_abs_diff": 0.0,
+  "bit_equal": true,
+  "receiver": {
+    "target": "ministral3-8b",
+    "text": "HGP-YDR-99",
+    "prefix_tokens": 107,
+    "question_tokens": 28,
+    "receiver_forward_lengths": [
+      28,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "packet_tensors": [
+      "kv"
+    ]
+  }
+}
