@@ -166,3 +166,51 @@ PYTHONPATH=".cache/bench-tools:$PYTHONPATH" .venv/bin/python -m research.plot_co
 ```
 
 The native substitutions require full receiver prefill. Their answer scores are diagnostic controls and must not be combined with a fast mapper's timing to claim a quality-versus-speed result.
+
+The stronger copying study retains the full 224-question private synthetic suite and fixes the generation allowance at 512 tokens. Use new run folders when changing training settings. To extend the completed forward pilot without discarding its optimizer or repeating its first 128 updates:
+
+```bash
+python -m research.extend_fit --source results/research-v2/joint-copy-pilot/forward \
+  --run joint-copy-768 --steps 768
+for direction in forward reverse; do
+  bin/research-v2 copy_study --direction "$direction" --run joint-copy-768 \
+    --mode joint --steps 768 --full-development \
+    --manifest .cache/research-v2/synthetic-dev-chat512/manifest.jsonl
+done
+bin/research-v2 copy_study --direction forward --run group6-copy-pilot --mode group --support 6
+```
+
+The reverse fit starts from its own ridge map. The six-layer separate-K/V control matches the three-layer joint model's contextual input width. It uses the original 128-update pilot budget.
+
+Generate the broader private natural manifest with `python -m research.natural_development`. It selects 256 SQuAD questions across 41 held-out articles and all 56 QuALITY questions across 14 held-out articles, with no length exclusions. It overlaps earlier private checks and remains development data. Evaluate with `--manifest .cache/research-v2/natural-development.jsonl`, `--matmul-precision high` and `--source-chunk 0` in a new output folder. Native reuse requires matching manifest and inference-protocol hashes.
+
+The independent adaptation of OneTriangle's public recipe has its own specification and uses frozen base models:
+
+```bash
+for direction in forward reverse; do
+  bin/research-v2 reference_fit --direction "$direction"
+  bin/research-v2 portable export --direction "$direction" \
+    --adapter "results/research-v2/described-reference-01/$direction/best.safetensors" \
+    --out "results/research-v2/described-reference-01/$direction/portable.safetensors"
+done
+```
+
+This uses uncentered absolute-regularization ridge, rank-16 residuals, eight documents per update and natural-continuation KL. See [the experiment ledger](research/EXPERIMENTS.md#described-method-reference) for implementation choices that differ from or are absent in the public description. Never label these checkpoints as OneTriangle's released model.
+
+To validate direct group reduction against cumulative-sum pooling on a fitted adapter:
+
+```bash
+bin/research-v2 segment_control --direction forward \
+  --adapter results/research-v2/joint-copy-pilot/forward/portable.safetensors \
+  --out results/research-v2/joint-copy-pilot/forward/segment-control
+```
+
+This command compares 64 private natural answers, next-token logits on the longest document in each public task, and four measured timing cases per length at 4k and 16k. It is a diagnostic; final timings use 16 cases per length. Segmented reduction and cumulative-sum pooling can round differently, so quality must be measured with the backend used for the latency claim.
+
+Regenerate the matched-pilot and bidirectional mechanism figures with:
+
+```bash
+PYTHONPATH=".cache/bench-tools:$PYTHONPATH" .venv/bin/python -m research.plot_pilots
+PYTHONPATH=".cache/bench-tools:$PYTHONPATH" .venv/bin/python -m research.plot_copy_diagnostic \
+  --run results/research-v2/prenorm-kl-01
+```
