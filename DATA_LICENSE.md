@@ -16,3 +16,5 @@ The public benchmark downloads pinned upstream copies of BoolQ validation, Hotpo
 - Yang et al., *HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering*. [Dataset and scoring](https://hotpotqa.github.io/)
 - Pang et al., *QuALITY: Question Answering with Long Input Texts, Yes!*. The publisher identifies the source of each article and its license in the data. [Dataset repository](https://github.com/nyu-mll/quality)
 - Dasigi et al., *A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers*, via Bai et al., *LongBench*. [Qasper](https://allenai.org/data/qasper) · [LongBench benchmark](https://github.com/THUDM/LongBench/tree/main/LongBench)
+
+The expanded study also uses QuALITY's training split and NVIDIA's Apache-2.0-licensed [RULER generators](https://github.com/NVIDIA/RULER/tree/db43f92ff634bbce1c33d1fb15858aec4bba509a). RULER's external essay and QA corpora retain their original terms. Downloaded papers, model weights, essays and full dataset contexts stay in local cache directories; the literature record contains citations and source hashes.

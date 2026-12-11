@@ -1,0 +1,85 @@
+# Bidirectional cache-transfer study
+
+This study evaluates **Ministral 3 8B → Qwen3 14B** and **Qwen3 14B → Ministral 3 8B** with separate adapters. The base models stay frozen. The mapper learns from SQuAD and QuALITY training documents, with article-level development separation.
+
+[35-paper literature review](LITERATURE.md) · [Fixed protocol](protocol.md) · [Source manifest](sources.json)
+
+## What changed
+
+The old adapter handled short IDs but lost most of its accuracy on long documents. The new experiments use complete shared-boundary token groups, three source layers per receiver layer, receiver-native chat headers, and continuation distillation. A second run maps keys before key normalization, uses four documents per optimizer update, and compares every selected checkpoint with the initial ridge map.
+
+For a source that normalizes keys, the pre-normalization method captures extra key states during source prefill. In the reverse direction this requires Qwen prefill hooks and additional cache memory. A stock Qwen KV cache does not retain those magnitudes. The handoff timing therefore assumes these source states were retained, and records their bytes separately. The post-normalization pilot uses the ordinary stored cache.
+
+The first post-normalization pilot is retained as a failed forward experiment: on 16 private SQuAD development examples, answer F1 fell from 47.4 to 14.1 after training. Its reverse-direction F1 rose from 31.5 to 55.6 on the same questions. These are exploratory development scores, not public benchmark estimates. They motivated the normalization and optimization changes; they do not establish a general improvement.
+
+## Coverage
+
+| Evaluation split | Questions | Longest document, either tokenizer |
+| --- | ---: | ---: |
+| BoolQ validation | 3,270 | 1,266 tokens |
+| HotpotQA distractor validation | 7,405 | 3,584 tokens |
+| QuALITY development | 2,086 | 8,466 tokens |
+| LongBench Qasper test | 200 | 22,029 tokens |
+
+The manifest includes **all 12,961 questions** across 10,606 documents. Unicode byte-fallback tokens retain their overlapping spans. Rotary positions are computed from the receiver configuration, removing the old export's 4,096-token table limit. Native cache reimport produced identical next-token logits on the longest document in each task, in both directions. Preparing the complete manifest does not mean model evaluation has finished.
+
+The data audit found zero overlapping full documents between training, development and these evaluation splits after Unicode normalization, case folding and whitespace normalization. This check does not cover partial passages or base-model pretraining.
+
+## Work record
+
+- [x] Review 35 relevant papers and accessible discussions for three directly related OpenReview submissions.
+- [x] Replace the original figures with paper-sized PDF, SVG and PNG exports.
+- [x] Preserve and audit the original results, including the failures.
+- [x] Enumerate all four public splits without the old length or offset exclusions.
+- [x] Validate native cache reimport through approximately 22,000 tokens in both directions.
+- [x] Fit and evaluate an initial bidirectional pilot on private development data.
+- [ ] Finish the pre-normalization training runs and check generated answers.
+- [ ] Compare native first-layer information and sink/tail repair on development examples.
+- [ ] Validate sender-only portable exports and mapping optimizations.
+- [ ] Finish every primary benchmark case in both directions.
+- [ ] Run RULER across its 13 task configurations at 4k, 8k and 16k.
+- [ ] Measure full request latency and already-prefilled-source handoff latency.
+- [ ] Publish audited bidirectional figures and revise the main results.
+
+## Run the experiments
+
+Use the project environment from the root repository. GPU commands share the existing experiment lock. Dataset and model preparation are described in [REPRODUCE.md](../REPRODUCE.md).
+
+```bash
+source env.sh
+export PYTHONPATH="$PWD/.cache/bench-tools:${PYTHONPATH:-}"
+python -m research.coverage
+python -m research.training_data
+python -m research.audit_data
+
+for direction in forward reverse; do
+  bin/research-v2 train --direction "$direction" --run prenorm-kl-01 \
+    --steps 384 --calibration 128 --learning-rate 0.00001 --accumulate 4
+  bin/research-v2 development --direction "$direction" --run prenorm-kl-01
+done
+```
+
+Training saves an initial ridge checkpoint, the checkpoint selected by development KL, per-document training losses, development losses and optimizer state. It refuses to resume if its configuration, training data or training source files change. An unchanged initial ridge map can win selection.
+
+The full evaluator defaults to all questions and four arms: transfer, native receiver, native sender and question-only receiver. Each result has a stable case identifier, document hash, output, score and completion status. Errors remain visible and are retried on resume. Native outputs can be reused in the opposite direction only when the data, generation settings and inference code match.
+
+```bash
+bin/research-v2 evaluate --direction forward \
+  --adapter results/research-v2/prenorm-kl-01/forward/best.safetensors \
+  --out results/research-v2/full-forward
+bin/research-v2 evaluate --direction reverse \
+  --adapter results/research-v2/prenorm-kl-01/reverse/best.safetensors \
+  --out results/research-v2/full-reverse \
+  --reuse-native results/research-v2/full-forward
+python -m research.report --forward results/research-v2/full-forward \
+  --reverse results/research-v2/full-reverse --out results/research-v2/full-summary.json
+python -m research.plot_full --summary results/research-v2/full-summary.json
+```
+
+The report recomputes scores from saved generations and checks every expected case. Final plotting refuses incomplete results. Quality intervals resample whole documents, retaining correlations among questions about one story or paper.
+
+## Comparison with OneTriangle
+
+The OneTriangle post uses different model pairs and serving conditions. Its published numbers cannot serve as a direct baseline for this pair. A stronger result requires a matched comparison with its described mapping and repair method, including source prefill, alignment, mapping, receiver work and uncertainty. Reverse transfer is particularly relevant when the larger source model has already processed the context; a fresh larger-model prefill has its own cost.
+
+RULER uses the pinned NVIDIA generators with 128 examples per task/length, shared Qwen-sized text across directions, and official string-match metrics. The project separates the final question from the cached prefix and uses the models' chat templates, so these results must be labeled as this protocol rather than a reproduced RULER leaderboard score. The raw generated examples and corpus hashes are retained locally for exact reruns.

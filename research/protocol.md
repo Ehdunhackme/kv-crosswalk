@@ -1,0 +1,25 @@
+# Bidirectional cache-transfer research
+
+The target is accurate, faster context handoff for Ministral 3 8B ↔ Qwen3 14B. Both directions require independent fitted adapters and results. The earlier short-ID adapter and public benchmark files remain reference measurements.
+
+## Selection and evaluation
+
+Use training-split documents for fitting and a disjoint, article-level development split for checkpoint selection. Keep benchmark questions and reference answers out of training. Previously published benchmark items may be used to diagnose failure mechanisms, with this use stated explicitly. Final evaluation must enumerate every case in BoolQ validation, HotpotQA distractor validation, QuALITY dev and LongBench Qasper test. Record context-window failures and runtime errors per case. A completed run requires one terminal outcome per expected case and explicit coverage counts. Expand long-context evaluation with RULER and LongBench tasks after runtime validation.
+
+## Initial experiments
+
+1. Check the memory-bounded runtime against the original export. Test both directions and native cache reinsertion.
+2. Diagnose existing ridge and answer-tuned checkpoints with native first-token repairs, tail recomputation, and key rescaling.
+3. Fit complete shared-boundary token groups using public training documents. Train the adapter with receiver continuation KL and a mixture of document and question-answer continuations at multiple context lengths.
+4. Compare a linear residual, additional source layers, and attention-aware reconstruction only when the development losses justify the added capacity.
+5. Measure both total source-prefill-to-answer latency and handoff latency when the source cache already exists. Report mapping, native recomputation, cache bytes, and peak GPU memory separately.
+
+Model weights stay frozen during adapter fitting. Native recomputation is included in reported latency and identified in every result. The total path includes the source cost. The handoff measurement starts after the source cache exists.
+
+The pre-normalization experiment captures pre-key-normalization states during source prefill where needed. These are extra states beyond a stock normalized KV cache; report their storage and the capture requirement. The forward Ministral source does not need this Qwen-specific sidecar. Cached-source timing must identify whether it assumes ordinary KV or augmented source states. Any first-layer projection experiment must also disclose its receiver-derived weights or lookup table, even though it avoids deeper receiver prefill.
+
+## Comparison and figures
+
+OneTriangle's reported model pairs differ from this pair. Reproduce its described ridge-plus-continuation-distillation and sink/tail baseline on this pair. A claim of superiority needs matched models, workloads, runtime conditions, and uncertainty on paired differences. Published plots supply reference observations, with their original conditions identified.
+
+Figures use vector PDF and SVG plus PNG previews, 9–10 point text at final paper size, consistent method colors and marker shapes, and captions specifying sample count and uncertainty. Quality uses document-cluster bootstrap intervals. Latency uses paired measurements with warmup and arm-order randomization. Keep task metrics separate and show both transfer directions.

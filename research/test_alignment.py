@@ -1,0 +1,42 @@
+import unittest
+
+import torch
+
+from research.runtime import group_rows, pool_groups, tokenize
+
+
+class Offsets:
+    def __init__(self, spans):
+        self.spans = spans
+
+    def __call__(self, text, **kwargs):
+        return dict(input_ids=list(range(len(self.spans))), offset_mapping=self.spans)
+
+
+class AlignmentTests(unittest.TestCase):
+    def test_mismatching_boundaries_share_complete_group(self):
+        source = [(0, 1), (1, 3), (3, 6)]
+        target = [(0, 2), (2, 3), (3, 6)]
+        values = torch.tensor([[[2.0], [4.0], [8.0]]])
+        actual = pool_groups(values, group_rows(source, target, 'cpu'))
+        torch.testing.assert_close(actual, torch.tensor([[[3.0], [3.0], [8.0]]]))
+
+    def test_unicode_byte_fallback_tokens_are_retained(self):
+        ids, spans = tokenize(Offsets([(0, 1), (0, 1), (1, 2)]), 'éx')
+        self.assertEqual(ids, [0, 1, 2])
+        self.assertEqual(spans, [(0, 2), (0, 2), (2, 3)])
+        values = torch.tensor([[[2.0], [4.0], [9.0]]])
+        actual = pool_groups(values, group_rows(spans, [(0, 2), (2, 3)], 'cpu'))
+        torch.testing.assert_close(actual, torch.tensor([[[3.0], [9.0]]]))
+
+    def test_whitespace_gaps_have_a_boundary_assignment(self):
+        _, spans = tokenize(Offsets([(0, 1), (2, 3)]), 'a b')
+        self.assertEqual(spans, [(0, 1), (1, 3)])
+
+    def test_backward_offsets_fail(self):
+        with self.assertRaises(ValueError):
+            tokenize(Offsets([(1, 2), (0, 1)]), 'ab')
+
+
+if __name__ == '__main__':
+    unittest.main()

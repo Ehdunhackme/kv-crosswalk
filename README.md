@@ -1,14 +1,16 @@
 # KV Crosswalk
 
-Ministral 3 8B reads a document. An adapter translates its attention keys and values into a cache that Qwen3 14B can read, even when the two tokenizers split a word differently. Qwen receives that cache and the question. The original document stays with the sender during ordinary transfer.
+KV Crosswalk studies document-cache transfer between **Ministral 3 8B and Qwen3 14B**. Each direction uses its own adapter to translate attention keys and values across different tokenizers. The receiver generates from the translated cache and the question.
+
+**The bidirectional study is in progress.** The new manifest includes all 12,961 questions in four public splits, including documents up to 22,029 tokens. Training and evaluation status, the 35-paper research review, and the experiment checklist are in [the research record](research/README.md). The results below belong to the earlier frozen adapter and its 430-question evaluation.
 
 [Benchmark methods and results](BENCHMARKS.md) · [Reproduce the runs](REPRODUCE.md) · [Adapter checksums](CHECKPOINTS.md)
 
-## What survives the handoff?
+## Earlier benchmark results
 
 We tested the frozen adapter on **430 questions across 339 documents**, including Wikipedia passages, fiction and scientific papers. Native Qwen scored higher on all four tasks. For each comparison, both native models and the sender received the same complete document and question. The mapped path used no native retries.
 
-![Answer quality on four public benchmarks, with paired confidence intervals for the gap between mapped and native Qwen](figures/public-quality.png)
+![Four public task scores with 95 percent document-bootstrap intervals](figures/public-quality.png)
 
 | Task | Metric | Questions | Ministral 8B | Mapped Qwen 14B | Native Qwen 14B |
 | --- | --- | ---: | ---: | ---: | ---: |

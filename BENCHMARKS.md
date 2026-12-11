@@ -1,4 +1,6 @@
-# Public benchmark results
+# Earlier public benchmark results
+
+This page preserves the original 430-question evaluation. The expanded bidirectional study is tracked in [research/README.md](research/README.md).
 
 KV Crosswalk maps a Ministral 3 8B document cache into Qwen3 14B. These runs use one frozen checkpoint, the original complete public documents and no native retries. Each answer uses greedy decoding with a 32-token limit. Dataset item IDs, document fingerprints, output text and scores are available per item. [Raw evidence](evidence/public-bench/) · [Fixed protocol](bench/protocol.md) · [Run instructions](REPRODUCE.md)
 
@@ -26,7 +28,7 @@ BoolQ and QuALITY score a recognized leading yes/no or A–D label. HotpotQA sco
 | QuALITY | 50.0 | 83.3 | 2.1 | 88.5 | -86.5 [-93.0, -78.2] | 2,766 [2,257, 3,943] |
 | LongBench Qasper | 9.2 | 33.6 | 2.2 | 39.3 | -37.0 [-43.4, -30.5] | 3,116 [1,909, 3,926] |
 
-![Paired public benchmark scores and gaps](figures/public-quality.png)
+![Public benchmark scores with 95 percent document-bootstrap intervals](figures/public-quality.png)
 
 ## Legal-answer ranking
 

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source env.sh
+export HF_HUB_OFFLINE=1
+export PYTHONPATH="$PWD/.cache/bench-tools:${PYTHONPATH:-}"
+command="$1"
+shift
+case "$command" in
+  coverage) exec .venv/bin/python -u -m research.coverage "$@" ;;
+  diagnostic|train|evaluate|development|long_control|portable|runtime_control|timing|repair) exec flock .cache/experiment.lock .venv/bin/python -u -m "research.$command" "$@" ;;
+  *) echo "Unknown research command" >&2; exit 2 ;;
+esac
