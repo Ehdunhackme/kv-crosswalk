@@ -42,15 +42,32 @@ A training-only generated-copy curriculum is implemented as a further option, di
 
 The 128-update identity/overlap fit completed. On the same first 32 natural-development questions, QA F1 rose from 54.0 after ridge fitting to 56.9 after distillation, and choice accuracy rose from 62.5% to 68.8%. Its copying check completed all 96 outputs: transfer solved 0/32 UUID questions, versus 32/32 for each native model at the original 128-token limit. Seventeen transferred generations hit that limit, so the expanded-budget check remains necessary. Its smaller optimization budget prevents a clean comparison against the 384-update plain adapter.
 
-The next matched pilots use 128 calibration documents and 128 updates, replacing one of four training examples with a generated copying task. They compare ordinary grouped features, joint source K/V features, and overlap features with receiver token identity. The joint variant gives each output stream both source keys and values. It increases parameter count and is motivated by the public implementation references in [ENGINEERING_REFERENCES.md](ENGINEERING_REFERENCES.md). These are candidates, not demonstrated improvements.
+Three matched pilots completed 128 calibration documents and 128 updates, replacing one of four training examples with a generated copying task. They compare ordinary grouped features, joint source K/V features, and overlap features with receiver token identity. The joint variant gives each output stream both source keys and values. It increases parameter count and is motivated by the public implementation references in [ENGINEERING_REFERENCES.md](ENGINEERING_REFERENCES.md).
+
+| Forward pilot | Single UUID, /16 | UUID-key lookup, /16 | Short-QA F1, 16 questions | Long-choice accuracy, 16 questions | Best mixed development KL |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Separate K/V, three source layers | 10 | 0 | 54.95 | 62.5% | 0.3529 |
+| Joint K/V, three source layers | 13 | 10 | 64.63 | 75.0% | 0.2919 |
+| Token identity with overlap | 12 | 1 | 58.56 | 62.5% | 0.2726 |
+| Native Qwen | 16 | 16 | 83.11 | 81.25% | n/a |
+
+These are the same private questions and original 128-token generation allowance. Each natural task covers 12 articles. Every pilot has all 96 synthetic outputs, including both native controls. Mixed KL includes copying cases and cannot be compared directly with the earlier natural-only KL. The identity variant has the lowest KL but weaker generated answers than the joint variant, so KL alone does not rank downstream performance reliably.
+
+The joint candidate is being extended to 768 updates in both directions, with all 224 synthetic development questions evaluated at the fixed 512-token allowance. The forward extension retains its first 128 updates and optimizer state. A six-source-layer separate-K/V pilot controls for the joint variant's doubled contextual input width. A broader natural-development manifest contains 256 SQuAD questions across all 41 private articles and all 56 private QuALITY questions across 14 articles. It overlaps the earlier private checks and is for method selection, not a new independent test set.
 
 An oracle development diagnostic replaces all mapped keys, or all mapped values, with native receiver states. It needs full receiver prefill and therefore cannot demonstrate a deployable speedup. Its purpose is to determine which part of the cache destroys exact retrieval before adding further model capacity.
 
-The forward oracle completed 16 single-UUID cases: mapped cache 0/16, native keys with mapped values 8/16, mapped keys with native values 0/16, and fully native cache 16/16. The key-only intervention helps, but leaves half of these cases unsolved. This motivates direct attention supervision or additional exact receiver computation; it does not prove that all remaining errors reside in values.
+The forward oracle completed 16 single-UUID cases: mapped cache 0/16, native keys with mapped values 8/16, mapped keys with native values 0/16, and fully native cache 16/16. The reverse results are respectively 0/16, 2/16, 0/16 and 16/16. Correcting keys helps in both directions but does not recover native performance. This motivates direct attention supervision or additional exact receiver computation; it does not prove that all remaining errors reside in values.
 
-A separate repair experiment computes the first 1, 4, 8 or 16 receiver layers over every document token. It validates those cache layers against full native prefill before evaluating answers. Unlike arbitrary oracle layer swaps, this executes the upstream computation required for the repaired states. Its computation cost and any remaining errors must be reported.
+A separate forward repair experiment computed the first 1, 4, 8 or 16 receiver layers over every document token. All four depths produced cache layers bitwise equal to full native prefill, but all four scored 0/16 single-UUID answers at the original 128-token allowance. This repair is not promoted. Unlike arbitrary oracle layer swaps, it executes the upstream computation required for the repaired states; its negative result is retained.
+
+The reverse 64-question repair check also found no improvement: plain transfer scored 64.07 QA F1 and 56.25% choice accuracy; first-layer replacement scored 63.41 and 56.25%; sink/tail repair scored 59.59 and 56.25%; combining them scored 59.94 and 56.25%. Native Ministral scored 62.50 and 78.125%. These exploratory estimates do not support a general QA advantage over native inference.
 
 The 16k training-text profiler attributed about 208 ms of device work to document-wide cumulative sums used by group pooling. An isolated backend computes the same group averages directly with segmented reductions. CPU checks cover differing boundaries, byte-fallback multiplicity and 22k single-token groups. Generated-answer, longest-document and timing comparisons are required before adopting it; equivalent real-number formulas do not imply bit-identical floating-point outputs.
+
+## Portable execution
+
+The forward sender/receiver process control passed: a sender process with only Ministral produced the packet; a separate receiver process with only Qwen imported it and matched the two-model reference cache bitwise. Both answered the example correctly. The receiver processed the 39-token question suffix followed by single-token decoding, without prefilling the 101-token transferred document cache. This validates the process boundary on one example, not broad answer quality or a network speedup. The reverse control is queued separately.
 
 ## Final evaluation conditions
 

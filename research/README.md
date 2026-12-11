@@ -16,13 +16,21 @@ The first post-normalization pilot is retained as a failed forward experiment: o
 
 Mean continuation KL on 32 fixed development cases. Lower is closer to the native receiver's predictions. One training seed is shown; generated answers and exact retrieval are evaluated separately. [Vector PDF](../figures/research-v2/development-kl.pdf) · [Data provenance](../figures/research-v2/training-provenance.json)
 
-## Where exact retrieval breaks
+## Copying improves with joint key/value features
 
-The revised forward mapper still fails the private UUID retrieval check. Replacing its keys with native receiver keys restores 8 of 16 single-needle answers; replacing only its values restores none. Both native components solve all 16. This implicates key errors, but also shows that correcting keys alone does not recover native performance.
+The strongest 128-update forward pilot solved 23 of 32 UUID retrieval questions, versus 10 for separate K/V maps and 13 for receiver token-identity features. It also led these pilots on the small natural-QA check. Joint features let each receiver key or value map read both source streams. They double the contextual feature width, so a separate six-layer control tests whether extra capacity explains the gain.
 
-![Layerwise cache error and exact retrieval under native-key or native-value substitutions.](../figures/research-v2/copy-diagnostic-forward.png)
+![Matched-budget forward pilots with uncertainty intervals on exact copying and natural questions.](../figures/research-v2/copy-pilot-comparison.png)
 
-These are 16 private-development examples at roughly 4k Qwen tokens, with a 128-token generation allowance. Cache curves show relative reconstruction error with 95% case-bootstrap intervals; retrieval bars use 95% Wilson intervals. The unswapped component remains mapped. Every native substitution uses full receiver prefill, so this is a mechanism diagnostic, not an efficient repair method. [Vector PDF](../figures/research-v2/copy-diagnostic-forward.pdf) · [Data provenance](../figures/research-v2/copy-diagnostic-forward-provenance.json)
+Private development, one training seed, 128 calibration documents and 128 updates. Each task has 16 questions. Copying uses 95% Wilson intervals; natural tasks use whole-article bootstrap intervals across 12 articles per task. All arms use the original 128-token generation allowance. The joint candidate is being tested at 768 updates in both directions, with broader natural questions and the expanded synthetic protocol. These are not final benchmark scores. [Vector PDF](../figures/research-v2/copy-pilot-comparison.pdf) · [Data provenance](../figures/research-v2/copy-pilot-comparison-provenance.json)
+
+## Where the earlier mapper loses exact strings
+
+The earlier 384-update mapper, trained without the copying curriculum, fails this private UUID check. Replacing its keys with native receiver keys restores 8 of 16 single-needle answers forward and 2 of 16 in reverse; replacing only its values restores none. Both native components solve all 16 in each direction. This implicates key errors, but also shows that correcting keys alone does not recover native performance.
+
+![Layerwise cache error and exact retrieval under native-key or native-value substitutions in both directions.](../figures/research-v2/copy-diagnostic-forward-reverse.png)
+
+These are 16 private-development examples at roughly 4k Qwen tokens, with a 128-token generation allowance. Cache curves show relative reconstruction error with 95% case-bootstrap intervals; retrieval estimates use 95% Wilson intervals. The unswapped component remains mapped. Every native substitution uses full receiver prefill, so this is a mechanism diagnostic, not an efficient repair method. [Vector PDF](../figures/research-v2/copy-diagnostic-forward-reverse.pdf) · [Data provenance](../figures/research-v2/copy-diagnostic-forward-reverse-provenance.json)
 
 ## Coverage
 
@@ -46,7 +54,9 @@ The full-document audit found zero duplicates across fitting, development and ev
 - [x] Validate native cache reimport through approximately 22,000 tokens in both directions.
 - [x] Fit and evaluate an initial bidirectional pilot on private development data.
 - [x] Finish the pre-normalization training runs and check generated answers.
-- [ ] Compare native first-layer information and sink/tail repair on development examples.
+- [x] Compare native first-layer information and sink/tail repair on development examples.
+- [x] Compare three copying-curriculum pilots at the same calibration and update budget.
+- [ ] Finish the longer joint-K/V fits, matched-capacity control and broader development checks.
 - [ ] Validate sender-only portable exports and mapping optimizations.
 - [ ] Finish every primary benchmark case in both directions.
 - [ ] Run RULER across its 13 task configurations at 4k, 8k and 16k.
