@@ -2,7 +2,7 @@
 
 This study evaluates **Ministral 3 8B → Qwen3 14B** and **Qwen3 14B → Ministral 3 8B** with separate adapters. The base models stay frozen. The mapper learns from SQuAD and QuALITY training documents, with article-level development separation.
 
-[35-paper literature review](LITERATURE.md) · [Method and information boundaries](METHOD.md) · [Fixed protocol](protocol.md) · [Source manifest](sources.json)
+[35-paper literature review](LITERATURE.md) · [Experiment decisions](EXPERIMENTS.md) · [Method and information boundaries](METHOD.md) · [Fixed protocol](protocol.md) · [Source manifest](sources.json)
 
 ## What changed
 
@@ -33,7 +33,7 @@ The data audit found zero overlapping full documents between training, developme
 - [x] Enumerate all four public splits without the old length or offset exclusions.
 - [x] Validate native cache reimport through approximately 22,000 tokens in both directions.
 - [x] Fit and evaluate an initial bidirectional pilot on private development data.
-- [ ] Finish the pre-normalization training runs and check generated answers.
+- [x] Finish the pre-normalization training runs and check generated answers.
 - [ ] Compare native first-layer information and sink/tail repair on development examples.
 - [ ] Validate sender-only portable exports and mapping optimizations.
 - [ ] Finish every primary benchmark case in both directions.

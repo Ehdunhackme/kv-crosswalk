@@ -24,7 +24,7 @@ def text_color(rgb):
     channels = np.array(rgb[:3])
     linear = np.where(channels <= .04045, channels / 12.92, ((channels + .055) / 1.055) ** 2.4)
     luminance = linear @ np.array([.2126, .7152, .0722])
-    return 'white' if luminance < .179 else '#111111'
+    return 'white' if luminance < .179 else '#000000'
 
 
 def draw(data, root, differences=False):
@@ -37,12 +37,12 @@ def draw(data, root, differences=False):
                           cmap='RdBu' if differences else 'viridis', aspect='auto')
         for (y, x), value in np.ndenumerate(matrix):
             ax.text(x, y, f'{value:+.1f}' if differences else f'{value:.1f}', ha='center', va='center',
-                    fontsize=8, color=text_color(image.cmap(image.norm(value))))
+                    fontsize=9, color=text_color(image.cmap(image.norm(value))))
         labels = [f'{length//1024}k' + ('' if differences else (' T' if arm == 'transfer' else ' N'))
                   for length in LENGTHS for arm in arms]
-        ax.set_xticks(range(len(labels)), labels, fontsize=8)
+        ax.set_xticks(range(len(labels)), labels, fontsize=9)
         ax.xaxis.tick_top()
-        ax.set_yticks(range(len(NAMES)), NAMES, fontsize=8.5)
+        ax.set_yticks(range(len(NAMES)), NAMES, fontsize=9)
         ax.tick_params(length=0, pad=4)
         ax.set_title(label, fontsize=10, pad=28)
         for spine in ax.spines.values():
