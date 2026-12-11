@@ -15,6 +15,8 @@ def main():
     parser.add_argument('--mode', choices=('group', 'joint', 'identity'), required=True)
     parser.add_argument('--steps', type=int, default=128)
     parser.add_argument('--reuse-native')
+    parser.add_argument('--manifest', default='.cache/research-v2/synthetic-dev/manifest.jsonl')
+    parser.add_argument('--full-development', action='store_true')
     args = parser.parse_args()
     root = Path('results/research-v2') / args.run / args.direction
     root.mkdir(parents=True, exist_ok=True)
@@ -26,9 +28,10 @@ def main():
     elif args.mode == 'identity':
         train += ['--alignment', 'overlap', '--token-identity']
     evaluate = ['evaluate', '--direction', args.direction, '--adapter', str(root / 'portable.safetensors'),
-                '--manifest', '.cache/research-v2/synthetic-dev/manifest.jsonl', '--arms', 'transfer', 'target', 'source',
-                '--tasks', 'ruler_niah_single_3_4096', 'ruler_niah_multikey_3_4096',
+                '--manifest', args.manifest, '--arms', 'transfer', 'target', 'source',
                 '--out', str(root / 'copy-development'), '--matmul-precision', 'high', '--source-chunk', '0']
+    if not args.full_development:
+        evaluate += ['--tasks', 'ruler_niah_single_3_4096', 'ruler_niah_multikey_3_4096']
     if args.reuse_native:
         evaluate += ['--reuse-native', args.reuse_native]
     commands = [train,
