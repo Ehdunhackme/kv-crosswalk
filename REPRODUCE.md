@@ -110,3 +110,23 @@ To run the optional native-on-miss policy on all 288 ID prompts with the exporte
     python -m direct.contrast_report
 
 To verify the live results from the archive on a CPU, run `python -m direct.live_audit audit`.
+
+## Public benchmarks and README figures
+
+The public benchmark requires the final forward near-miss safetensors file. The source archive carries the predictions, timing observations and rendered figures. From the repository root, audit all public scores and paired intervals using a regular Python interpreter:
+
+    python -m bench.report --audit
+
+To regenerate the inputs and run the GPU benchmark, prepare the pinned models as above. Install the plotting and parquet-reader dependencies inside the project cache, then download the upstream evaluation data. The model and benchmark download steps require network access.
+
+    bash bin/prepare-direct
+    source env.sh
+    .tools/bin/uv pip install --target .cache/bench-tools --python .venv/bin/python 'pyarrow==19.0.1' 'matplotlib==3.10.3'
+    python -m bench.fetch
+    bin/public-bench data
+    bin/public-bench run --adapter /path/to/forward-near-miss.safetensors
+    bin/public-bench choices --adapter /path/to/forward-near-miss.safetensors
+    bin/public-bench report
+    bin/public-bench plot
+
+The data-preparation step checks both tokenizers' offsets. The runner checks the adapter hash and refuses to combine differing run configurations. The GPU benchmark writes one result per item and can resume in its original output folder. The timing suite rewarms each length. Run `python -m bench.report --audit` to verify the packaged scores again. The benchmark methods, sample exclusions and latency boundaries are in [BENCHMARKS.md](BENCHMARKS.md).

@@ -11,3 +11,5 @@ Measure warm, same-device, batch-one time from raw text to a first greedy token 
 ## Follow-up label-ranking diagnostic
 
 After inspecting early QuALITY outputs, add a separately labeled forced-choice diagnostic on every original BoolQ and QuALITY item. Keep the free-generation results as the primary endpoint. With the identical prompt and prefix, sum the first-token probability of the bare uppercase and lowercase letter for each QuALITY option. For BoolQ sum the title-case and lowercase bare word. All these variants are single tokens in both frozen tokenizers. Choose the label with greatest total mass and also record how much probability the model assigned to any allowed variant. This measures restricted-label selection and cannot correct open-ended retrieval. This diagnostic was added after viewing preliminary outputs.
+
+As a cache-import control, rebuild native Qwen KV tensors in the packet layout, reimport them and greedily regenerate the answer. Check two sampled items per public task and six matched prompts at each tested length. This checks whether long-context degradation also occurs with exact target KV.

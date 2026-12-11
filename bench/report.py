@@ -139,7 +139,7 @@ def main():
     out = args.out
     if not args.audit:
         out.mkdir(exist_ok=True, parents=True)
-        for sub in ("rows", "timing"):
+        for sub in ("rows", "timing", "choices", "controls"):
             records = [read(x) for x in sorted((args.run / sub).glob("*.json"))]
             (out / (sub + ".jsonl")).write_text(
                 "".join(json.dumps(r, separators=(",", ":")) + "\n" for r in records)
@@ -155,6 +155,11 @@ def main():
         and cfg["manifest"] == sel["file_sha256"]
     )
     s = summarize(lines(out / "rows.jsonl"), lines(out / "timing.jsonl"), sel)
+    from bench.choice_report import choice_summaries
+
+    s["diagnostic"] = choice_summaries(
+        lines(out / "rows.jsonl"), lines(out / "choices.jsonl"), lines(out / "controls.jsonl")
+    )
     path = out / "summary.json"
     if args.audit:
         assert read(path) == s
