@@ -33,7 +33,8 @@ def balanced(rows):
     return [pool[index % len(pool)] for index in range(max(len(short), len(long))) for pool in (short, long)]
 
 
-def initialize(runner, rows, path, count, support, normalization='pre_norm', alignment='group', token_identity=False):
+def initialize(runner, rows, path, count, support, normalization='pre_norm', alignment='group', token_identity=False,
+               calibration_copy_every=0):
     if path.exists():
         runner.adapter(path)
         return
@@ -58,7 +59,11 @@ def initialize(runner, rows, path, count, support, normalization='pre_norm', ali
     stats = []
     for index, row in enumerate(balanced(rows)[:count]):
         gpu_idle_for_us()
-        text = clip(row['doc'], runner.tt, (512, 1024, 2048, 4096)[index % 4])
+        text = row['doc']
+        if calibration_copy_every and (index + 1) % calibration_copy_every == 0:
+            from research.copy_curriculum import example as copy_example
+            text, _, _ = copy_example(runner, index, seed_offset=1_000_000)
+        text = clip(text, runner.tt, (512, 1024, 2048, 4096)[index % 4])
         target_ids, spans = tokenize(runner.tt, text)
         cache, source_spans = runner.source_cache(text)
         native = prefill(runner.dst, runner.th + target_ids, capture_pre_norm=normalization == 'pre_norm')
@@ -138,6 +143,13 @@ def prepare(runner, text, sequence, first):
     return features, base, teacher_logp, seq, positions
 
 
+def development_example(runner, rows, index, copy_every):
+    if copy_every and (index + 1) % copy_every == 0:
+        from research.copy_curriculum import example as copy_example
+        return copy_example(runner, index, seed_offset=10_000_000)
+    return example(runner, rows, index)
+
+
 def loss_for(runner, prepared, a, b, first):
     features, base, teacher_logp, seq, positions = prepared
     payload = []
@@ -170,6 +182,8 @@ def main():
     parser.add_argument('--token-identity', action='store_true')
     parser.add_argument('--copy-every', type=int, default=0,
                         help='Replace every Nth training document with a generated identifier task')
+    parser.add_argument('--dev-copy-every', type=int, default=0)
+    parser.add_argument('--calibration-copy-every', type=int, default=0)
     args = parser.parse_args()
     torch.manual_seed(20261212)
     torch.set_float32_matmul_precision('high')
@@ -194,7 +208,7 @@ def main():
         factory = ExecutionTransfer if args.alignment != 'group' or args.token_identity else Transfer
         runner = factory(args.direction)
         initialize(runner, train, out / 'ridge.safetensors', args.calibration, args.support,
-                   args.normalization, args.alignment, args.token_identity)
+                   args.normalization, args.alignment, args.token_identity, args.calibration_copy_every)
     w = runner.weights['w']
     a = torch.nn.Parameter(torch.randn(w.shape[0], w.shape[1], args.rank, device=w.device) / math.sqrt(w.shape[1]))
     b = torch.nn.Parameter(torch.zeros(w.shape[0], args.rank, w.shape[2], device=w.device))
@@ -213,7 +227,7 @@ def main():
         with torch.no_grad():
             losses = []
             for index in range(len(dev)):
-                doc, seq, begin = example(runner, dev, index)
+                doc, seq, begin = development_example(runner, dev, index, args.dev_copy_every)
                 prepared = prepare(runner, doc, seq, begin)
                 losses.append(float(loss_for(runner, prepared, a, b, begin)))
                 del prepared
@@ -255,7 +269,7 @@ def main():
             with torch.no_grad():
                 losses = []
                 for index in range(len(dev)):
-                    doc, seq, begin = example(runner, dev, index)
+                    doc, seq, begin = development_example(runner, dev, index, args.dev_copy_every)
                     prepared = prepare(runner, doc, seq, begin)
                     losses.append(float(loss_for(runner, prepared, a, b, begin)))
                     del prepared

@@ -7,8 +7,8 @@ import uuid
 from speculative_encoding import prompts
 
 
-def example(runner, step):
-    rng = random.Random(20261214 + step)
+def example(runner, step, seed_offset=0):
+    rng = random.Random(20261214 + seed_offset + step)
     target_length = (512, 2048, 8192)[(step // 4) % 3]
     entries = []
     labels = set()

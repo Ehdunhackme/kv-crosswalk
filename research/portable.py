@@ -13,7 +13,8 @@ from speculative_encoding.models import CATALOG, load_model, load_tokenizer
 from common import gpu_idle_for_us
 from direct.handoff import read_packet, save_packet
 from research.runtime import Transfer
-from research.fast_runtime import FastTransfer
+from research.execution import ExecutionTransfer
+from research.token_features import local_features
 
 
 class Rotary(torch.nn.Module):
@@ -55,7 +56,7 @@ def geometry(meta, tensors, device):
                            config=SimpleNamespace(max_position_embeddings=data['max_position_embeddings']))
 
 
-class Sender(FastTransfer):
+class Sender(ExecutionTransfer):
     def __init__(self, path):
         meta, tensors = read_packet(path, 'kv-crosswalk-adapter-v2')
         if 'receiver_geometry' not in meta:
@@ -94,6 +95,23 @@ def export(args):
     metadata = dict(runner.meta, format='kv-crosswalk-adapter-v2', receiver_geometry=json.dumps(data),
                     training_checkpoint_sha256=sha256(args.adapter.read_bytes()).hexdigest())
     tensors = dict(runner.weights, target_norm=torch.stack(weights), target_inv_freq=rotary.inv_freq)
+    if runner.meta.get('token_identity') == 'receiver_first_layer':
+        vocabulary = runner.dst.decoder.embed_tokens.num_embeddings
+        chunks = []
+        for start in range(0, vocabulary, 4096):
+            ids = torch.arange(start, min(start + 4096, vocabulary), device=runner.dst.device)
+            chunks.append(local_features(runner.dst, ids).cpu())
+        tensors['token_lookup'] = torch.cat(chunks, dim=1)
+        metadata['token_lookup_layout'] = 'key/value,vocabulary,features; before key normalization and RoPE'
+        metadata['token_lookup_dtype'] = str(tensors['token_lookup'].dtype)
+        metadata['token_lookup_batch'] = '4096'
+        ids = torch.linspace(0, vocabulary - 1, 127, device=runner.dst.device).long()
+        direct = local_features(runner.dst, ids).float().cpu()
+        looked_up = tensors['token_lookup'][:, ids.cpu()].float()
+        relative = float((looked_up - direct).norm() / direct.norm())
+        if relative > .01:
+            raise ValueError(f'Token lookup disagrees with native local projection: {relative}')
+        metadata['token_lookup_relative_error'] = str(relative)
     # Check exported position math over the longest tested context, before saving.
     target = geometry(metadata, tensors, runner.dst.device)
     for length in (128, 4096, 22032):
@@ -109,7 +127,9 @@ def export(args):
 
 @torch.inference_mode()
 def pack(args):
+    torch.set_float32_matmul_precision(args.matmul_precision)
     sender = Sender(args.adapter)
+    sender.source_chunk = args.source_chunk
     text = args.document.read_text(encoding='utf-8')
     prefix = sender.mapped(text)
     metadata = dict(format='kv-crosswalk-cache-v1', target=sender.target_name,
@@ -119,7 +139,10 @@ def pack(args):
     save_packet(args.out, {'kv': prefix}, metadata)
     print(json.dumps(dict(cache=str(args.out), source_model=sender.source_name,
                           receiver_weights_loaded=False, prefix_tokens=prefix.shape[2],
-                          payload_bytes=prefix.numel() * prefix.element_size())), flush=True)
+                          payload_bytes=prefix.numel() * prefix.element_size(),
+                          receiver_token_lookup_bytes=sender.weights['token_lookup'].numel() * sender.weights['token_lookup'].element_size() if 'token_lookup' in sender.weights else 0,
+                          source_chunk=args.source_chunk, matmul_precision=args.matmul_precision,
+                          peak_cuda_bytes=torch.cuda.max_memory_allocated())), flush=True)
 
 
 def main():
@@ -133,6 +156,8 @@ def main():
     command.add_argument('--adapter', type=Path, required=True)
     command.add_argument('--document', type=Path, required=True)
     command.add_argument('--out', type=Path, required=True)
+    command.add_argument('--source-chunk', type=int, default=1024)
+    command.add_argument('--matmul-precision', choices=('highest', 'high'), default='highest')
     args = parser.parse_args()
     gpu_idle_for_us()
     globals()[args.command](args)
