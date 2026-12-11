@@ -23,6 +23,8 @@ The next control crosses two prefill settings, 1,024-token chunks and one full p
 
 The separate synthetic development set revealed zero exact retrieval on its first completed 4k UUID tasks for the plain mapper. Native controls are evaluated on the same examples. The complete set has a different seed from the final RULER benchmark and excludes its public QA corpora.
 
+The original-budget development run also found a protocol failure: both native models used the 30-token variable-tracing allowance on introductory text and were cut off before their answers. All final RULER arms therefore receive 512 generated tokens. This change was fixed before any full RULER evaluation, preserves the generated questions and references, and retains the original-budget manifest and outputs. It does not explain away the UUID transfer failure: the native models already solved those tasks under the original budget.
+
 Shared-boundary pooling assigns identical unrotated features to multiple receiver tokens in one group. This discards distinctions that ordinary semantic QA may tolerate but exact identifier copying cannot. Two concrete changes test that mechanism:
 
 1. **Byte-overlap alignment:** weight source states by their overlap with each individual receiver token, retaining distinct rows when the spans permit it. The sparse implementation also retains repeated Unicode byte-fallback spans.
