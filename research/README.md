@@ -12,6 +12,10 @@ For a source that normalizes keys, the pre-normalization method captures extra k
 
 The first post-normalization pilot is retained as a failed forward experiment: on 16 private SQuAD development examples, answer F1 fell from 47.4 to 14.1 after training. Its reverse-direction F1 rose from 31.5 to 55.6 on the same questions. These are exploratory development scores, not public benchmark estimates. They motivated the normalization and optimization changes; they do not establish a general improvement.
 
+![Development continuation KL decreases during adapter training in both directions.](../figures/research-v2/development-kl.png)
+
+Mean continuation KL on 32 fixed development cases. Lower is closer to the native receiver's predictions. One training seed is shown; generated answers and exact retrieval are evaluated separately. [Vector PDF](../figures/research-v2/development-kl.pdf) · [Data provenance](../figures/research-v2/training-provenance.json)
+
 ## Coverage
 
 | Evaluation split | Questions | Longest document, either tokenizer |
@@ -61,6 +65,8 @@ done
 
 Training saves an initial ridge checkpoint, the checkpoint selected by development KL, per-document training losses, development losses and optimizer state. It refuses to resume if its configuration, training data or training source files change. An unchanged initial ridge map can win selection.
 
+The completed `prenorm-kl-01` fits used the training code in commit `c0c92c1`; their saved source hashes match that revision. Later commits add experiment options. Use the recorded revision when resuming an existing fit, or a new run name for a changed experiment.
+
 The full evaluator defaults to all questions and four arms: transfer, native receiver, native sender and question-only receiver. Each result has a stable case identifier, document hash, output, score and completion status. Errors remain visible and are retried on resume. Native outputs can be reused in the opposite direction only when the data, generation settings and inference code match.
 
 ```bash
@@ -77,6 +83,8 @@ python -m research.plot_full --summary results/research-v2/full-summary.json
 ```
 
 The report recomputes scores from saved generations and checks every expected case. Final plotting refuses incomplete results. Quality intervals resample whole documents, retaining correlations among questions about one story or paper.
+
+For long evaluations sharing one GPU with experiments, `python -m research.worker` accepts the evaluator's arguments and resumes 600-second slices. It releases the experiment lock between slices and keeps every completed case. A slice ending is not benchmark completion; only a complete coverage audit establishes that.
 
 ## Comparison with OneTriangle
 
