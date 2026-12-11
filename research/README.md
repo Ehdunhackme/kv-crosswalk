@@ -18,11 +18,11 @@ Mean continuation KL on 32 fixed development cases. Lower is closer to the nativ
 
 ## Copying improves with joint key/value features
 
-The strongest 128-update forward pilot solved 23 of 32 UUID retrieval questions, versus 10 for separate K/V maps and 13 for receiver token-identity features. It also led these pilots on the small natural-QA check. Joint features let each receiver key or value map read both source streams. They double the contextual feature width, so a separate six-layer control tests whether extra capacity explains the gain.
+The joint 128-update forward pilot solved 23 of 32 UUID retrieval questions, versus 10 for the three-layer separate-K/V map and 13 for receiver token-identity features. Joint features let each receiver key or value map read both source streams. They double the contextual feature width. A six-layer separate-K/V control with matching parameter count recovered 19/32 and scored higher on short QA; joint K/V led on long-choice questions. These small checks show a trade-off, not a decisive winner.
 
-![Matched-budget forward pilots with uncertainty intervals on exact copying and natural questions.](../figures/research-v2/copy-pilot-comparison.png)
+![Forward pilots, including a matched-capacity control, with uncertainty intervals on exact copying and natural questions.](../figures/research-v2/copy-pilot-capacity.png)
 
-Private development, one training seed, 128 calibration documents and 128 updates. Each task has 16 questions. Copying uses 95% Wilson intervals; natural tasks use whole-article bootstrap intervals across 12 articles per task. All arms use the original 128-token generation allowance. The joint candidate is being tested at 768 updates in both directions, with broader natural questions and the expanded synthetic protocol. These are not final benchmark scores. [Vector PDF](../figures/research-v2/copy-pilot-comparison.pdf) · [Data provenance](../figures/research-v2/copy-pilot-comparison-provenance.json)
+Private development, one training seed, 128 calibration documents and 128 updates. Each task has 16 questions. Copying uses 95% Wilson intervals; natural tasks use whole-article bootstrap intervals across 12 articles per task. All arms use the original 128-token generation allowance. The joint candidate is being tested at 768 updates in both directions, with broader natural questions and the expanded synthetic protocol. These are not final benchmark scores. [Vector PDF](../figures/research-v2/copy-pilot-capacity.pdf) · [Data provenance](../figures/research-v2/copy-pilot-capacity-provenance.json)
 
 ## Where the earlier mapper loses exact strings
 
@@ -56,7 +56,8 @@ The full-document audit found zero duplicates across fitting, development and ev
 - [x] Finish the pre-normalization training runs and check generated answers.
 - [x] Compare native first-layer information and sink/tail repair on development examples.
 - [x] Compare three copying-curriculum pilots at the same calibration and update budget.
-- [ ] Finish the longer joint-K/V fits, matched-capacity control and broader development checks.
+- [x] Finish the matched-capacity control.
+- [ ] Finish the longer joint-K/V fits and broader development checks.
 - [ ] Validate sender-only portable exports and mapping optimizations.
 - [ ] Finish every primary benchmark case in both directions.
 - [ ] Run RULER across its 13 task configurations at 4k, 8k and 16k.

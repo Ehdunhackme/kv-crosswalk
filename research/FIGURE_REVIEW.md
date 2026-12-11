@@ -1,6 +1,6 @@
 # Figure review record
 
-This record covers the two current development figures, not the unfinished full-benchmark figures. The user requested NeurIPS/ICML-style research plots. The [figure references](LITERATURE.md#figure-design-references) establish the direction: compact paper-sized comparisons, vector exports, readable labels, accessible colors and defined uncertainty.
+This record covers the current development figures, not the unfinished full-benchmark figures. The user requested NeurIPS/ICML-style research plots. The [figure references](LITERATURE.md#figure-design-references) establish the direction: compact paper-sized comparisons, vector exports, readable labels, accessible colors and defined uncertainty.
 
 The visual settings are ENERGY 1, RHYTHM 2 and MOTION 1 (static). Blue identifies the joint candidate or keys; orange identifies the identity candidate or values within the respective legend. Marker shapes and line styles repeat those distinctions without relying only on color. Black identifies native controls. Thin grids support numerical comparisons. STIX serif text matches mathematical labels at the intended paper width.
 
@@ -9,9 +9,10 @@ The visual settings are ENERGY 1, RHYTHM 2 and MOTION 1 (static). Blue identifie
 | Figure | Visual inspection | Evidence and limits |
 | --- | --- | --- |
 | `copy-pilot-comparison` | PASS: opened the generated PNG; all four panels, legends, axis labels and error bars are visible without collisions. | Three 128-update forward pilots, 16 questions per task, one training seed. The generator checks matching budgets, copying protocols and natural-question cohorts. Caption states unequal feature capacity. |
+| `copy-pilot-capacity` | PASS: opened the generated PNG; five method markers fit within each panel and the shared legend is readable. | Adds the six-layer separate-K/V control with the same map and residual parameter counts as joint K/V. The text reports its stronger QA result and the uncertainty in the copying difference. |
 | `copy-diagnostic-forward-reverse` | PASS: opened the generated PNG; both directional rows and four native-substitution outcomes are visible. The lower-left curve legends avoid the data. | All 16 cases and four arms are required in each direction. Native substitutions are explicitly labeled as diagnostic full-prefill work. |
 
-Both have PDF, SVG and 300-dpi PNG exports. Provenance JSON identifies every input result by hash. The PNG inspections verify layout; the publication exports remain vector files. Mobile webpage interaction is outside this static-figure review; the README links the vector files for enlarged inspection.
+All have PDF, SVG and 300-dpi PNG exports. Provenance JSON identifies every input result by hash. The PNG inspections verify layout; the publication exports remain vector files. Mobile webpage interaction is outside this static-figure review; the README links the vector files for enlarged inspection.
 
 ## Delivery checks for this scope
 

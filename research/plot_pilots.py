@@ -92,7 +92,7 @@ def main():
     handles = [Line2D([], [], color=color, marker=marker, ls='none', label=name) for _, name, color, marker in experiments]
     handles.append(Line2D([], [], color='#222222', marker='s', ls='none', label='Native Qwen'))
     figure.legend(handles=handles, loc='upper center', ncol=len(handles), frameon=False,
-                  fontsize=8 if args.capacity_control else 9,
+                  fontsize=9,
                   columnspacing=1.1, handletextpad=.3)
     figure.subplots_adjust(left=.065, right=.99, top=.70, bottom=.19, wspace=.16)
     name = 'copy-pilot-capacity' if args.capacity_control else 'copy-pilot-comparison'

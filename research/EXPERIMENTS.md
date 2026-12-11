@@ -47,13 +47,16 @@ Three matched pilots completed 128 calibration documents and 128 updates, replac
 | Forward pilot | Single UUID, /16 | UUID-key lookup, /16 | Short-QA F1, 16 questions | Long-choice accuracy, 16 questions | Best mixed development KL |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Separate K/V, three source layers | 10 | 0 | 54.95 | 62.5% | 0.3529 |
+| Separate K/V, six source layers | 11 | 8 | 70.16 | 68.75% | 0.2696 |
 | Joint K/V, three source layers | 13 | 10 | 64.63 | 75.0% | 0.2919 |
 | Token identity with overlap | 12 | 1 | 58.56 | 62.5% | 0.2726 |
 | Native Qwen | 16 | 16 | 83.11 | 81.25% | n/a |
 
 These are the same private questions and original 128-token generation allowance. Each natural task covers 12 articles. Every pilot has all 96 synthetic outputs, including both native controls. Mixed KL includes copying cases and cannot be compared directly with the earlier natural-only KL. The identity variant has the lowest KL but weaker generated answers than the joint variant, so KL alone does not rank downstream performance reliably.
 
-The joint candidate is being extended to 768 updates in both directions, with all 224 synthetic development questions evaluated at the fixed 512-token allowance. The forward extension retains its first 128 updates and optimizer state. A six-source-layer separate-K/V pilot controls for the joint variant's doubled contextual input width. A broader natural-development manifest contains 256 SQuAD questions across all 41 private articles and all 56 private QuALITY questions across 14 articles. It overlaps the earlier private checks and is for method selection, not a new independent test set.
+The six-source-layer control matches the joint variant's contextual input width, dense map size and residual parameter count. It recovered 19/32 UUID answers and exceeded joint K/V on short QA, while joint K/V reached 23/32 and led on long choice. Their paired UUID-key difference was 12.5 points with a 95% case-bootstrap interval of -12.5 to 37.5. This small pilot does not isolate a decisive advantage of joint inputs over additional source layers. All 96 synthetic outputs and the natural-answer checks completed for this control.
+
+The joint candidate is being extended to 768 updates in both directions, with all 224 synthetic development questions evaluated at the fixed 512-token allowance. The forward extension retains its first 128 updates and optimizer state; live logs confirmed it resumed at update 129. A broader natural-development manifest contains 256 SQuAD questions across all 41 private articles and all 56 private QuALITY questions across 14 articles. It overlaps the earlier private checks and is for method selection, not a new independent test set.
 
 An oracle development diagnostic replaces all mapped keys, or all mapped values, with native receiver states. It needs full receiver prefill and therefore cannot demonstrate a deployable speedup. Its purpose is to determine which part of the cache destroys exact retrieval before adding further model capacity.
 
