@@ -16,6 +16,14 @@ The first post-normalization pilot is retained as a failed forward experiment: o
 
 Mean continuation KL on 32 fixed development cases. Lower is closer to the native receiver's predictions. One training seed is shown; generated answers and exact retrieval are evaluated separately. [Vector PDF](../figures/research-v2/development-kl.pdf) · [Data provenance](../figures/research-v2/training-provenance.json)
 
+## Where exact retrieval breaks
+
+The revised forward mapper still fails the private UUID retrieval check. Replacing its keys with native receiver keys restores 8 of 16 single-needle answers; replacing only its values restores none. Both native components solve all 16. This implicates key errors, but also shows that correcting keys alone does not recover native performance.
+
+![Layerwise cache error and exact retrieval under native-key or native-value substitutions.](../figures/research-v2/copy-diagnostic-forward.png)
+
+These are 16 private-development examples at roughly 4k Qwen tokens, with a 128-token generation allowance. Cache curves show relative reconstruction error with 95% case-bootstrap intervals; retrieval bars use 95% Wilson intervals. The unswapped component remains mapped. Every native substitution uses full receiver prefill, so this is a mechanism diagnostic, not an efficient repair method. [Vector PDF](../figures/research-v2/copy-diagnostic-forward.pdf) · [Data provenance](../figures/research-v2/copy-diagnostic-forward-provenance.json)
+
 ## Coverage
 
 | Evaluation split | Questions | Longest document, either tokenizer |

@@ -58,7 +58,7 @@ def main():
         left.set_ylim(bottom=0)
         left.set_xlim(1, errors.shape[1])
         left.grid(axis='y', color='#dddddd', linewidth=.5)
-        left.legend(frameon=False, fontsize=8, loc='upper right')
+        left.legend(frameon=False, fontsize=8, loc='lower left', ncol=2)
         for index, (name, color) in enumerate(zip(names, ['#777777', '#0072B2', '#D55E00', '#222222'])):
             values = [record['arms'][name]['score'] for record in records]
             if any(value not in (0., 1.) for value in values):

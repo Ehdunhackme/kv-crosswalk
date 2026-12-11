@@ -40,11 +40,17 @@ Receiver token features are not free or obtainable from a stock sender cache alo
 
 A training-only generated-copy curriculum is implemented as a further option, disabled in the initial identity pilot. It generates registries of random codes from its own seed, preserves the queried entry, and varies length and evidence position. It does not read RULER examples. The purpose is to test whether continuation distillation needs explicit copying examples; it must be checked for regressions on natural QA.
 
-The 128-update identity/overlap fit completed. On the same first 32 natural-development questions, QA F1 rose from 54.0 after ridge fitting to 56.9 after distillation, and choice accuracy rose from 62.5% to 68.8%. Its copying check is pending. Its smaller optimization budget prevents a clean comparison against the 384-update plain adapter.
+The 128-update identity/overlap fit completed. On the same first 32 natural-development questions, QA F1 rose from 54.0 after ridge fitting to 56.9 after distillation, and choice accuracy rose from 62.5% to 68.8%. Its copying check completed all 96 outputs: transfer solved 0/32 UUID questions, versus 32/32 for each native model at the original 128-token limit. Seventeen transferred generations hit that limit, so the expanded-budget check remains necessary. Its smaller optimization budget prevents a clean comparison against the 384-update plain adapter.
 
 The next matched pilots use 128 calibration documents and 128 updates, replacing one of four training examples with a generated copying task. They compare ordinary grouped features, joint source K/V features, and overlap features with receiver token identity. The joint variant gives each output stream both source keys and values. It increases parameter count and is motivated by the public implementation references in [ENGINEERING_REFERENCES.md](ENGINEERING_REFERENCES.md). These are candidates, not demonstrated improvements.
 
 An oracle development diagnostic replaces all mapped keys, or all mapped values, with native receiver states. It needs full receiver prefill and therefore cannot demonstrate a deployable speedup. Its purpose is to determine which part of the cache destroys exact retrieval before adding further model capacity.
+
+The forward oracle completed 16 single-UUID cases: mapped cache 0/16, native keys with mapped values 8/16, mapped keys with native values 0/16, and fully native cache 16/16. The key-only intervention helps, but leaves half of these cases unsolved. This motivates direct attention supervision or additional exact receiver computation; it does not prove that all remaining errors reside in values.
+
+A separate repair experiment computes the first 1, 4, 8 or 16 receiver layers over every document token. It validates those cache layers against full native prefill before evaluating answers. Unlike arbitrary oracle layer swaps, this executes the upstream computation required for the repaired states. Its computation cost and any remaining errors must be reported.
+
+The 16k training-text profiler attributed about 208 ms of device work to document-wide cumulative sums used by group pooling. An isolated backend computes the same group averages directly with segmented reductions. CPU checks cover differing boundaries, byte-fallback multiplicity and 22k single-token groups. Generated-answer, longest-document and timing comparisons are required before adopting it; equivalent real-number formulas do not imply bit-identical floating-point outputs.
 
 ## Final evaluation conditions
 
