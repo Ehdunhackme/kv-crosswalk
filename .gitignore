@@ -1,0 +1,8 @@
+.venv/
+.cache/
+.tools/
+vendor/
+logs/
+results/
+__pycache__/
+*.pyc

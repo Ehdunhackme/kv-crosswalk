@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$HOME/kv-crosswalk"
+source env.sh
+python3 -m pip install --disable-pip-version-check --no-warn-script-location --target "$XK_ROOT/.tools" uv
+"$XK_ROOT/.tools/bin/uv" venv --python 3.12 "$VIRTUAL_ENV"
+uv pip install --python "$VIRTUAL_ENV/bin/python" ./vendor/speculative-encoding
+"$VIRTUAL_ENV/bin/python" -c "import torch,transformers; print(torch.__version__,transformers.__version__, torch.cuda.get_device_name(0)); assert torch.cuda.is_available()"
