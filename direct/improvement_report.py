@@ -20,7 +20,7 @@ def render(evidence):
         "",
         "Starting from the shipped mapper, we trained a rank-16 update using 256 synthetic manifests and 128 SQuAD training questions. The loss rewarded generating each answer and stopping at the right point, with a second term matching predictions from native receiver prefill. Both language models and the token-alignment gate stayed frozen. At export the update folds into the original projection, so the weight dimensions and receiver packet format stay the same.",
         "",
-        "IDs were absent from training. Both 64-case sets ask for North. The 32-case set asks for the other depot whose ID differs by one letter. Every layout includes two versions that exchange the two IDs. Each cell marked exact counts a success only when the receiver generated the requested ID by itself, with no extra words.",
+        "Every test ID was absent from both the original calibration and the 384 answer-training examples. Both 64-case sets ask for North. The 32-case set asks for the other depot whose ID differs by one letter. Every layout includes two versions that exchange the two IDs. Each cell marked exact counts a success only when the receiver generated the requested ID by itself, with no extra words.",
         "",
         "| Direction and set | Shipped exact | Tuned exact | Native exact | Right ID first, shipped → tuned | Both swaps correct, shipped → tuned | Paired exact gain in points (95% interval) |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",

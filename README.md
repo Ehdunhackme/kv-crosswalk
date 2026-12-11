@@ -2,9 +2,17 @@
 
 A source-KV-only cache translator for models with different tokenizers. The sender builds a receiver-shaped key/value cache from its own model's cache and token offsets. A fresh receiver imports the packet and answers a question. The two measured directions are Ministral 3 8B → Qwen3 14B and Qwen3 14B → Ministral 3 8B.
 
+Training the cache adapter against the receiver’s answers raised exact ID copying from 55/128 to 107/128 for Ministral → Qwen and from 9/128 to 124/128 for Qwen → Ministral. Native prefill scored 128/128 in each direction. The comparison pools two held-out ID sets. Both base models stayed frozen.
+
+[Follow-up results and remaining errors](IMPROVEMENTS.md) · [Raw generations](evidence/answer-fit/) · [Reproduction](REPRODUCE.md) · [Checkpoint hashes](CHECKPOINTS.md)
+
+Each direction uses its own adapter. Training used 256 synthetic manifests and 128 SQuAD training questions. The update folds into the original projection. We evaluated on unseen IDs, tested requests for another depot, and scored fresh questions from 20 held-out articles.
+
+## Original calibration study
+
 **Correcting the mapped keys improved exact copying in the forward direction.** With frozen weights on a fresh set of 64 one-letter ID swaps, the original adapter copied 5/64 and the key-corrected adapter copied 22/64. Native Qwen copied 64/64. In reverse, the corresponding results were 0/64, 2/64 and 64/64. One model pair and short inputs limit the claim.
 
-[Three-page research brief](kv-crosswalk-brief.pdf) · [Related work and method](RESEARCH.md) · [Reproduction](REPRODUCE.md) · [Checkpoint hashes](CHECKPOINTS.md)
+[Original three-page brief](kv-crosswalk-brief.pdf) · [Related work and method](RESEARCH.md)
 
 ## What changed the result?
 

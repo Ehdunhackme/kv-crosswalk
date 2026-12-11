@@ -1,0 +1,290 @@
+{
+  "forward": {
+    "test": {
+      "native": {
+        "exact": 64,
+        "n": 64,
+        "both_versions": 32,
+        "first_id": 64,
+        "aligned": 32,
+        "mismatched": 32
+      },
+      "shipped": {
+        "exact": 26,
+        "n": 64,
+        "both_versions": 9,
+        "first_id": 35,
+        "aligned": 17,
+        "mismatched": 9
+      },
+      "tuned": {
+        "exact": 53,
+        "n": 64,
+        "both_versions": 24,
+        "first_id": 53,
+        "aligned": 28,
+        "mismatched": 25
+      },
+      "paired_change": {
+        "points": 42.1875,
+        "low": 26.5625,
+        "high": 57.8125,
+        "clusters": 16
+      }
+    },
+    "replication": {
+      "native": {
+        "exact": 64,
+        "n": 64,
+        "both_versions": 32,
+        "first_id": 64,
+        "aligned": 32,
+        "mismatched": 32
+      },
+      "shipped": {
+        "exact": 29,
+        "n": 64,
+        "both_versions": 11,
+        "first_id": 37,
+        "aligned": 21,
+        "mismatched": 8
+      },
+      "tuned": {
+        "exact": 54,
+        "n": 64,
+        "both_versions": 25,
+        "first_id": 54,
+        "aligned": 30,
+        "mismatched": 24
+      },
+      "paired_change": {
+        "points": 39.0625,
+        "low": 20.3125,
+        "high": 57.8125,
+        "clusters": 16
+      }
+    },
+    "other_depot": {
+      "native": {
+        "exact": 32,
+        "n": 32,
+        "both_versions": 16,
+        "first_id": 32,
+        "aligned": 16,
+        "mismatched": 16
+      },
+      "shipped": {
+        "exact": 17,
+        "n": 32,
+        "both_versions": 8,
+        "first_id": 21,
+        "aligned": 10,
+        "mismatched": 7
+      },
+      "tuned": {
+        "exact": 32,
+        "n": 32,
+        "both_versions": 16,
+        "first_id": 32,
+        "aligned": 16,
+        "mismatched": 16
+      },
+      "paired_change": {
+        "points": 46.875,
+        "low": 21.875,
+        "high": 71.875,
+        "clusters": 8
+      }
+    },
+    "qa": {
+      "native": {
+        "exact": 13,
+        "n": 20,
+        "f1": 84.52739804055594
+      },
+      "shipped": {
+        "exact": 4,
+        "n": 20,
+        "f1": 28.174972228680666
+      },
+      "tuned": {
+        "exact": 11,
+        "n": 20,
+        "f1": 74.10714285714286
+      },
+      "paired_change": {
+        "points": 45.93217062846219,
+        "low": 21.61924321770869,
+        "high": 69.02040592257983,
+        "clusters": 20
+      }
+    },
+    "qa_new": {
+      "native": {
+        "exact": 14,
+        "n": 20,
+        "f1": 88.62878787878788
+      },
+      "shipped": {
+        "exact": 4,
+        "n": 20,
+        "f1": 31.244565217391308
+      },
+      "tuned": {
+        "exact": 8,
+        "n": 20,
+        "f1": 64.5
+      },
+      "paired_change": {
+        "points": 33.255434782608695,
+        "low": 6.547101449275362,
+        "high": 57.62500000000001,
+        "clusters": 20
+      }
+    }
+  },
+  "reverse": {
+    "test": {
+      "native": {
+        "exact": 64,
+        "n": 64,
+        "both_versions": 32,
+        "first_id": 64,
+        "aligned": 32,
+        "mismatched": 32
+      },
+      "shipped": {
+        "exact": 6,
+        "n": 64,
+        "both_versions": 2,
+        "first_id": 34,
+        "aligned": 4,
+        "mismatched": 2
+      },
+      "tuned": {
+        "exact": 62,
+        "n": 64,
+        "both_versions": 30,
+        "first_id": 62,
+        "aligned": 31,
+        "mismatched": 31
+      },
+      "paired_change": {
+        "points": 87.5,
+        "low": 78.125,
+        "high": 96.875,
+        "clusters": 16
+      }
+    },
+    "replication": {
+      "native": {
+        "exact": 64,
+        "n": 64,
+        "both_versions": 32,
+        "first_id": 64,
+        "aligned": 32,
+        "mismatched": 32
+      },
+      "shipped": {
+        "exact": 3,
+        "n": 64,
+        "both_versions": 0,
+        "first_id": 41,
+        "aligned": 1,
+        "mismatched": 2
+      },
+      "tuned": {
+        "exact": 62,
+        "n": 64,
+        "both_versions": 31,
+        "first_id": 62,
+        "aligned": 30,
+        "mismatched": 32
+      },
+      "paired_change": {
+        "points": 92.1875,
+        "low": 84.375,
+        "high": 98.4375,
+        "clusters": 16
+      }
+    },
+    "other_depot": {
+      "native": {
+        "exact": 32,
+        "n": 32,
+        "both_versions": 16,
+        "first_id": 32,
+        "aligned": 16,
+        "mismatched": 16
+      },
+      "shipped": {
+        "exact": 3,
+        "n": 32,
+        "both_versions": 1,
+        "first_id": 18,
+        "aligned": 2,
+        "mismatched": 1
+      },
+      "tuned": {
+        "exact": 30,
+        "n": 32,
+        "both_versions": 14,
+        "first_id": 30,
+        "aligned": 16,
+        "mismatched": 14
+      },
+      "paired_change": {
+        "points": 84.375,
+        "low": 65.625,
+        "high": 96.875,
+        "clusters": 8
+      }
+    },
+    "qa": {
+      "native": {
+        "exact": 15,
+        "n": 20,
+        "f1": 84.90259740259741
+      },
+      "shipped": {
+        "exact": 3,
+        "n": 20,
+        "f1": 32.77492678200413
+      },
+      "tuned": {
+        "exact": 12,
+        "n": 20,
+        "f1": 75.07575757575758
+      },
+      "paired_change": {
+        "points": 42.300830793753455,
+        "low": 23.0937665451291,
+        "high": 60.74903835960808,
+        "clusters": 20
+      }
+    },
+    "qa_new": {
+      "native": {
+        "exact": 18,
+        "n": 20,
+        "f1": 90.0
+      },
+      "shipped": {
+        "exact": 5,
+        "n": 20,
+        "f1": 27.500000000000004
+      },
+      "tuned": {
+        "exact": 17,
+        "n": 20,
+        "f1": 87.94117647058823
+      },
+      "paired_change": {
+        "points": 60.44117647058823,
+        "low": 40.44117647058824,
+        "high": 80.0,
+        "clusters": 20
+      }
+    }
+  }
+}

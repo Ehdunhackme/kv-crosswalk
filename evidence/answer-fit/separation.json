@@ -1,0 +1,13 @@
+{
+  "original_fit_unique_ids": 144,
+  "answer_fit_unique_ids": 1536,
+  "evaluation_unique_ids": 320,
+  "squad_training_articles": 128,
+  "squad_evaluation_articles": 20,
+  "train_eval_overlap": {
+    "original_fit_ids": 0,
+    "answer_fit_ids": 0,
+    "document_texts": 0,
+    "squad_articles": 0
+  }
+}
