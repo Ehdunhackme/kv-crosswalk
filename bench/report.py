@@ -38,15 +38,15 @@ def estimates(rows, group):
     metrics = list(ARMS) + ["transfer_minus_target", "transfer_minus_source"]
     totals = []
     for part in units:
-        sums = [sum(r[a]["score"] for r in part) for a in ARMS]
+        sums = [math.fsum(r[a]["score"] for r in part) for a in ARMS]
         totals.append((len(part), *sums, sums[2] - sums[3], sums[2] - sums[1]))
     rng = random.Random(61103)
     draws = [[] for _ in metrics]
     for _ in range(3000):
-        res = list(map(sum, zip(*rng.choices(totals, k=len(totals)))))
+        res = list(map(math.fsum, zip(*rng.choices(totals, k=len(totals)))))
         for j in range(len(metrics)):
             draws[j].append(100 * res[j + 1] / res[0])
-    combined = list(map(sum, zip(*totals)))
+    combined = list(map(math.fsum, zip(*totals)))
     result = {
         key: dict(
             score=100 * combined[j + 1] / combined[0],
