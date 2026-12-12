@@ -1,0 +1,7 @@
+Dispatch manifest. Each depot has a unique confirmation ID.
+West depot. Confirmation ID: ZEH-PXW-40.
+East depot. Confirmation ID: DEM-ETG-98.
+North depot. Confirmation ID: MBF-CCT-63.
+Hill depot. Confirmation ID: THA-FET-17.
+Central depot. Confirmation ID: MBY-CCT-63.
+South depot. Confirmation ID: ILH-SXN-37.

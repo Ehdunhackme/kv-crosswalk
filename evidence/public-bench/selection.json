@@ -1,0 +1,35 @@
+{
+  "selection": {
+    "boolq": {
+      "eligible": 3135,
+      "offsets": 135,
+      "selected": 128,
+      "selected_documents": 128
+    },
+    "hotpot": {
+      "eligible": 5899,
+      "offsets": 1506,
+      "selected": 128,
+      "selected_documents": 128
+    },
+    "quality": {
+      "length": 1531,
+      "eligible": 498,
+      "offsets": 57,
+      "selected": 96,
+      "selected_documents": 27
+    },
+    "qasper": {
+      "eligible": 78,
+      "length": 122,
+      "selected": 78,
+      "selected_documents": 56
+    }
+  },
+  "file_sha256": "008e338112f857f9bdcc25e054a561cfeb9580e1c8bbe76db93c4a8a3c62c458",
+  "sweep_items": 240,
+  "sweep_labels": {
+    "no": 24,
+    "yes": 24
+  }
+}

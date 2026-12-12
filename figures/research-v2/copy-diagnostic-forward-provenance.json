@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/config.json": "bed93973326cdd8706b70eb5c69c74b8d70683bad80ef6761c0fbe25992561d6",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/000.json": "58f57afc9d349d9bee1c98ac0884d47b213100aa5f0e51b90bf48606be304cc3",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/001.json": "63eaa1554cc8c2bbc40c7023ffda8673a6062e1d83a4dfec638a304d8490eeca",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/002.json": "4c6d3b193f7696829bac026497c06897a0fa382cfc5a9bd55c2253c93edb2d5f",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/003.json": "eda71becd07e6dcedad2b77a77fbea41637f2491da52d8a0a20d53e1100f8117",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/004.json": "edd40ce3a92756e224db78a00ced7d78c001bd4a4ad3fd9e5a53744749f2954e",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/005.json": "8bb90373b71d9877722323fe8b1ebc7ec184d3774ef2207fc9fad3ef5d9048c1",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/006.json": "3532242b858dee20fef4588644cd6456d96039c61434f99520161bffca2a94e3",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/007.json": "97718a4b665d4e4e0daaa6a812ce7e490f1248c1196d30c488256468a2de904d",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/008.json": "a5506ee72a17ce902788c2a3b2eb92f4be9689ff3db998017395ed8a371b7719",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/009.json": "b25076c746816deae16431fe02793aad932f94e38ce449cd7c6ffc8b91bc5b1b",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/010.json": "5d02a893b2ef23593aa368593c5ebeaedefadf97a1027f23a1aa17daa0ffa19c",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/011.json": "b5047078c84a9ca5eea6519657f446d7c6e47053e1ddbbc0c8b9f595e83c0785",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/012.json": "16e90e244562328ccd11da22f5e1e5d56bdd61ccabfafbb9dec00b496f4dff34",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/013.json": "651ac949d2623baa3e41fad23cdf04093f27d2e7ed167cf6dffa0bb57ab40ac5",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/014.json": "adb9b4f2b17db2a80975293f2cf4d8605459e10bae5a531a364d6b4958eb4e26",
+    "results/research-v2/prenorm-kl-01/forward/oracle-copy/015.json": "7f2e29f749b005c92c43420bec48e1b988a3ec0fd862658744915370e64caf59"
+  },
+  "generator": "python -m research.plot_copy_diagnostic",
+  "uncertainty": "Cache curves: mean and 95% case-bootstrap intervals, 3000 draws. Binary retrieval: 95% Wilson intervals.",
+  "boundary": "16 private-development UUID cases per direction, 4k Qwen-sized documents, 128 generated tokens. Oracle native substitutions require full receiver prefill; not deployable latency results."
+}

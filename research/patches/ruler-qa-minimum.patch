@@ -1,0 +1,18 @@
+diff --git a/scripts/data/synthetic/qa.py b/scripts/data/synthetic/qa.py
+--- a/scripts/data/synthetic/qa.py
++++ b/scripts/data/synthetic/qa.py
+@@ -193,9 +193,11 @@ def generate_samples(num_samples: int, max_seq_length: int, save_dir: str, increment
+                 length = len(TOKENIZER.text_to_tokens(input_text)) + tokens_to_generate
+                 assert length <= max_seq_length, f"{length} exceeds max_seq_length."
+                 break
+-            except:
+-                if used_docs > incremental:
+-                    used_docs -= incremental
++            except (AssertionError, ValueError) as error:
++                minimum = len(QAS[index + args.pre_samples]['context'])
++                if used_docs <= minimum:
++                    raise RuntimeError(f'Required evidence exceeds context for example {index}') from error
++                used_docs = max(minimum, used_docs - incremental)
+ 
+         if args.remove_newline_tab:
+             input_text = ' '.join(input_text.replace('\n', ' ').replace('\t', ' ').strip().split())

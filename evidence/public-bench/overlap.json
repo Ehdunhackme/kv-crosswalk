@@ -1,0 +1,31 @@
+{
+  "unique_adapter_documents": 2944,
+  "training_document_set_sha256": "443c231983fced3cc019b515a4ff7c0d0e7cae4723bedd799a98996cfb850852",
+  "by_task": {
+    "boolq": {
+      "unique_documents": 128,
+      "exact_matches": 0,
+      "normalized_matches": 0
+    },
+    "hotpot": {
+      "unique_documents": 128,
+      "exact_matches": 0,
+      "normalized_matches": 0
+    },
+    "qasper": {
+      "unique_documents": 56,
+      "exact_matches": 0,
+      "normalized_matches": 0
+    },
+    "quality": {
+      "unique_documents": 27,
+      "exact_matches": 0,
+      "normalized_matches": 0
+    },
+    "sweep": {
+      "unique_documents": 240,
+      "exact_matches": 0,
+      "normalized_matches": 0
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "results/research-v2/prenorm-kl-01/forward/dev-0000.json": "eb2c0fad36b2655e325603dcbe9e0cdb682ebf01a0cac31a10e6fb42e01996b6",
+    "results/research-v2/prenorm-kl-01/forward/dev-0064.json": "c7b8954b8e5017b64027be097e7f02527ff46d150168170093d3f43bb80e0d10",
+    "results/research-v2/prenorm-kl-01/forward/dev-0128.json": "e00cec43e89fda9280dcea6b53215433585957eab57fbeff10945a9821513f37",
+    "results/research-v2/prenorm-kl-01/forward/dev-0192.json": "4499a4eadbffe958bf70e9cddbc41d510cfa8cfda17847ac64f27f982dbeb07c",
+    "results/research-v2/prenorm-kl-01/forward/dev-0256.json": "41f06e627bfad20e87a0d28859b820cf3b13f30e04748a2eb03f4113af9d47a6",
+    "results/research-v2/prenorm-kl-01/forward/dev-0320.json": "6fc6d0e420926a07b71e8b837ce805bd195e205b1bdb266ced73ac5f2af8e873",
+    "results/research-v2/prenorm-kl-01/forward/dev-0384.json": "82ccf321dfd331820961ff539b122e441b8c6302f9fa1ed5322a44cd8b1c3f73",
+    "results/research-v2/prenorm-kl-01/forward/config.json": "a79170faea7a3f9f3d0f72d67aa935d0d50126f10f3316315e4d18e00af2875e",
+    "results/research-v2/prenorm-kl-01/forward/complete.json": "2b17d2ea4e0b123ee0ea63c162e0f168ff45991fe1533649ebdea17886350645",
+    "results/research-v2/prenorm-kl-01/reverse/dev-0000.json": "3ef91b0aa28a04ca7df9996c6e180c8798d425a5b4aadd6a3f6d4fb109dcb469",
+    "results/research-v2/prenorm-kl-01/reverse/dev-0064.json": "c7f2aa09ff0a82093dfa8ed8fd7c240a37cf33555a908800d8f17d41eef4acb9",
+    "results/research-v2/prenorm-kl-01/reverse/dev-0128.json": "8f975690f62a079ec77995fd40211582f7de4866d5ac960f1d0e132f269831ab",
+    "results/research-v2/prenorm-kl-01/reverse/dev-0192.json": "6e0c142504a5bba24506c057c54f897ffedaf1b5855c0a2e9fc2d7cf07dd2d9e",
+    "results/research-v2/prenorm-kl-01/reverse/dev-0256.json": "0bc960b70abb341e24783eb0a3949d9eead60ef8226e5b7b2f915b10acbafd85",
+    "results/research-v2/prenorm-kl-01/reverse/dev-0320.json": "b700bf271199470ac7b6412e87ba1ab2764a22eb164b286d4471008fd1135650",
+    "results/research-v2/prenorm-kl-01/reverse/dev-0384.json": "a17480fc5826cd4ff8383734bebe56dae478ff1b4fdd90816bcbdce1e4117f0e",
+    "results/research-v2/prenorm-kl-01/reverse/config.json": "2d28f9e9c2ca928cf4103a3aab1c53d30787d9bd92c5141faebbf05ac04f7308",
+    "results/research-v2/prenorm-kl-01/reverse/complete.json": "ddd03dd29fea06d90e4c655ab547ac7a25c9449578a0e17530774afe7d79242f"
+  },
+  "generator": "python -m research.plot_training",
+  "note": "One training seed. Means over 32 fixed development loss cases; no retraining uncertainty is estimated."
+}

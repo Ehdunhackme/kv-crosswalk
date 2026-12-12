@@ -1,0 +1,38 @@
+{"task":"boolq","case":"1280","target_tokens":134,"native":"Yes.","imported":"Yes.","equal":true}
+{"task":"boolq","case":"994","target_tokens":75,"native":"No.","imported":"No.","equal":true}
+{"task":"hotpot","case":"5a7c54eb554299683c1c62e8","target_tokens":1143,"native":"Heather Langenkamp","imported":"Heather Langenkamp","equal":true}
+{"task":"hotpot","case":"5ae12bcc5542997b2ef7d11a","target_tokens":1781,"native":"No.","imported":"No.","equal":true}
+{"task":"qasper","case":"3bb91d7f22ae15ff9fc6475233052ad0981ad7e812f7eaa7","target_tokens":2978,"native":"Unanswerable.","imported":"Unanswerable.","equal":true}
+{"task":"qasper","case":"43ffd7775c3b4a541e227c120bffcc7c7b31fb184ba94d69","target_tokens":1909,"native":"They obtain psychological dimensions of people by analyzing the distribution of word categories that reflect certain psycholinguistic or semantic properties, such as Positive Feelings and Money,","imported":"They obtain psychological dimensions of people by analyzing the distribution of word categories that reflect certain psycholinguistic or semantic properties, such as Positive Feelings and Money,","equal":true}
+{"task":"quality","case":"20073_3CP51ZI3_6","target_tokens":2508,"native":"C. The author is not a world leader","imported":"C. The author is not a world leader","equal":true}
+{"task":"quality","case":"99930_89JAO8MF_1","target_tokens":2997,"native":"B","imported":"B","equal":true}
+{"task":"sweep","case":"1004-4096","target_tokens":4096,"native":"Yes.","imported":"Yes.","equal":true}
+{"task":"sweep","case":"1066-1024","target_tokens":1024,"native":"Yes.","imported":"Yes.","equal":true}
+{"task":"sweep","case":"1173-1024","target_tokens":1024,"native":"Yes.","imported":"Yes.","equal":true}
+{"task":"sweep","case":"1173-512","target_tokens":512,"native":"Yes.","imported":"Yes.","equal":true}
+{"task":"sweep","case":"1288-256","target_tokens":256,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"133-1024","target_tokens":1024,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"144-2048","target_tokens":2048,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"1448-1024","target_tokens":1024,"native":"Yes.","imported":"Yes.","equal":true}
+{"task":"sweep","case":"1470-2048","target_tokens":2048,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"1470-4096","target_tokens":4096,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"1474-2048","target_tokens":2048,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"1788-4096","target_tokens":4095,"native":"Yes.","imported":"Yes.","equal":true}
+{"task":"sweep","case":"1814-4096","target_tokens":4096,"native":"Yes.","imported":"Yes.","equal":true}
+{"task":"sweep","case":"1934-2048","target_tokens":2048,"native":"Yes.","imported":"Yes.","equal":true}
+{"task":"sweep","case":"2021-1024","target_tokens":1022,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"2021-256","target_tokens":256,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"2155-2048","target_tokens":2048,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"2178-1024","target_tokens":1023,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"2238-256","target_tokens":253,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"2238-512","target_tokens":510,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"2331-512","target_tokens":512,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"2711-512","target_tokens":509,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"2852-256","target_tokens":256,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"2852-4096","target_tokens":4096,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"2879-4096","target_tokens":4096,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"3260-256","target_tokens":256,"native":"No.","imported":"No.","equal":true}
+{"task":"sweep","case":"768-256","target_tokens":255,"native":"Yes.","imported":"Yes.","equal":true}
+{"task":"sweep","case":"768-512","target_tokens":512,"native":"Yes.","imported":"Yes.","equal":true}
+{"task":"sweep","case":"820-2048","target_tokens":2046,"native":"Yes.","imported":"Yes.","equal":true}
+{"task":"sweep","case":"946-512","target_tokens":512,"native":"Yes.","imported":"Yes.","equal":true}

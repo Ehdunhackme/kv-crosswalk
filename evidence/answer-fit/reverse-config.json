@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "source": "qwen3-14b",
+  "target": "ministral3-8b",
+  "training_examples": 384,
+  "seed": 50311,
+  "rank": 16,
+  "trained_scalars": 2228224
+}

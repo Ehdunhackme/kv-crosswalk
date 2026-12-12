@@ -1,0 +1,156 @@
+{
+  "exploratory": {
+    "source": "ministral3-8b",
+    "target": "qwen3-14b",
+    "revisions": {
+      "ministral3-8b": "f6fae9795746f63c9be8344932f01275f3c63734",
+      "qwen3-14b": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    },
+    "training_documents": 48,
+    "training_seed": 831,
+    "test_seed": 1201,
+    "depth": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      30,
+      31,
+      32,
+      33
+    ],
+    "penalty": 0.01,
+    "torch": "2.11.0+cu130",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "methods": [
+      "last",
+      "pool"
+    ]
+  },
+  "forward": {
+    "version": 1,
+    "direction": "forward",
+    "revisions": {
+      "ministral3-8b": "f6fae9795746f63c9be8344932f01275f3c63734",
+      "qwen3-14b": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    },
+    "source": "ministral3-8b",
+    "target": "qwen3-14b",
+    "squad_sha256": {
+      "train": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955",
+      "dev": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9"
+    },
+    "calibration": 128,
+    "identifiers_seed": 2027,
+    "calibration_seed": 1409,
+    "gate_seed": 1421,
+    "torch": "2.11.0+cu130",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "methods": [
+      "last",
+      "pool",
+      "window",
+      "learned"
+    ]
+  },
+  "reverse": {
+    "version": 1,
+    "direction": "reverse",
+    "revisions": {
+      "qwen3-14b": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+      "ministral3-8b": "f6fae9795746f63c9be8344932f01275f3c63734"
+    },
+    "source": "qwen3-14b",
+    "target": "ministral3-8b",
+    "squad_sha256": {
+      "train": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955",
+      "dev": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9"
+    },
+    "calibration": 128,
+    "identifiers_seed": 2027,
+    "calibration_seed": 1409,
+    "gate_seed": 1421,
+    "torch": "2.11.0+cu130",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "methods": [
+      "last",
+      "pool",
+      "window",
+      "learned"
+    ]
+  },
+  "repair-forward": {
+    "seed": 4021,
+    "direction": "forward",
+    "source": "ministral3-8b",
+    "target": "qwen3-14b",
+    "method": "learned"
+  },
+  "repair-reverse": {
+    "seed": 4021,
+    "direction": "reverse",
+    "source": "qwen3-14b",
+    "target": "ministral3-8b",
+    "method": "learned"
+  },
+  "recolor-forward": {
+    "direction": "forward",
+    "source": "ministral3-8b",
+    "target": "qwen3-14b",
+    "test_seed": 6101,
+    "stabilizer": 0.01
+  },
+  "recolor-reverse": {
+    "direction": "reverse",
+    "source": "qwen3-14b",
+    "target": "ministral3-8b",
+    "test_seed": 6101,
+    "stabilizer": 0.01
+  },
+  "replicate-forward": {
+    "seed": 8107,
+    "direction": "forward",
+    "source": "ministral3-8b",
+    "target": "qwen3-14b",
+    "squad_dev_seed": 942
+  },
+  "replicate-reverse": {
+    "seed": 8107,
+    "direction": "reverse",
+    "source": "qwen3-14b",
+    "target": "ministral3-8b",
+    "squad_dev_seed": 942
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "case": "other_depot-000-aligned-0",
+  "expected": "KDX-HNQ-61",
+  "study_output": "KDX-HNQ-61",
+  "max_cache_abs_diff": 0.0,
+  "bit_equal": true,
+  "receiver": {
+    "target": "qwen3-14b",
+    "text": "KDX-HNQ-61",
+    "prefix_tokens": 102,
+    "question_tokens": 39,
+    "receiver_forward_lengths": [
+      39,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "packet_tensors": [
+      "kv"
+    ]
+  }
+}

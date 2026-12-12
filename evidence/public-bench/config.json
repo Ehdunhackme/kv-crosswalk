@@ -1,0 +1,13 @@
+{
+  "checkpoint": "d37dde5a35126f8a5dd2b72398a13c8e12f2d0f230301a5af9909ca4d8d5666e",
+  "source_revision": "f6fae9795746f63c9be8344932f01275f3c63734",
+  "target_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "manifest": "008e338112f857f9bdcc25e054a561cfeb9580e1c8bbe76db93c4a8a3c62c458",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.23.0",
+  "python": "3.12.16",
+  "cuda": "13.0",
+  "driver": "580.105.08",
+  "deterministic_greedy": true
+}

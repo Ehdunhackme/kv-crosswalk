@@ -1,0 +1,7 @@
+{
+  "source": "evidence\\public-bench\\summary.json",
+  "sha256": "4a3c2fbcd364024b7c1c2b04344dfae96f7a1a2c376817cdb7454d8c2076aa07",
+  "kind": "redesign of the original frozen-adapter results",
+  "generator": "python -m research.plot",
+  "uncertainty": "Quality 95% document-cluster bootstrap; timing median and IQR"
+}

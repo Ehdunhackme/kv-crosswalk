@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$HOME/kv-crosswalk"
+trap 'rc=$?; printf "launcher exited %s at %s\n" "$rc" "$(date -u +%FT%TZ)"' EXIT
+echo 'Awaiting smoke-test completion'
+flock .cache/experiment.lock true
+python3 - <<'PY'
+import json
+from pathlib import Path
+rows=[json.loads(s) for s in Path("results/smoke/cases.jsonl").read_text().splitlines()]
+assert len(rows)==8 and len({r["case"] for r in rows})==8
+assert {r["group"] for r in rows}=={"aligned","mismatched"}
+for r in rows:
+    assert all(isinstance(r[k]["strict"],bool) for k in ("native","translated"))
+print("Smoke output verified",flush=True)
+PY
+nice -n 10 ./bin/run --pairs 40 --seed 73 --out results/pilot

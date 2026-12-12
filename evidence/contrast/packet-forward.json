@@ -1,0 +1,26 @@
+{
+  "case": "first-000-aligned-0",
+  "expected": "HDA-AOL-79",
+  "study_output": "HDA-AOL-79",
+  "max_cache_abs_diff": 0.0,
+  "bit_equal": true,
+  "receiver": {
+    "target": "qwen3-14b",
+    "text": "HDA-AOL-79",
+    "prefix_tokens": 104,
+    "question_tokens": 39,
+    "receiver_forward_lengths": [
+      39,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "packet_tensors": [
+      "kv"
+    ]
+  }
+}
