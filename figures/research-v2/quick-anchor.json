@@ -1,0 +1,1186 @@
+{
+  "config": {
+    "tasks": {
+      "ruler_niah_multikey_3_16384": 8,
+      "ruler_niah_multikey_3_4096": 4,
+      "ruler_niah_multikey_2_16384": 4,
+      "hotpot": 8
+    },
+    "case_hashes": [
+      "9ac1f65f02534ce20163d23a1a8f46005109c7326651f4753e484e37e5382dac",
+      "4fb5db7e0b6b83da7890dd31b3ef8cd5087c39ba485f2fa6206fd0aed41651c6",
+      "49540573f41c8ff9924dbf9abed291aa62b6ff4a3d0d8f826945a38dca01de97",
+      "d948addf292a59469cec27b4f5b6040ba0bb03a288ea3d924768c54a248a01ab",
+      "85b391832b1b06e751b3589f54f3b6a1207ceeaaf8053df7f7968df5cc0114b5",
+      "397e05f66bd1a9c79026d0eea2723d2a751fc50d47b868497917d07776e70aaf",
+      "bcf07d867eb97d9338fde181ed10e380f809143b7198526ca650be46a1a83d72",
+      "e0b64b61a7157285be7dc27f0b5ddab0a0380dd4f98f6f38976a9a5b4da8ceb0",
+      "4ec558207279f4740850cfca03473f2cd367ce025e342614956a31a1f591f993",
+      "2a7f64a44209c32d68f2e18a7c042ca4675ae8c693e8b2e01670d853cb9f8504",
+      "72f6515e981ee4e631d75a7fb9cd0e5453c3f311c21edfda9d440e40c67b2dcc",
+      "0f35aa616508dc47dea224fc8fd764f9e8b961097263b4cf3381c10de4548ff3",
+      "398dfddecc5cc4ed45c45bbf63310a4956e817a7a909ccf560792e2e3f7a021e",
+      "537018881fc627bf7c039a40f19563c6dee56d0f09ea65f2af295724cb3b2c9b",
+      "f0ef33f135eca97af9ed284aa15fd0afe08e63d62146c6bb5d950b79ac50e871",
+      "15cd04de3ed455571bacf1a598dc0830d732d265b3a6dace7909e66048f942d6",
+      "98ff1df1b0ed6ff221b22cdf940ef777225d052f4eb8ea863cca98405c749013",
+      "b621100530f3d408c04360774e9b15af3deab42b39d756ecca470e68b9bae62b",
+      "a0aa42b554cb382fd586d9bffc7c7b6a0a96d468ae068fe0decc3afe9d2972aa",
+      "156c5267698ff6a37f249c5de5117020899e83305a570e2c82ac35fdc78fca13",
+      "5bc410a19f7d15314e49c4d003fb4e84cdafd1e476991fdab865a4d52781363c",
+      "fdd7e718d63fda908049b9817675d5cae8fd8d1907f08d805c2a6860fb1572d4",
+      "08ecacee2e6bff89b746b5b5febe2e3107526898c8f62c6c59d244d17b69a865",
+      "30d353283aa66d79fb665cd674bb47817493e721216615c5ddd76f6a8e4a1ccd"
+    ],
+    "adapters": {
+      "reverse": "05013e3070e3a7ed526e484615aefc5c3788602a33468f0921c6862dc7f80ec2",
+      "forward": "79d0d833e4ced45ff942ed04ecf56e9b7a08b180d00cd6c020464a54f25d5fc0"
+    },
+    "limit": 128,
+    "budget": 128,
+    "protocol": {
+      "functions_sha256": "bff1fdcf796008f919b8c78a28c150644d8bf1dbb38bd850dabd1964a34e4672",
+      "prompts_sha256": "846e8f32edb102a45495ca169ad3cb6fd3fc8b6940c6f6ff5cc74d9c46838c1f",
+      "decoder_sha256": "b1277356420efc6daca684d7d0678e200800ab59e033d7fbf2e5ac1faf73ed59",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.23.0",
+      "models": {
+        "ministral3-8b": {
+          "repository": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+          "revision": "f6fae9795746f63c9be8344932f01275f3c63734"
+        },
+        "qwen3-14b": {
+          "repository": "Qwen/Qwen3-14B",
+          "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+        }
+      },
+      "matmul_precision": "high",
+      "attention": "sdpa",
+      "dtype": "bfloat16",
+      "prefill_chunk": 1024,
+      "greedy": true
+    },
+    "hashes": {
+      "quick": "faa570008a64d5c234d657c2b80d029205514f77317ab0d8b759944aad732ffc",
+      "anchor_repair": "92fe2689be992fca89f9784cee7fb0a0bfb3f5a2d016b7784bd196d5c277ee94",
+      "segment_runtime": "a1d980ad2b48ef20f45ddd17fc503da69f07acb1e78e72bb87ed72fa1034863a",
+      "runtime": "02215400092cc813a01578bf8189d19846facf17124ed3eb845304d4917782d8",
+      "inference": "fc37171259a061d7d0acdca1134211bc11c31107b727648c5ce435fda16a82c8",
+      "metrics": "d45499a84286071e6615ef38948f41bd05ca1825d65b7df3b52bc24087cd52c4"
+    }
+  },
+  "directions": {
+    "forward": {
+      "summary": {
+        "ruler_niah_multikey_3_16384": {
+          "n": 8,
+          "active": 8,
+          "joint": {
+            "n": 8,
+            "documents": 8,
+            "score": 37.5,
+            "lo": 12.5,
+            "hi": 75.0
+          },
+          "refresh": {
+            "n": 8,
+            "documents": 8,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "paired_change": {
+            "n": 8,
+            "documents": 8,
+            "score": 62.5,
+            "lo": 25.0,
+            "hi": 87.5
+          },
+          "wins": 5,
+          "losses": 0,
+          "median_extra_ms": 88.54903298197314,
+          "limited": {
+            "joint": 0,
+            "refresh": 0
+          }
+        },
+        "ruler_niah_multikey_3_4096": {
+          "n": 4,
+          "active": 4,
+          "joint": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "refresh": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "paired_change": {
+            "n": 4,
+            "documents": 4,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "wins": 0,
+          "losses": 0,
+          "median_extra_ms": 62.500677013304085,
+          "limited": {
+            "joint": 0,
+            "refresh": 0
+          }
+        },
+        "ruler_niah_multikey_2_16384": {
+          "n": 4,
+          "active": 4,
+          "joint": {
+            "n": 4,
+            "documents": 4,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "refresh": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "paired_change": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "wins": 4,
+          "losses": 0,
+          "median_extra_ms": 103.84422249626368,
+          "limited": {
+            "joint": 0,
+            "refresh": 0
+          }
+        },
+        "hotpot": {
+          "n": 8,
+          "active": 2,
+          "joint": {
+            "n": 8,
+            "documents": 8,
+            "score": 60.60606060606061,
+            "lo": 29.545454545454547,
+            "hi": 87.55681818181839
+          },
+          "refresh": {
+            "n": 8,
+            "documents": 8,
+            "score": 48.10606060606061,
+            "lo": 17.045454545454547,
+            "hi": 77.32007575757592
+          },
+          "paired_change": {
+            "n": 8,
+            "documents": 8,
+            "score": -12.5,
+            "lo": -37.5,
+            "hi": 0.0
+          },
+          "wins": 0,
+          "losses": 1,
+          "median_extra_ms": 61.19154649786651,
+          "limited": {
+            "joint": 0,
+            "refresh": 0
+          }
+        },
+        "all_ids": {
+          "n": 16,
+          "active": 16,
+          "joint": {
+            "n": 16,
+            "documents": 16,
+            "score": 43.75,
+            "lo": 18.75,
+            "hi": 68.75
+          },
+          "refresh": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "paired_change": {
+            "n": 16,
+            "documents": 16,
+            "score": 56.25,
+            "lo": 31.25,
+            "hi": 81.25
+          },
+          "wins": 9,
+          "losses": 0,
+          "median_extra_ms": 88.54903298197314,
+          "limited": {
+            "joint": 0,
+            "refresh": 0
+          }
+        }
+      },
+      "cases": [
+        {
+          "case": "49",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "dc27d22789faa67ed12e961191172d4886f84a60152c4a64c811264f2074d03a",
+          "region": [
+            7603,
+            7731
+          ],
+          "tokens": 14327,
+          "refresh_ms": 91.90900099929422,
+          "sha256": "608739fd155081255a1eb62f4f3d620085869c8c15d0c05b26e0b3d5fe27ac18",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "32",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "d20f9caa70590775cbda3797fcbbceb73e0f80a5110726afc2310fa60c57d56e",
+          "region": [
+            9006,
+            9134
+          ],
+          "tokens": 14325,
+          "refresh_ms": 97.92806202312931,
+          "sha256": "ba9caf83cc2ea1c2a54726ca3d0d1a480cf685aad28e24e74be7337037070d59",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "80",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "b6198d74eaceb65e314b3a473dfea07bbfd14625cedada59b0fa12fba33430f2",
+          "region": [
+            6547,
+            6675
+          ],
+          "tokens": 14316,
+          "refresh_ms": 85.18906496465206,
+          "sha256": "72d627f2dd37da51c2f5631ab7e6c7082180541fd67081c813632108aec481a5",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "97",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "6d485ec99c03385ed6e3b052b3550347ce4daa85f3afb99c83c6320ec68c4100",
+          "region": [
+            3577,
+            3705
+          ],
+          "tokens": 14317,
+          "refresh_ms": 76.78914803545922,
+          "sha256": "dd1f56a42d2a3d54c0ff31a51d78ea6a910a7650e106907fb22a54affd0f9d4c",
+          "joint": 1.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "57",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "b6fb4bc27d2d0654e54ad827f8244cad007a18c8b463e2455e01cdf893e389e9",
+          "region": [
+            1984,
+            2112
+          ],
+          "tokens": 14291,
+          "refresh_ms": 75.31764899613336,
+          "sha256": "96275d3b9dab277487a15b7431dc6c1b6ef207e24343b8fb36c505ccce7f4a5e",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "31",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "ad32d5d45f329ba8dab4d6e3e20cfe25bfbefae94c6c6f6a91543c21b4a922ce",
+          "region": [
+            9618,
+            9746
+          ],
+          "tokens": 14348,
+          "refresh_ms": 101.15165502065793,
+          "sha256": "f05da24889b98c8739f5184af8937aa0992714cbff5046f34acfa65ea0c4a6a3",
+          "joint": 1.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "40",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "de95c5510d65e7aa34f2b059ff55a579517b953bca605ec8a0877084de9159a0",
+          "region": [
+            13032,
+            13160
+          ],
+          "tokens": 14257,
+          "refresh_ms": 111.97227699449286,
+          "sha256": "21daaca4e85c9a4ca811ed215d55925e72115178298164ef7fffa5b55840a972",
+          "joint": 1.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "64",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "f3a1b215b116cba7f4b2eca1a77fd9d35910176517059714899fccbe448dca9a",
+          "region": [
+            1496,
+            1624
+          ],
+          "tokens": 14218,
+          "refresh_ms": 72.47608003672212,
+          "sha256": "46027328bba034976ef1f5a88befae4ac0ff7816243e0ea6b5866a2c7f86e930",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "82",
+          "task": "ruler_niah_multikey_3_4096",
+          "docid": "151d0608d07a44ab7c34505796f14adc431ac0cd3d8a81d587ef8e0bb28f5e92",
+          "region": [
+            2121,
+            2249
+          ],
+          "tokens": 3806,
+          "refresh_ms": 61.87866599066183,
+          "sha256": "17a825c8446583900c727471ae26fa68507e2a1e1db8436218104d446922374a",
+          "joint": 1.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "108",
+          "task": "ruler_niah_multikey_3_4096",
+          "docid": "cfb8056592eb9b399b286352f3593a0786a36f6f00d0cf92351e8203c3e10de4",
+          "region": [
+            697,
+            825
+          ],
+          "tokens": 3817,
+          "refresh_ms": 60.42376300320029,
+          "sha256": "fcc3c51229379982ad58e6254d41178ac488023d3a3e175a7156c662a1a30679",
+          "joint": 1.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "27",
+          "task": "ruler_niah_multikey_3_4096",
+          "docid": "c6610b5c131e8c62915bcb621a58e5b93b2203bd50c2cc551ade6e0086d6ffe7",
+          "region": [
+            2042,
+            2170
+          ],
+          "tokens": 3824,
+          "refresh_ms": 63.12268803594634,
+          "sha256": "698cc68016114ffdcf5067692ea1d5ee4201fcd3bd921d1684d8bbcf16c114c7",
+          "joint": 1.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "14",
+          "task": "ruler_niah_multikey_3_4096",
+          "docid": "4352ee0e08ea1c1eda93e79ea9b93a1afba2cd6bf140cb6bb43a52087e1189c2",
+          "region": [
+            3512,
+            3640
+          ],
+          "tokens": 3833,
+          "refresh_ms": 67.47490196721628,
+          "sha256": "57e662fa0ae8e893964dc3dacd353ba98a77d51e381f3e380f6eb4ffc5955228",
+          "joint": 1.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "75",
+          "task": "ruler_niah_multikey_2_16384",
+          "docid": "7f729ce3f0d1a57e6428ebd25253a2d764cfbce4507a71a9712998a93abb4e70",
+          "region": [
+            13900,
+            14028
+          ],
+          "tokens": 15678,
+          "refresh_ms": 121.10547197517008,
+          "sha256": "aa8321e25a5bba441c2c136cda8de4fa1fda01748e30423bf3f74dd072b55d22",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "108",
+          "task": "ruler_niah_multikey_2_16384",
+          "docid": "500ec5e024735df97574c3e42a54b886c9d58aa1d9a3ab4b6f05c3b62d7bad80",
+          "region": [
+            11782,
+            11910
+          ],
+          "tokens": 16199,
+          "refresh_ms": 115.09045900311321,
+          "sha256": "c15ab2150ed13f9823734b946468cb3e0521cacdb153ed58acc02f84f2981fcd",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "33",
+          "task": "ruler_niah_multikey_2_16384",
+          "docid": "6b4e9852f6037e37bfb669d6e83eb1a568bbbd3e16b81dff73ee3c91e32202e7",
+          "region": [
+            6845,
+            6973
+          ],
+          "tokens": 15717,
+          "refresh_ms": 92.13424904737622,
+          "sha256": "ef79fafb72b27e3ee0d8f9ee92007d51f3013a6b73b226e82b487caac0ac28f5",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "74",
+          "task": "ruler_niah_multikey_2_16384",
+          "docid": "22e4f8bef210ca542623a76ee19f58203199467a819d4df3d7ebc3f3fd910042",
+          "region": [
+            4660,
+            4788
+          ],
+          "tokens": 16183,
+          "refresh_ms": 92.59798598941416,
+          "sha256": "d8850f7d0b0fa05a00fc55bc92019dacf8a4e173598acb3c76dd103ee55abf30",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "5abde4595542991f66106095",
+          "task": "hotpot",
+          "docid": "7dce2e0d3b2d64c547e891631db42e67879c804281b8181b4be548b186e6698f",
+          "region": null,
+          "tokens": 1413,
+          "refresh_ms": 0.3412869991734624,
+          "sha256": "177513d0f5c5848a059dd95471f7cb0baf18384893e4b83bd4c24a36999dab96",
+          "joint": 0.18181818181818182,
+          "joint_limited": false,
+          "refresh": 0.18181818181818182,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "5ab57022554299637185c59e",
+          "task": "hotpot",
+          "docid": "ce7960025d3234cd55a9ccc2152e73a7ab550adb79894992c101b8f34bd5941e",
+          "region": null,
+          "tokens": 1273,
+          "refresh_ms": 0.3117510350421071,
+          "sha256": "43b1177b28a7020f6122a17ba8bee46a7efc4677c5b2981cd73fa69d9d4bf6af",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 0.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "5a834ed95542990548d0b1ca",
+          "task": "hotpot",
+          "docid": "d5fac94db7903e45281a08148f04db6b87d984475637a5ea2177403077d9a981",
+          "region": null,
+          "tokens": 1315,
+          "refresh_ms": 0.35362696507945657,
+          "sha256": "a37bb419014f821cbc5d2d2d9a97c9f0cfaf8b5de5a563930308b23643ff3d3e",
+          "joint": 0.6666666666666666,
+          "joint_limited": false,
+          "refresh": 0.6666666666666666,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "5ae4f8b755429960a22e0230",
+          "task": "hotpot",
+          "docid": "97e6fd49eee89b280cda95e860f7b7d16050920f8c739492338ef94f99ae024a",
+          "region": null,
+          "tokens": 716,
+          "refresh_ms": 0.19471696577966213,
+          "sha256": "b822d7159e990badf4b8fa3f2e996cac7a3763bc2b2d24577c188dbe450d66aa",
+          "joint": 1.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "5abec2ca5542997719eab5b9",
+          "task": "hotpot",
+          "docid": "8e06e2d1b645620031bf315e191463c3c035af36730e497c878c36dde9f1c872",
+          "region": [
+            314,
+            442
+          ],
+          "tokens": 1283,
+          "refresh_ms": 64.8463669931516,
+          "sha256": "7a6270424d810064ccd7de7038790a468aeba3b1cf3bddc29ba3ca48e5eee39f",
+          "joint": 1.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "5ab1ebff5542993be8fa9882",
+          "task": "hotpot",
+          "docid": "75be205bda509b12461e68680f79deb017ef805415c7d5206eb99f953570129b",
+          "region": null,
+          "tokens": 1095,
+          "refresh_ms": 0.28618500800803304,
+          "sha256": "53641ffdb0cfc4f63be931af1a25b489935b92effaa0e7e66daedf6220c9e24d",
+          "joint": 1.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "5abaccd1554299660624161b",
+          "task": "hotpot",
+          "docid": "d7259247db5a907b35ba291ba6fbb670ba78e76ab3e9e6fcd83de2b5859c96ca",
+          "region": null,
+          "tokens": 1126,
+          "refresh_ms": 0.3109279787167907,
+          "sha256": "216281826385d9f1a43718a288ee3575e2aca42d0b8236131b6d672de1c61b62",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 0.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "5a84c0885542994c784dda28",
+          "task": "hotpot",
+          "docid": "25aad89bd2cfbb323520a7ec9ce2d8cac0679c51fdb404670bdc9d0e61ecbf09",
+          "region": [
+            1183,
+            1311
+          ],
+          "tokens": 1581,
+          "refresh_ms": 57.53672600258142,
+          "sha256": "cbd2a12ba6b83e04a4a2fbf7b47acf2f4071f2559fae5816c7d473e2fec02643",
+          "joint": 1.0,
+          "joint_limited": false,
+          "refresh": 0.0,
+          "refresh_limited": false,
+          "score": -1.0
+        }
+      ]
+    },
+    "reverse": {
+      "summary": {
+        "ruler_niah_multikey_3_16384": {
+          "n": 8,
+          "active": 8,
+          "joint": {
+            "n": 8,
+            "documents": 8,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "refresh": {
+            "n": 8,
+            "documents": 8,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "paired_change": {
+            "n": 8,
+            "documents": 8,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "wins": 8,
+          "losses": 0,
+          "median_extra_ms": 78.54307602974586,
+          "limited": {
+            "joint": 0,
+            "refresh": 0
+          }
+        },
+        "ruler_niah_multikey_3_4096": {
+          "n": 4,
+          "active": 4,
+          "joint": {
+            "n": 4,
+            "documents": 4,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "refresh": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "paired_change": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "wins": 4,
+          "losses": 0,
+          "median_extra_ms": 54.08991948934272,
+          "limited": {
+            "joint": 0,
+            "refresh": 0
+          }
+        },
+        "ruler_niah_multikey_2_16384": {
+          "n": 4,
+          "active": 4,
+          "joint": {
+            "n": 4,
+            "documents": 4,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "refresh": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "paired_change": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "wins": 4,
+          "losses": 0,
+          "median_extra_ms": 87.0514840062242,
+          "limited": {
+            "joint": 0,
+            "refresh": 0
+          }
+        },
+        "hotpot": {
+          "n": 8,
+          "active": 2,
+          "joint": {
+            "n": 8,
+            "documents": 8,
+            "score": 45.83333333333333,
+            "lo": 18.75,
+            "hi": 72.91666666666666
+          },
+          "refresh": {
+            "n": 8,
+            "documents": 8,
+            "score": 45.83333333333333,
+            "lo": 18.75,
+            "hi": 72.91666666666666
+          },
+          "paired_change": {
+            "n": 8,
+            "documents": 8,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "wins": 0,
+          "losses": 0,
+          "median_extra_ms": 56.03836651425809,
+          "limited": {
+            "joint": 0,
+            "refresh": 0
+          }
+        },
+        "all_ids": {
+          "n": 16,
+          "active": 16,
+          "joint": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "refresh": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "paired_change": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "wins": 16,
+          "losses": 0,
+          "median_extra_ms": 77.46479750494473,
+          "limited": {
+            "joint": 0,
+            "refresh": 0
+          }
+        }
+      },
+      "cases": [
+        {
+          "case": "49",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "dc27d22789faa67ed12e961191172d4886f84a60152c4a64c811264f2074d03a",
+          "region": [
+            7743,
+            7871
+          ],
+          "tokens": 14582,
+          "refresh_ms": 86.81302901823074,
+          "sha256": "8e8e7d1242df929a39fc29c0a155e42d4270036d1400e5148cd6900b3935391c",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "32",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "d20f9caa70590775cbda3797fcbbceb73e0f80a5110726afc2310fa60c57d56e",
+          "region": [
+            9163,
+            9291
+          ],
+          "tokens": 14582,
+          "refresh_ms": 84.94216698454693,
+          "sha256": "b5a7c262e1bfaa9e40ee9cfcfb3d30caff0f8031f922fc80da1bfddf2d802a68",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "80",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "b6198d74eaceb65e314b3a473dfea07bbfd14625cedada59b0fa12fba33430f2",
+          "region": [
+            6671,
+            6799
+          ],
+          "tokens": 14579,
+          "refresh_ms": 77.58346101036295,
+          "sha256": "b5e585d9854156483d1142739d95c47189d82fec63547fdf8752b1d211a4fc81",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "97",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "6d485ec99c03385ed6e3b052b3550347ce4daa85f3afb99c83c6320ec68c4100",
+          "region": [
+            3645,
+            3773
+          ],
+          "tokens": 14575,
+          "refresh_ms": 70.25032199453562,
+          "sha256": "e9aac3192989a71ef76e56e4360dd38ba5e52c739ae4d9cff1cb7fc377e14717",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "57",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "b6fb4bc27d2d0654e54ad827f8244cad007a18c8b463e2455e01cdf893e389e9",
+          "region": [
+            2019,
+            2147
+          ],
+          "tokens": 14560,
+          "refresh_ms": 66.49847904918715,
+          "sha256": "2d36cb13dd34b635dc68396424059197a6449ace436f6777a500ce0d2a915414",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "31",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "ad32d5d45f329ba8dab4d6e3e20cfe25bfbefae94c6c6f6a91543c21b4a922ce",
+          "region": [
+            9794,
+            9922
+          ],
+          "tokens": 14610,
+          "refresh_ms": 79.50269104912877,
+          "sha256": "8646c97ad02428bae54cc323a67ab4d7669e87d1bccbbb114714c865b32ff5ba",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "40",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "de95c5510d65e7aa34f2b059ff55a579517b953bca605ec8a0877084de9159a0",
+          "region": [
+            13266,
+            13394
+          ],
+          "tokens": 14509,
+          "refresh_ms": 88.64519296912476,
+          "sha256": "211ac3a343f344852ca28c324e0f97e7006cc61a2f13bd0fd55348d367b1a6e4",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "64",
+          "task": "ruler_niah_multikey_3_16384",
+          "docid": "f3a1b215b116cba7f4b2eca1a77fd9d35910176517059714899fccbe448dca9a",
+          "region": [
+            1526,
+            1654
+          ],
+          "tokens": 14486,
+          "refresh_ms": 66.9865119853057,
+          "sha256": "d814b306fc0cc359de83af599e0020fd5ea0fb6e06361484d605682ff32ecef7",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "82",
+          "task": "ruler_niah_multikey_3_4096",
+          "docid": "151d0608d07a44ab7c34505796f14adc431ac0cd3d8a81d587ef8e0bb28f5e92",
+          "region": [
+            2161,
+            2289
+          ],
+          "tokens": 3874,
+          "refresh_ms": 54.23617199994624,
+          "sha256": "1a1a13132369606ee45e6f86394ad8823a701b905a1d6b8eba8171b1a9013d6f",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "108",
+          "task": "ruler_niah_multikey_3_4096",
+          "docid": "cfb8056592eb9b399b286352f3593a0786a36f6f00d0cf92351e8203c3e10de4",
+          "region": [
+            710,
+            838
+          ],
+          "tokens": 3885,
+          "refresh_ms": 53.481297043617815,
+          "sha256": "967a84e0ffe940dbad6d4ea6bb5ce8e434e87d0a54817aa9359d25e3761faca0",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "27",
+          "task": "ruler_niah_multikey_3_4096",
+          "docid": "c6610b5c131e8c62915bcb621a58e5b93b2203bd50c2cc551ade6e0086d6ffe7",
+          "region": [
+            2078,
+            2206
+          ],
+          "tokens": 3891,
+          "refresh_ms": 53.9436669787392,
+          "sha256": "a28ac457b93e6d031584beb86eab667904eb8961d0c8448b0662aee1b1ecfb51",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "14",
+          "task": "ruler_niah_multikey_3_4096",
+          "docid": "4352ee0e08ea1c1eda93e79ea9b93a1afba2cd6bf140cb6bb43a52087e1189c2",
+          "region": [
+            3578,
+            3706
+          ],
+          "tokens": 3902,
+          "refresh_ms": 55.511508020572364,
+          "sha256": "181bae94785191a01dc4234731475fa2c7c69feb2befaa15576c59784160d6d0",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "75",
+          "task": "ruler_niah_multikey_2_16384",
+          "docid": "7f729ce3f0d1a57e6428ebd25253a2d764cfbce4507a71a9712998a93abb4e70",
+          "region": [
+            14074,
+            14202
+          ],
+          "tokens": 15874,
+          "refresh_ms": 93.67003699298948,
+          "sha256": "40cd38cf864f68b34db573a9112452f4dbd2d7f6855ba96a930b5e88597dd190",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "108",
+          "task": "ruler_niah_multikey_2_16384",
+          "docid": "500ec5e024735df97574c3e42a54b886c9d58aa1d9a3ab4b6f05c3b62d7bad80",
+          "region": [
+            11936,
+            12064
+          ],
+          "tokens": 16414,
+          "refresh_ms": 90.03570297500119,
+          "sha256": "a9ce31d6e02eb4ea4d056ff936df6344f1901e084f9c707935e948b0859c5329",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "33",
+          "task": "ruler_niah_multikey_2_16384",
+          "docid": "6b4e9852f6037e37bfb669d6e83eb1a568bbbd3e16b81dff73ee3c91e32202e7",
+          "region": [
+            6925,
+            7053
+          ],
+          "tokens": 15911,
+          "refresh_ms": 84.06726503744721,
+          "sha256": "33bca1c4177f3645db2fe0de13babeade85077732eb9473f69beeecca69e9ae6",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "74",
+          "task": "ruler_niah_multikey_2_16384",
+          "docid": "22e4f8bef210ca542623a76ee19f58203199467a819d4df3d7ebc3f3fd910042",
+          "region": [
+            4713,
+            4841
+          ],
+          "tokens": 16387,
+          "refresh_ms": 77.3461339995265,
+          "sha256": "e97d33cc7e008d3e50675bc94f3366126649400d46b855f008806de4f2b85960",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 1.0
+        },
+        {
+          "case": "5abde4595542991f66106095",
+          "task": "hotpot",
+          "docid": "7dce2e0d3b2d64c547e891631db42e67879c804281b8181b4be548b186e6698f",
+          "region": null,
+          "tokens": 1423,
+          "refresh_ms": 0.3565640072338283,
+          "sha256": "e210fc81c76dab8ae49b9da7db04fe5f238e447e816fa92e6214c405a376cb03",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 0.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "5ab57022554299637185c59e",
+          "task": "hotpot",
+          "docid": "ce7960025d3234cd55a9ccc2152e73a7ab550adb79894992c101b8f34bd5941e",
+          "region": null,
+          "tokens": 1261,
+          "refresh_ms": 0.3318890230730176,
+          "sha256": "fe3c1ca68df9238189e76226ed3472ec5990428b78b14f387471f9dc5bbd1efd",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 0.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "5a834ed95542990548d0b1ca",
+          "task": "hotpot",
+          "docid": "d5fac94db7903e45281a08148f04db6b87d984475637a5ea2177403077d9a981",
+          "region": null,
+          "tokens": 1351,
+          "refresh_ms": 0.3900429583154619,
+          "sha256": "b17a457f014ae612ff431dcb188c355b34c3372ff7e3e5805a1ad00ee2580d80",
+          "joint": 0.6666666666666666,
+          "joint_limited": false,
+          "refresh": 0.6666666666666666,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "5ae4f8b755429960a22e0230",
+          "task": "hotpot",
+          "docid": "97e6fd49eee89b280cda95e860f7b7d16050920f8c739492338ef94f99ae024a",
+          "region": null,
+          "tokens": 716,
+          "refresh_ms": 0.19843399059027433,
+          "sha256": "e89ad7ac852da016b62d2a44284c5486272593a9fb61ce9ac1068ba45609c905",
+          "joint": 0.5,
+          "joint_limited": false,
+          "refresh": 0.5,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "5abec2ca5542997719eab5b9",
+          "task": "hotpot",
+          "docid": "8e06e2d1b645620031bf315e191463c3c035af36730e497c878c36dde9f1c872",
+          "region": [
+            316,
+            444
+          ],
+          "tokens": 1283,
+          "refresh_ms": 59.75288699846715,
+          "sha256": "ec2850af884beb60bd38a9e6b345782028127f753268824d59a706579dfd2885",
+          "joint": 1.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "5ab1ebff5542993be8fa9882",
+          "task": "hotpot",
+          "docid": "75be205bda509b12461e68680f79deb017ef805415c7d5206eb99f953570129b",
+          "region": null,
+          "tokens": 1089,
+          "refresh_ms": 0.26880099903792143,
+          "sha256": "e39638486886353b01f348f26875cc9408a013ed3c394bb88a838617d0d32401",
+          "joint": 1.0,
+          "joint_limited": false,
+          "refresh": 1.0,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "5abaccd1554299660624161b",
+          "task": "hotpot",
+          "docid": "d7259247db5a907b35ba291ba6fbb670ba78e76ab3e9e6fcd83de2b5859c96ca",
+          "region": null,
+          "tokens": 1159,
+          "refresh_ms": 0.2649520174600184,
+          "sha256": "49e07eed574fe1902656ac219c0dd7b85d85e6c7653d16eb4e24e170dc85e624",
+          "joint": 0.5,
+          "joint_limited": false,
+          "refresh": 0.5,
+          "refresh_limited": false,
+          "score": 0.0
+        },
+        {
+          "case": "5a84c0885542994c784dda28",
+          "task": "hotpot",
+          "docid": "25aad89bd2cfbb323520a7ec9ce2d8cac0679c51fdb404670bdc9d0e61ecbf09",
+          "region": [
+            1189,
+            1317
+          ],
+          "tokens": 1585,
+          "refresh_ms": 52.323846030049026,
+          "sha256": "cafe3304f73258b8d2040f7985169e2375fa322f2e3d3e6f6c7c07cf7c50ab8e",
+          "joint": 0.0,
+          "joint_limited": false,
+          "refresh": 0.0,
+          "refresh_limited": false,
+          "score": 0.0
+        }
+      ]
+    }
+  }
+}

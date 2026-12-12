@@ -37,4 +37,6 @@ The two-direction `joint-copy-768-private-forward-reverse` figure is now the REA
 
 The `paired-repair` figure covers 2,144 development outputs with the same repair policy. I inspected both columns and all 16 rows. Scores at 0 and 100 are visible. Separate and joint markers use different shapes, colors and vertical positions. The plot shows per-method intervals. The linked table also provides paired differences.
 
+I inspected the `quick-anchor` PNG after the 96-output audit. The task labels give the sample counts. Both axes show the full score range and markers at the boundaries are visible. The plot retains the HotpotQA regression from the original matcher.
+
 Full public-benchmark and RULER figures require separate completion audits and visual inspection when their data is ready. This record does not certify those pending outputs.

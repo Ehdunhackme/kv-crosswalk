@@ -4,6 +4,18 @@ Can one model read a document and another answer questions about it without rere
 
 [Study and results](research/README.md) · [How cache transfer works](research/METHOD.md) · [35 papers and reviewer feedback](research/LITERATURE.md) · [Reproduce the experiments](REPRODUCE.md#expanded-bidirectional-study)
 
+## Can 128 tokens fix a missed lookup?
+
+On a small public sample, the joint map recovered **7 of 16 identifiers forward and 0 of 16 in reverse**. Letting the receiver reread a 128-token window near a unique term in the question raised both scores to **16 of 16**. The same 16 questions were used in both directions.
+
+![Paired scores on 12 UUID lookups, four number lookups and eight HotpotQA questions in each direction](figures/research-v2/quick-anchor.png)
+
+The sender still builds the translated cache before seeing a question. Local repair requires the original text when the question arrives. It replaces the window's keys and values at their original positions. The answer can appear in that window. The median added cost on lookups was 89 ms forward and 78 ms reverse on the H100.
+
+On eight HotpotQA questions the broad matcher cost one correct forward answer, lowering F1 from 60.6 to 48.1. Reverse F1 stayed at 45.8. The optional [identifier filter](research/identifier_repair.py) restricts repair to structured terms. It was added after this test. The chart shows the original matcher.
+
+Points show exact identifier-set accuracy or answer F1. Lines show 95% intervals from 3,000 document resamples. With so few examples, a perfect observed score gives a zero-width bootstrap interval and says little about new questions. [Method and reproduction](research/EXPERIMENTS.md#local-repair-after-the-question-arrives) · [Vector plot](figures/research-v2/quick-anchor.pdf) · [Paired scores](figures/research-v2/quick-anchor.json)
+
 ## A comparison with the published approach
 
 With the same native boundary repair, the joint adapter retrieved **45/64 identifiers forward and 29/64 in reverse**. Our independent adaptation of [OneTriangle's published approach](https://onetriangle.ai/blog/cache-transfer) retrieved 0/64 and 1/64. These are private development questions. The code, model pairs and training data differ from OneTriangle's service.
@@ -32,7 +44,7 @@ On **32 private identifier lookups**, the joint version recovered 23 answers. Se
 
 Each panel shows 16 development questions after 128 training updates with one seed. The bars give 95% Wilson intervals for retrieval and article-bootstrap intervals for the natural questions. [Vector figure](figures/research-v2/copy-pilot-capacity.pdf) · [Data sources](figures/research-v2/copy-pilot-capacity-provenance.json) · [Paired comparisons and failures](research/EXPERIMENTS.md)
 
-**The full comparison is running in stages.** The study covers 12,961 questions from four public splits and 4,992 RULER questions. The earlier adapter needed a 4k limit. The current evaluator accepts all the selected documents, including a 22,029-token input. Qwen as sender also needs extra key states captured during prefill. That requirement affects memory and whether an existing cache can be used.
+**Benchmark scope.** The large comparison is paused. The native controls finished on 12,961 questions from four public splits. The full transfer and 4,992-question RULER comparisons remain incomplete. Qwen as sender needs extra key states captured during prefill. That requirement affects memory and whether an existing cache can be used.
 
 The [evaluation protocol](research/protocol.md) compares the new adapter with an independent implementation based on [OneTriangle's published method](https://onetriangle.ai/blog/cache-transfer). OneTriangle's reported systems use different model pairs. Our experiments cannot establish a direct win over their service.
 

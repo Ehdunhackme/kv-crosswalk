@@ -126,7 +126,27 @@ Run `python -m research.binding_study --direction forward` and repeat with `reve
 
 Both follow-up fits finished. At 4k, multi-key retrieval rose from 13/16 to 16/16 forward and 3/16 to 5/16 in reverse. At 16k it rose from 5/16 to 6/16 forward and stayed at 0/16 in reverse. Short-answer F1 fell from 76.2 to 74.7 forward, with a paired article interval of −3.0 to −0.2 points. It stayed at 64.2 in reverse. QuALITY accuracy was unchanged in both directions. The specialist fit has no clear general advantage.
 
-## Final evaluation conditions
+## Local repair after the question arrives
+
+The joint map still builds its cache before seeing the question. Once the question arrives, the receiver looks for the longest term of at least six characters that occurs exactly once in the document. The matcher keeps hyphenated terms intact and ignores case. With no anchor or a document of at most 128 receiver tokens, it leaves the cache unchanged.
+
+For a match the receiver uses its tokenizer to locate a 128-token window starting roughly 32 tokens before the match. It runs just that window against the translated prefix and overwrites the keys and values at their original positions. Later positions retain their translated states. The question and the generated answer format stay unchanged. This is a query-dependent hybrid with access to the document text. The window can contain the answer. The experiment tests whether local rereading helps, without isolating how much the remainder of the translated cache contributes.
+
+The quick run uses the same joint checkpoint, segmented pooling, greedy decoding and 128-token output allowance in both arms. It orders the public cases within each task by SHA-256 of a fixed salt, task and case ID, then takes 8 multi-key UUID questions at 16k, 4 at 4k, 4 multi-key number questions at 16k, and 8 HotpotQA questions. Each direction gets the same texts. This sample is separate from the earlier private questions. The output allowance differs from the 512-token private study. Numerical comparisons use only the paired quick run.
+
+The identifier metric requires exactly the requested complete IDs after ignoring repeated query keys. HotpotQA uses answer F1. The incremental time includes anchor search, tokenization, receiver prefill and the cache update. It excludes the shared map and decoding. Each arm gets its own decode. Only the experimental arm changes the prefix, after baseline generation. A serving implementation would need a request-local cache or copy-on-write.
+
+With the fitted adapters, benchmark manifests and environment from the [reproduction guide](../REPRODUCE.md), use the following commands from the project root.
+
+```bash
+source env.sh
+export PYTHONPATH="$PWD/.cache/bench-tools:${PYTHONPATH:-}"
+flock .cache/experiment.lock .venv/bin/python -m research.quick
+.venv/bin/python -m research.quick_report
+.venv/bin/python -m research.plot_quick
+```
+
+## Original full evaluation plan (paused)
 
 Before fitting finished, we checked the complete retrieval manifest for answer placement. Of 3,072 retrieval questions, 782 have a single answer in the first third of the document, 796 in the middle and 726 in the final third. The other 768 require multiple answers. All requested answer markers occurred exactly once per corresponding document. The split uses UTF-8 byte position and keeps every case.
 
