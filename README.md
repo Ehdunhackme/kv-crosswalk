@@ -40,16 +40,11 @@ An earlier adapter missed all 16 IDs. Replacing its keys with Qwen’s own keys 
 
 ![Native key and value substitutions in both directions](figures/research-v2/copy-diagnostic-forward-reverse.png)
 
-<details open>
-<summary>Training and adapter comparisons</summary>
-
 | Training progress | Three adapter designs |
 | :---: | :---: |
 | [![Prediction error during training](figures/research-v2/development-kl.png)](figures/research-v2/development-kl.png) | [![Retrieval and QA by adapter design](figures/research-v2/copy-pilot-comparison.png)](figures/research-v2/copy-pilot-comparison.png) |
 | **Matched projection size** | **Ministral → Qwen layer errors** |
 | [![Adapters with matched input widths](figures/research-v2/copy-pilot-capacity.png)](figures/research-v2/copy-pilot-capacity.png) | [![Forward cache substitutions](figures/research-v2/copy-diagnostic-forward.png)](figures/research-v2/copy-diagnostic-forward.png) |
-
-</details>
 
 [Adapter experiments](research/README.md) · [Fixed repair comparison](research/EXPERIMENTS.md#results-with-repair) · [Soft alignment and GPU kernels](research/SOFT.md)
 
