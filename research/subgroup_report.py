@@ -39,7 +39,7 @@ def summarize(folder, manifest, subgroup_path):
             if 'transfer' in records and 'target' in records:
                 values[key]['paired_gap'].append(dict(docid=row['docid'],
                     score=records['transfer']['score'] - records['target']['score']))
-    return dict(config=checked['config'], definitions=metadata,
+    return dict(config=checked['config'], backend=checked['backend'], definitions=metadata,
                 groups={key: {arm: interval(rows) for arm, rows in block.items()} for key, block in values.items()},
                 uncertainty=checked['uncertainty'],
                 note='Length strata stay within each task; task composition is not treated as a length effect.')

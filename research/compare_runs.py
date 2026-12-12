@@ -67,6 +67,7 @@ def main():
     write_json(args.out, dict(complete=True, direction=left['direction'], tasks=estimates,
         candidate=str(args.candidate), reference=str(args.reference),
         candidate_config=left, reference_config=right,
+        candidate_backend=reports['candidate']['backend'], reference_backend=reports['reference']['backend'],
         native_text_differences=dict(native_text_differences),
         native_control_note='All per-case native scores agree. Text differences, including formatting, are counted separately; identical protocol does not assert bitwise deterministic generation.',
         manifest_sha256=sha256(args.manifest.read_bytes()).hexdigest(),

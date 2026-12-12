@@ -16,6 +16,7 @@ def parser():
     result.add_argument('--question', default='What is the confirmation ID for the North depot? Reply with only the exact ID, preserving the case and hyphens.')
     result.add_argument('--out', type=Path, required=True)
     result.add_argument('--stage', choices=('sender', 'receiver', 'reference'))
+    result.add_argument('--backend', choices=('cumsum', 'segments'), default='cumsum')
     return result
 
 
@@ -29,7 +30,10 @@ def stage(args):
     packet = args.out / 'cache.safetensors'
     with torch.inference_mode():
         if args.stage == 'sender':
-            from research.portable import pack
+            if args.backend == 'segments':
+                from research.segmented import pack
+            else:
+                from research.portable import pack
             pack(SimpleNamespace(adapter=args.adapter, document=args.document, out=packet,
                                  source_chunk=0, matmul_precision='high'))
         elif args.stage == 'receiver':
@@ -38,12 +42,13 @@ def stage(args):
         else:
             from safetensors import safe_open
             from research.execution import ExecutionTransfer
+            from research.segment_runtime import SegmentTransfer
             from research.inference import decode
 
             with safe_open(args.adapter, framework='pt', device='cpu') as file:
                 metadata = file.metadata()
             direction = 'forward' if metadata['source'] == 'ministral3-8b' else 'reverse'
-            runner = ExecutionTransfer(direction)
+            runner = (SegmentTransfer if args.backend == 'segments' else ExecutionTransfer)(direction)
             runner.source_chunk = 0
             runner.adapter(args.adapter)
             expected = runner.mapped(args.document.read_text(encoding='utf-8'))
@@ -65,6 +70,7 @@ def stage(args):
                           receiver_trace=received['receiver_forward_lengths'],
                           question_tokens=received['question_tokens'], prefix_tokens=received['prefix_tokens'],
                           source_only_packet=True, receiver_only_decode=True,
+                          mapping_backend=args.backend,
                           protocol='Separate sender and receiver processes. Reference loads both models only for verification.')
             write_json(args.out / 'reference.json', record)
             if relative > 1e-5 or not matched:
@@ -81,10 +87,12 @@ def main():
     tracked = [Path('research') / (name + '.py') for name in ('handoff_control', 'portable', 'runtime',
                'execution', 'fast_runtime', 'token_features', 'inference')]
     tracked.append(Path('direct/handoff.py'))
+    if args.backend == 'segments':
+        tracked += [Path('research/segmented.py'), Path('research/segment_runtime.py')]
     config = dict(adapter_sha256=sha256(args.adapter.read_bytes()).hexdigest(),
                   document_sha256=sha256(args.document.read_bytes()).hexdigest(), question=args.question,
                   code_sha256={str(p): sha256(p.read_bytes()).hexdigest() for p in tracked},
-                  source_chunk=0, matmul_precision='high', max_tokens=128)
+                  source_chunk=0, matmul_precision='high', max_tokens=128, backend=args.backend)
     configuration = args.out / 'config.json'
     if configuration.exists() and json.loads(configuration.read_text()) != config:
         raise ValueError('Portable control configuration changed')
@@ -93,7 +101,7 @@ def main():
     for name in ('sender', 'receiver', 'reference'):
         command = [sys.executable, '-u', '-m', 'research.handoff_control', '--stage', name,
                    '--adapter', str(args.adapter), '--document', str(args.document),
-                   '--question', args.question, '--out', str(args.out)]
+                   '--question', args.question, '--out', str(args.out), '--backend', args.backend]
         print('HANDOFF', name, flush=True)
         with (args.out / (name + '.log')).open('w') as log:
             subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)

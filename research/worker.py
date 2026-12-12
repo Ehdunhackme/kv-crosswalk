@@ -10,10 +10,12 @@ import sys
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--slice-seconds', type=int, default=600)
+    parser.add_argument('--backend', choices=('cumsum', 'segments'), default='cumsum')
     args, evaluation = parser.parse_known_args()
     if not evaluation or args.slice_seconds <= 0:
         parser.error('Provide evaluation arguments and a positive slice duration')
-    command = ['bin/research-v2', 'evaluate', *evaluation, '--yield-seconds', str(args.slice_seconds)]
+    operation = 'segmented_evaluate' if args.backend == 'segments' else 'evaluate'
+    command = ['bin/research-v2', operation, *evaluation, '--yield-seconds', str(args.slice_seconds)]
     child = None
 
     def stop(signum, frame):

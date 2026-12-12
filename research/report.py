@@ -32,6 +32,11 @@ def interval(rows, value='score', seed=20261212):
 
 def audit(folder, manifest):
     config = json.loads((folder / 'config.json').read_text())
+    backend_path = folder / 'backend-spec.json'
+    backend = json.loads(backend_path.read_text()) if backend_path.exists() else None
+    if backend is not None:
+        if backend['adapter_sha256'] != config['adapter_sha256'] or backend['operation'] != 'evaluate':
+            raise ValueError('Execution backend specification does not match the evaluation')
     if config['manifest_sha256'] != sha256(manifest.read_bytes()).hexdigest():
         raise ValueError('Manifest hash mismatch')
     rows = [json.loads(line) for line in manifest.open()]
@@ -71,7 +76,7 @@ def audit(folder, manifest):
         block['length_terminated'] = {arm: sum(r.get('finish_reason') == 'length' for r in found[(task, arm)].values())
                                       for arm in config['arms']}
         stats[task] = block
-    return dict(config=config, coverage=dict(coverage), expected=len(rows) * len(config['arms']),
+    return dict(config=config, backend=backend, coverage=dict(coverage), expected=len(rows) * len(config['arms']),
                 complete=coverage['ok'] == len(rows) * len(config['arms']), tasks=stats,
                 uncertainty='95% percentile intervals; 3000 whole-document bootstrap resamples; questions weighted equally')
 
