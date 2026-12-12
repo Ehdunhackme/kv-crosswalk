@@ -8,6 +8,7 @@
   <a href="research/METHOD.md">Method</a> ·
   <a href="REPRODUCE.md#expanded-bidirectional-study">GPU setup</a> ·
   <a href="research/EXPERIMENTS.md">Results</a> ·
+  <a href="#adapter-diagnostics">Diagnostics</a> ·
   <a href="figures/README.md">All figures</a> ·
   <a href="research/LITERATURE.md">Papers</a>
 </p>
@@ -117,5 +118,44 @@ Points right of the dashed line favor Triton. At 16k the fused layer was faster 
 </details>
 
 [Run the pilot](research/SOFT.md#run-the-pilot) · [Per-question results](evidence/soft-v3.json) · [Full evaluation plan (paused)](research/EXPERIMENTS.md#original-full-evaluation-plan-paused)
+
+## Adapter diagnostics
+
+[Development experiments](research/README.md) · [Method](research/METHOD.md)
+
+<details open>
+<summary>Training, adapter design and cache substitutions</summary>
+
+### Continuation distillation
+
+![Continuation KL falls in both directions over 384 updates](figures/research-v2/development-kl.png)
+
+Each checkpoint used the same 32 development cases. After 384 updates, the receiver’s next-token predictions with a translated cache were closer to its native predictions. The next test asks whether it could copy an entire ID. [PDF](figures/research-v2/development-kl.pdf) · [SVG](figures/research-v2/development-kl.svg) · [PNG](figures/research-v2/development-kl.png)
+
+### Three ways to map the cache
+
+![Three adapter designs compared with native Qwen on UUID retrieval, short QA and long multiple-choice questions](figures/research-v2/copy-pilot-comparison.png)
+
+After 128 updates, the joint map recovered **23/32 UUIDs**. Separate key and value maps recovered 10/32, and the adapter with token identity features recovered 13/32. Each task in the figure has 16 questions. [PDF](figures/research-v2/copy-pilot-comparison.pdf) · [SVG](figures/research-v2/copy-pilot-comparison.svg) · [PNG](figures/research-v2/copy-pilot-comparison.png)
+
+### Controlling for projection size
+
+![A six-layer separate map recovers more UUIDs than a three-layer separate map but fewer than the joint map](figures/research-v2/copy-pilot-capacity.png)
+
+The joint map reads both keys and values from three sender layers. Giving the separate maps six layers matched the input width and narrowed the gap to **19/32 versus 23/32**. The six-layer maps scored higher on short QA. [PDF](figures/research-v2/copy-pilot-capacity.pdf) · [SVG](figures/research-v2/copy-pilot-capacity.svg) · [PNG](figures/research-v2/copy-pilot-capacity.png)
+
+### Replacing keys or values in both directions
+
+![Native keys alone recover eight forward and two reverse UUIDs. Native values alone recover none.](figures/research-v2/copy-diagnostic-forward-reverse.png)
+
+We tested an earlier adapter trained without copying examples. Replacing only its keys with the receiver’s own keys recovered **8/16** IDs forward and **2/16** in reverse. Replacing only the values recovered none. These substitutions require a full receiver prefill. [PDF](figures/research-v2/copy-diagnostic-forward-reverse.pdf) · [SVG](figures/research-v2/copy-diagnostic-forward-reverse.svg) · [PNG](figures/research-v2/copy-diagnostic-forward-reverse.png)
+
+### Forward cache substitutions
+
+![Forward results enlarged to show relative cache error across 40 Qwen layers alongside exact retrieval](figures/research-v2/copy-diagnostic-forward.png)
+
+A closer look at the same forward run shows why reconstruction error can be misleading. Values had larger relative errors across the layers, yet replacing the keys helped retrieval more. [PDF](figures/research-v2/copy-diagnostic-forward.pdf) · [SVG](figures/research-v2/copy-diagnostic-forward.svg) · [PNG](figures/research-v2/copy-diagnostic-forward.png)
+
+</details>
 
 [Earlier 430-question benchmark](BENCHMARKS.md) · [MIT license](LICENSE) · [Data and model credits](DATA_LICENSE.md)
