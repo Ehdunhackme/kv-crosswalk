@@ -26,6 +26,12 @@ At 16k tokens, Qwen produced its first token **3.32× faster** when Ministral’
 
 Medians over 16 requests per length on one H100. Timings exclude repair and network transfer. [Timing data](evidence/segmented-timing/)
 
+## Joint vs separate KV mapping
+
+With the same fixed repair budget, the joint adapter recovered **45/64 UUIDs** for Ministral → Qwen and **29/64** in reverse. The separate adapter recovered 0/64 and 1/64. [Training and evaluation details](research/EXPERIMENTS.md#results-with-repair)
+
+![Joint and separate KV mapping across 16 task conditions in both directions. The joint adapter scored higher on most retrieval tasks and lower on common-word counting.](figures/research-v2/paired-repair.png)
+
 ## Repairing a missed lookup
 
 The receiving model can use the question to find a unique term in the document and reread 128 tokens around it. On a small test, this recovered **16/16 IDs in both directions**, up from 7/16 and 0/16. The answer can fall inside that window.
@@ -48,7 +54,7 @@ An earlier adapter missed all 16 IDs. Replacing its keys with Qwen’s own keys 
 
 [![Retrieval and QA by adapter design, including a comparison at matched input widths](figures/research-v2/copy-pilot-capacity.png)](figures/research-v2/copy-pilot-capacity.png)
 
-[Adapter experiments](research/README.md) · [Fixed repair comparison](research/EXPERIMENTS.md#results-with-repair) · [Soft alignment and GPU kernels](research/SOFT.md)
+[Adapter experiments](research/README.md) · [Soft alignment and GPU kernels](research/SOFT.md)
 
 ## Inspect the results
 
