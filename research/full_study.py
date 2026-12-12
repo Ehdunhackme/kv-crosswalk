@@ -141,7 +141,7 @@ def main():
     tracked = [Path('research') / (name + '.py') for name in
                ('full_study', 'worker', 'evaluate', 'segmented', 'segment_runtime', 'runtime', 'execution',
                 'fast_runtime', 'token_features', 'inference', 'report', 'subgroup_report', 'compare_runs',
-                'plot_full', 'plot_ruler', 'plot', 'needle_audit', 'metrics', 'workload_timing')]
+                'plot_full', 'plot_ruler', 'plot', 'plot_comparison', 'needle_audit', 'metrics', 'workload_timing')]
     tracked += [Path('bench/scoring.py'), args.selection]
     hashes = {str(p): sha256(p.read_bytes()).hexdigest() for p in tracked}
     record = dict(arguments={k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
@@ -177,6 +177,7 @@ def main():
         print('FULL STUDY', index + 1, '/', len(commands), stage['command'], flush=True)
         subprocess.run(stage['command'], check=True)
         (args.out / 'stage.json').write_text(json.dumps(dict(completed_stage=index + 1, total=len(commands))) + '\n')
+    subprocess.run(python + ['research.plot_comparison', '--study', str(args.out)], check=True)
     (args.out / 'complete.json').write_text(json.dumps(dict(complete=True,
         plan_sha256=sha256(plan.read_bytes()).hexdigest(),
         note='All declared outputs audited and figures rendered. Visual inspection and interpretation remain separate delivery checks.')) + '\n')
