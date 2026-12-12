@@ -9,7 +9,7 @@ import sys
 import torch
 from safetensors import safe_open
 
-from common import write_json
+from common import gpu_idle_for_us, write_json
 from direct.handoff import save_packet
 from research import evaluate, timing
 from research.portable import Sender
@@ -54,12 +54,27 @@ def pack(args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('operation', choices=('evaluate', 'timing'))
+    parser.add_argument('operation', choices=('evaluate', 'timing', 'pack'))
     parser.add_argument('--adapter', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--document', type=Path)
+    parser.add_argument('--source-chunk', type=int, default=0)
+    parser.add_argument('--matmul-precision', choices=('highest', 'high'), default='high')
     args, _ = parser.parse_known_args()
     check_adapter(args.adapter)
     forwarded = sys.argv[2:]
+    if args.operation == 'pack':
+        if args.document is None or args.source_chunk < 0:
+            parser.error('Packing requires --document and a nonnegative --source-chunk')
+        gpu_idle_for_us()
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        pack(args)
+        tracked = [Path('research') / (name + '.py') for name in
+                   ('segmented', 'segment_runtime', 'portable', 'runtime', 'execution', 'fast_runtime', 'token_features')]
+        write_json(args.out.with_suffix(args.out.suffix + '.backend.json'), dict(
+            backend='segments', arguments=forwarded, packet_sha256=sha256(args.out.read_bytes()).hexdigest(),
+            code_sha256={str(p): sha256(p.read_bytes()).hexdigest() for p in tracked}))
+        return
     args.out.mkdir(parents=True, exist_ok=True)
     spec = args.out / 'backend-spec.json'
     tracked = [Path('research') / (name + '.py') for name in

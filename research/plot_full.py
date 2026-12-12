@@ -63,14 +63,28 @@ def gap(data, root):
     save(fig, root, 'paired-quality-gap')
 
 
-def timing(base, root):
+def timing(base, root, subdirectory='', quality_data=None):
     fig, axes = plt.subplots(1, 2, figsize=(7, 2.9))
+    hashes = {}
     for ax, (direction, label) in zip(axes, DIRECTIONS):
-        folder = base / direction
+        folder = base / direction / subdirectory
         config = json.loads((folder / 'config.json').read_text())
         trials = json.loads((folder / 'trials.json').read_text())
-        if len(trials) != config['cases'] * len(config['lengths']):
+        if (len(trials) != config['cases'] * len(config['lengths']) or
+                any(sum(r['length'] == length for r in trials) != config['cases'] for length in config['lengths'])):
             raise ValueError('Timing coverage incomplete')
+        backend_path = folder / 'backend-spec.json'
+        backend = json.loads(backend_path.read_text()) if backend_path.exists() else None
+        if quality_data:
+            quality = quality_data[direction]
+            if any(config[k] != quality['config'][k] for k in ('direction', 'adapter_sha256', 'source_chunk', 'matmul_precision', 'native_protocol')):
+                raise ValueError('Quality and timing model or mapped-execution settings differ')
+            measured_backend = backend['backend'] if backend else 'cumsum'
+            evaluated_backend = quality.get('backend', {}).get('backend', 'cumsum') if quality.get('backend') else 'cumsum'
+            if measured_backend != evaluated_backend:
+                raise ValueError('Quality and timing pooling backends differ')
+        for path in (folder / 'config.json', folder / 'trials.json', *([backend_path] if backend else [])):
+            hashes[str(path)] = sha256(path.read_bytes()).hexdigest()
         lengths = config['lengths']
         for arm, field, name, marker, style in [('target', 'total_ms', 'Native receiver', 's', '-'),
                                               ('transfer', 'total_ms', 'Full transfer path', 'o', '-'),
@@ -90,12 +104,14 @@ def timing(base, root):
     axes[0].legend(frameon=False, fontsize=8, loc='upper left')
     fig.subplots_adjust(left=.08, right=.99, top=.87, bottom=.20, wspace=.3)
     save(fig, root, 'bidirectional-latency')
+    return hashes
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--summary', type=Path, required=True)
     parser.add_argument('--timing', type=Path)
+    parser.add_argument('--timing-subdirectory', default='')
     parser.add_argument('--out', type=Path, default=Path('figures/research-v2'))
     args = parser.parse_args()
     data = json.loads(args.summary.read_text())
@@ -105,10 +121,11 @@ def main():
     setup()
     quality(data, args.out)
     gap(data, args.out)
-    if args.timing:
-        timing(args.timing, args.out)
+    timing_hashes = timing(args.timing, args.out, args.timing_subdirectory, data) if args.timing else {}
     (args.out / 'provenance.json').write_text(json.dumps(dict(summary=str(args.summary),
         sha256=sha256(args.summary.read_bytes()).hexdigest(), generator='python -m research.plot_full',
+        timing_input_sha256=timing_hashes,
+        timing_boundary='Mapped quality and timing use the same checkpoint, pooling backend, source prefill and precision. Native quality uses chunked document prefill followed by the question; native TTFT uses one full-prompt pass, whose BF16 operation shapes can differ.',
         uncertainty='Quality: 95% document-cluster bootstrap. Timing: median and IQR.'), indent=2))
 
 

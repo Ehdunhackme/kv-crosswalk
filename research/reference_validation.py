@@ -12,7 +12,6 @@ def main():
     root = Path('results/research-v2')
     natural = root / 'prenorm-kl-01/forward/natural-development'
     synthetic = root / 'joint-copy-768/forward/copy-development'
-    deadline = time.monotonic() + 24 * 3600
     while True:
         fits = all((root / 'described-reference-01' / d / name).exists()
                    for d in ('forward', 'reverse')
@@ -22,8 +21,6 @@ def main():
                        for p in (natural, synthetic))
         if fits and controls:
             break
-        if time.monotonic() > deadline:
-            raise TimeoutError('Reference prerequisites did not finish within 24 hours')
         time.sleep(30)
     commands = []
     for direction in ('forward', 'reverse'):

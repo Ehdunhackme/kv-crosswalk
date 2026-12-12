@@ -21,13 +21,10 @@ def main():
     root = Path('results/research-v2') / args.run / args.direction
     baseline = Path('results/research-v2/prenorm-kl-01/forward/natural-development')
     # Waiting never acquires the GPU lock. Each child acquires its own lease.
-    deadline = time.monotonic() + 24 * 3600
     while not (complete(root / 'copy-development/completion.json')
                and complete(baseline / 'completion.json')
                and (root / 'complete.json').exists()
                and (root / 'portable.safetensors').exists()):
-        if time.monotonic() > deadline:
-            raise TimeoutError('Prerequisites did not finish within 24 hours; inspect their logs')
         time.sleep(30)
     adapter = root / 'portable.safetensors'
     manifest = Path('.cache/research-v2/natural-development.jsonl')

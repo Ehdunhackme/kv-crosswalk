@@ -25,11 +25,8 @@ def main():
     root = Path('results/research-v2') / args.run / args.direction
     natural = root / 'natural-development'
     synthetic = root / args.copy_reference
-    deadline = time.monotonic() + 24 * 3600
     while not ((root / 'complete.json').exists() and (root / 'portable.safetensors').exists()
                and completed(natural) and completed(synthetic)):
-        if time.monotonic() > deadline:
-            raise TimeoutError('Original private checks did not finish within 24 hours')
         time.sleep(30)
     adapter = root / 'portable.safetensors'
     base = [sys.executable, '-u', '-m', 'research.worker', '--slice-seconds', '600', '--backend', 'segments',

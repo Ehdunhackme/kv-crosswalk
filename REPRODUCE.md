@@ -214,3 +214,46 @@ PYTHONPATH=".cache/bench-tools:$PYTHONPATH" .venv/bin/python -m research.plot_pi
 PYTHONPATH=".cache/bench-tools:$PYTHONPATH" .venv/bin/python -m research.plot_copy_diagnostic \
   --run results/research-v2/prenorm-kl-01
 ```
+
+For the figure including the equal-capacity six-layer control, add `--capacity-control` to `research.plot_pilots`.
+
+The direct-reduction backend has separate commands and output directories. It reuses the standard evaluator's scoring and decoding while recording its own source hashes in `backend-spec.json`:
+
+```bash
+python -m research.worker --backend segments --direction forward \
+  --adapter results/research-v2/joint-copy-768/forward/portable.safetensors \
+  --manifest .cache/research-v2/natural-development.jsonl \
+  --out results/research-v2/joint-copy-768/forward/segmented-natural-development \
+  --reuse-native results/research-v2/joint-copy-768/forward/natural-development \
+  --source-chunk 0 --matmul-precision high
+bin/research-v2 segmented_timing --direction forward \
+  --adapter results/research-v2/joint-copy-768/forward/portable.safetensors \
+  --out results/research-v2/joint-copy-768/forward/segmented-timing \
+  --source-chunk 0 --matmul-precision high
+```
+
+`python -m research.segmented_study --direction forward --run joint-copy-768` waits for the original private evaluations, then runs sender/receiver validation, numerical controls, all private synthetic and natural questions, and the full timing grid. Use `--direction reverse` for the other adapter. The reference fit uses `--run described-reference-01 --copy-reference copy-development-512`. These orchestration processes wait without an elapsed-time cutoff and acquire the GPU lock only for child experiments. A failed experiment stops its sequence with the failure in its log; completed cases remain available for an unchanged resume.
+
+To create a source-only packet with a validated segmented adapter and answer in a separate receiver process:
+
+```bash
+bin/research-v2 segmented_pack \
+  --adapter results/research-v2/joint-copy-768/forward/portable.safetensors \
+  --document examples/manifest.txt --out manifest-cache.safetensors \
+  --source-chunk 0 --matmul-precision high
+bin/kvx handoff answer --cache manifest-cache.safetensors \
+  --question "What is the confirmation ID for the North depot? Reply with only the exact ID, preserving the case and hyphens."
+```
+
+The packer loads the sender model and receiver tokenizer, plus the receiver geometry stored in the adapter. The answer process loads only the receiver model. Packet metadata identifies segmented pooling; a separate backend record hashes its code and packet. The original `portable pack` command remains available for the cumulative-sum path.
+
+After selecting the method and execution backend from completed private evidence, `research.full_study` runs all four public splits and all 39 RULER task/length cells for the candidate and described reference in both directions. It reuses native outputs only with matching inference settings, audits every case, produces subgroup reports and paired method comparisons, and renders the final figures. This sequence has no task/sample limit option.
+
+```bash
+python -m research.full_study --candidate-run joint-copy-768 \
+  --reference-run described-reference-01 --backend segments \
+  --selection results/research-v2/selection.json \
+  --out results/research-v2/final-study --dry-run
+```
+
+The dry run verifies all manifest and subgroup counts but launches no model evaluation. An actual run requires a selection record naming `candidate_run`, `reference_run`, `backend`, and `private_evidence_sha256` (a mapping from completed private evidence paths to their SHA-256 hashes). Remove `--dry-run` only after recording that decision. The segmented path also requires both methods' completed private backend studies. Final plotting checks that mapped accuracy and timing use the same checkpoint and backend. Native timing retains the separate full-prompt boundary documented in [METHOD.md](research/METHOD.md#native-repair-and-serving-costs).
