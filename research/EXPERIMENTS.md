@@ -93,7 +93,9 @@ OneTriangle [describes](https://onetriangle.ai/blog/cache-transfer) computing th
 
 Run `bin/research-v2 repair_reference --direction forward` and repeat with `reverse` after exporting the described reference. The receiver computes the first document token with its own header, then recomputes up to 128 nonoverlapping final tokens against the earlier cache. This requires access to the document tokens. Documents of at most 129 tokens receive a fully native document cache. The report counts these cases and the native share of document tokens by task.
 
-The diagnostic uses direct group means, the 312 natural and 224 generated development questions, and paired timings with repair turned on and off. Each of four tasks has two warmups followed by eight measured pairs. Both arms pay for source prefill and translation. The cached-source path omits the former. This diagnostic is separate from the primary public comparison, where both maps run without repair.
+Repeat both directions with `--run joint-copy-768` to measure the same intervention on the candidate. The diagnostic uses direct group means, the 312 natural and 224 generated development questions, and paired timings with repair turned on and off. Each of four tasks has two warmups followed by eight measured pairs. Both arms pay for source prefill and translation. The cached-source path omits the former. This diagnostic is separate from the primary public comparison, where both maps run without repair.
+
+The 129-token cutoff covers 83 of 312 natural development questions with Qwen as receiver and 81 with Ministral. None of the 224 synthetic development questions fall below this cutoff. Separate fully recomputed and partially transferred examples when interpreting a gain.
 
 ## Final evaluation conditions
 

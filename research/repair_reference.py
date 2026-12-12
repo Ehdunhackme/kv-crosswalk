@@ -105,7 +105,10 @@ def main():
                     or record['score'] != score_result(row,record['text'])):
                 raise ValueError(f'Invalid repair record {path}')
             block.append(dict(record,docid=row.get('article',row['docid'])))
-        summary[task] = dict(score=interval(block), fully_recomputed=sum(
+        summary[task] = dict(score=interval(block),
+            fully_native_score=interval([r for r in block if r['native_tokens'] == r['document_tokens']]),
+            partial_score=interval([r for r in block if r['native_tokens'] < r['document_tokens']]),
+            fully_recomputed=sum(
             r['native_tokens'] == r['document_tokens'] for r in block),
             recomputed_token_fraction=sum(r['native_tokens'] for r in block)/sum(r['document_tokens'] for r in block),
             length_terminated=sum(r['finish_reason']=='length' for r in block))
