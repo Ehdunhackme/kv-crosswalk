@@ -31,4 +31,6 @@ All have PDF, SVG and 300-dpi PNG exports. Provenance JSON identifies every inpu
 
 The `joint-forward-uuid-errors` plot covers the four complete UUID cells of the private 512-token study. I checked all 64 saved case identities and recomputed scores through the plot generator. The PNG inspection caught a narrow gap between the final symbol and the total. I widened the gap and checked the rendered result again. Each category has a distinct shape and color. The caption explains independent documents, nominal lengths, model direction and query-key removal.
 
+The `joint-copy-768-private-forward` PNG passed the layout check. All 14 task and length combinations have three vertically offset markers. The two axes use the same scale. The generator audited 672 saved outputs and recalculated the scores. The caption explains degenerate intervals at ceiling, token limits and strict retrieval.
+
 Full public-benchmark and RULER figures require separate completion audits and visual inspection when their data is ready. This record does not certify those pending outputs.

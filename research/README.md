@@ -4,6 +4,18 @@ This study evaluates **Ministral 3 8B → Qwen3 14B** and **Qwen3 14B → Minist
 
 [35-paper literature review](LITERATURE.md) · [Experiment decisions](EXPERIMENTS.md) · [Method and information boundaries](METHOD.md) · [Fixed protocol](protocol.md) · [Source manifest](sources.json)
 
+## What survives transfer?
+
+![On 224 forward development questions, the transferred receiver performs best on multi-query retrieval. Tracing variables and counting words remain difficult.](../figures/research-v2/joint-copy-768-private-forward.png)
+
+All 672 answers were scored. Each row at each nominal length covers 16 private questions with 512 generated tokens allowed per answer. Dots show the mean RULER score and lines give 95% percentile intervals from 3,000 whole-document resamples. Identical scores across all 16 questions produce zero-width intervals. These intervals describe one fitted adapter and do not cover retraining variability.
+
+On 16k multiple-value questions the receiver recovered 89.1% of the requested values on average, but returned the full set on only 10/16 questions. Variable tracing dropped to 21.3% against native Qwen's 87.5%. Across both lengths, 31 transferred answers reached the token limit, versus two for Qwen and one for Ministral. They all remain in the scores.
+
+The first 16 short-answer development questions yielded 82.0 F1 after transfer and 83.1 with native Qwen. On the first 16 long-choice questions the corresponding accuracies were 75.0% and 81.3%. The small samples and the retrieval failures limit what these QA results tell us.
+
+[Vector plot](../figures/research-v2/joint-copy-768-private-forward.pdf) · [Scores, strict checks and intervals](../figures/research-v2/joint-copy-768-private-forward.json)
+
 ## Where does retrieval break?
 
 ![Each symbol represents a generated answer. The forward model solved thirteen of sixteen single-ID questions at both lengths, but only five of sixteen long multi-key questions.](../figures/research-v2/joint-forward-uuid-errors.png)

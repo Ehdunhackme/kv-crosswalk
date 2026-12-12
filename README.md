@@ -4,6 +4,14 @@ Can one model read a document and another answer questions about it without rere
 
 [Study and results](research/README.md) · [How cache transfer works](research/METHOD.md) · [35 papers and reviewer feedback](research/LITERATURE.md) · [Reproduce the experiments](REPRODUCE.md#expanded-bidirectional-study)
 
+## Which tasks work after transfer?
+
+![Forward transfer on all 224 private questions at 4k and 16k compared with both native models](figures/research-v2/joint-copy-768-private-forward.png)
+
+The joint adapter recovered **95.3%** of the requested numbers on 16k multi-query lookups. It recovered **31.3%** of UUIDs when the lookup key was itself a UUID. Native Qwen scored 100% on both. The adapter struggled most with tracing variables and counting words. The [error analysis](research/README.md#where-does-retrieval-break) shows examples of the different failure modes.
+
+Each point covers 16 private development questions. Lines show 95% document-bootstrap intervals for one training seed. All 672 generations count, including 31 transferred answers that reached the 512-token limit. [Vector figure](figures/research-v2/joint-copy-768-private-forward.pdf) · [Full scores and stricter metrics](figures/research-v2/joint-copy-768-private-forward.json)
+
 ## What changes when keys and values share information?
 
 The two tokenizers can split the same identifier into different pieces. The sender groups pieces that cover the same bytes and maps their cached states into the receiver's layers. In the joint version, the receiver's key and value projections can each read both kinds of sender state. The sender builds this cache before seeing the question.
