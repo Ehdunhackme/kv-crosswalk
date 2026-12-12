@@ -33,4 +33,6 @@ The `joint-forward-uuid-errors` plot covers the four complete UUID cells of the 
 
 The `joint-copy-768-private-forward` PNG passed the layout check. All 14 task and length combinations have three vertically offset markers. The two axes use the same scale. The generator audited 672 saved outputs and recalculated the scores. The caption explains degenerate intervals at ceiling, token limits and strict retrieval.
 
+The two-direction `joint-copy-768-private-forward-reverse` figure is now the README's first plot. I inspected both rows and checked that reverse-direction zeros are visible. The two axes retain the same scale and each column shows the nominal context length. All 1,344 generation records passed the audit.
+
 Full public-benchmark and RULER figures require separate completion audits and visual inspection when their data is ready. This record does not certify those pending outputs.

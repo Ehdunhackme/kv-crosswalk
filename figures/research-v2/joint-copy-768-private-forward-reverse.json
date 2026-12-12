@@ -1,0 +1,4090 @@
+{
+  "forward": {
+    "config": {
+      "direction": "forward",
+      "adapter": "results/research-v2/joint-copy-768/forward/portable.safetensors",
+      "adapter_sha256": "79d0d833e4ced45ff942ed04ecf56e9b7a08b180d00cd6c020464a54f25d5fc0",
+      "manifest_sha256": "5a7e5271c8ce946599f1f2a6f34c8a44f6457caa8cf3b4b328965ffb6e9ed58a",
+      "tasks": [
+        "ruler_niah_single_3_4096",
+        "ruler_niah_multikey_3_4096",
+        "ruler_niah_multivalue_4096",
+        "ruler_niah_multiquery_4096",
+        "ruler_vt_4096",
+        "ruler_cwe_4096",
+        "ruler_fwe_4096",
+        "ruler_niah_single_3_16384",
+        "ruler_niah_multikey_3_16384",
+        "ruler_niah_multivalue_16384",
+        "ruler_niah_multiquery_16384",
+        "ruler_vt_16384",
+        "ruler_cwe_16384",
+        "ruler_fwe_16384"
+      ],
+      "arms": [
+        "transfer",
+        "target",
+        "source"
+      ],
+      "max_tokens": 128,
+      "limit": 0,
+      "reuse_native": null,
+      "source_chunk": 0,
+      "matmul_precision": "high",
+      "native_protocol": {
+        "functions_sha256": "bff1fdcf796008f919b8c78a28c150644d8bf1dbb38bd850dabd1964a34e4672",
+        "prompts_sha256": "846e8f32edb102a45495ca169ad3cb6fd3fc8b6940c6f6ff5cc74d9c46838c1f",
+        "decoder_sha256": "b1277356420efc6daca684d7d0678e200800ab59e033d7fbf2e5ac1faf73ed59",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.23.0",
+        "models": {
+          "ministral3-8b": {
+            "repository": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+            "revision": "f6fae9795746f63c9be8344932f01275f3c63734"
+          },
+          "qwen3-14b": {
+            "repository": "Qwen/Qwen3-14B",
+            "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+          }
+        },
+        "matmul_precision": "high",
+        "attention": "sdpa",
+        "dtype": "bfloat16",
+        "prefill_chunk": 1024,
+        "greedy": true
+      },
+      "code_sha256": {
+        "/home/ubuntu/kv-crosswalk/research/evaluate.py": "34be3b57d968f32a571273d01893c49c72b7c5a9f1db0586ae2fac1736e7d747",
+        "bench/scoring.py": "ebe68f4496a34103bd42cfa52f342f028bcec761da570afe3d142616d4fde8db",
+        "research/metrics.py": "d45499a84286071e6615ef38948f41bd05ca1825d65b7df3b52bc24087cd52c4",
+        "research/inference.py": "fc37171259a061d7d0acdca1134211bc11c31107b727648c5ce435fda16a82c8",
+        "research/runtime.py": "02215400092cc813a01578bf8189d19846facf17124ed3eb845304d4917782d8",
+        "research/fast_runtime.py": "d4241279f0e7be44e17ebd67f4efbb724cbe5a0870fa256967a2d215b09fc781",
+        "research/execution.py": "bfae2aa6b3a19111d004ba9bb370dce3bf3bece35605ed738dc4c3718b693db6",
+        "research/token_features.py": "f97b95dcdc726053327837fa62f0a92738161a7ae78f2276104964fd8a3dd57a"
+      }
+    },
+    "backend": null,
+    "coverage": {
+      "ok": 672
+    },
+    "expected": 672,
+    "complete": true,
+    "tasks": {
+      "ruler_niah_single_3_4096": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 81.25,
+          "lo": 62.5,
+          "hi": 100.0
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -18.75,
+          "lo": -37.5,
+          "hi": 0.0
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_niah_multikey_3_4096": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 81.25,
+          "lo": 62.5,
+          "hi": 100.0
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -18.75,
+          "lo": -37.5,
+          "hi": 0.0
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_niah_multivalue_4096": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 93.75,
+          "lo": 89.0625,
+          "hi": 98.4375
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -6.25,
+          "lo": -10.9375,
+          "hi": -1.5625
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_niah_multiquery_4096": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 93.75,
+          "lo": 81.25,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_vt_4096": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 15.000000000000002,
+          "lo": 11.25,
+          "hi": 18.75
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 93.75,
+          "lo": 88.75,
+          "hi": 97.5
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -78.75000000000001,
+          "lo": -86.25,
+          "hi": -71.25000000000001
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 4,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_cwe_4096": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 25.625000000000004,
+          "lo": 12.5,
+          "hi": 38.75
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -74.375,
+          "lo": -87.5,
+          "hi": -61.25000000000001
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 13,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_fwe_4096": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 62.5,
+          "lo": 50.0,
+          "hi": 75.0
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -37.5,
+          "lo": -50.0,
+          "hi": -25.0
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_niah_single_3_16384": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 81.25,
+          "lo": 62.5,
+          "hi": 100.0
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -18.75,
+          "lo": -37.5,
+          "hi": 0.0
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_niah_multikey_3_16384": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 31.25,
+          "lo": 12.5,
+          "hi": 56.25
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -68.75,
+          "lo": -87.5,
+          "hi": -43.75
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_niah_multivalue_16384": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 89.0625,
+          "lo": 81.25,
+          "hi": 95.3125
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -10.9375,
+          "lo": -18.75,
+          "hi": -4.6875
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 1,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_niah_multiquery_16384": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 95.3125,
+          "lo": 90.625,
+          "hi": 100.0
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 87.5,
+          "lo": 68.75,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -4.6875,
+          "lo": -9.375,
+          "hi": 0.0
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 1,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_vt_16384": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 21.250000000000004,
+          "lo": 13.750000000000002,
+          "hi": 33.75
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 87.5,
+          "lo": 72.50000000000001,
+          "hi": 98.75
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -66.25000000000001,
+          "lo": -81.25,
+          "hi": -48.75000000000001
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 6,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_cwe_16384": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 4.375,
+          "lo": 0.625,
+          "hi": 8.75
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 92.5,
+          "lo": 81.25,
+          "hi": 99.375
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 98.75,
+          "lo": 96.875,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -88.125,
+          "lo": -96.24999999999999,
+          "hi": -76.25
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 6,
+          "target": 2,
+          "source": 1
+        }
+      },
+      "ruler_fwe_16384": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 41.666666666666664,
+          "lo": 27.083333333333332,
+          "hi": 58.33333333333333
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 85.41666666666666,
+          "lo": 77.08333333333333,
+          "hi": 93.75
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 91.66666666666666,
+          "lo": 83.33333333333333,
+          "hi": 97.91666666666666
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -43.75,
+          "lo": -60.416666666666664,
+          "hi": -27.083333333333336
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      }
+    },
+    "uncertainty": "95% percentile intervals; 3000 whole-document bootstrap resamples; questions weighted equally",
+    "retrieval": {
+      "manifest_sha256": "5a7e5271c8ce946599f1f2a6f34c8a44f6457caa8cf3b4b328965ffb6e9ed58a",
+      "needle_cases": 128,
+      "placement": {
+        "ruler_niah_single_3_4096/early": 6,
+        "ruler_niah_single_3_4096/middle": 2,
+        "ruler_niah_single_3_4096/late": 8,
+        "ruler_niah_multikey_3_4096/late": 6,
+        "ruler_niah_multikey_3_4096/early": 5,
+        "ruler_niah_multikey_3_4096/middle": 5,
+        "ruler_niah_multivalue_4096/multiple": 16,
+        "ruler_niah_multiquery_4096/multiple": 16,
+        "ruler_niah_single_3_16384/middle": 4,
+        "ruler_niah_single_3_16384/early": 6,
+        "ruler_niah_single_3_16384/late": 6,
+        "ruler_niah_multikey_3_16384/middle": 7,
+        "ruler_niah_multikey_3_16384/early": 5,
+        "ruler_niah_multikey_3_16384/late": 4,
+        "ruler_niah_multivalue_16384/multiple": 16,
+        "ruler_niah_multiquery_16384/multiple": 16
+      },
+      "actual_document_tokens": {
+        "ruler_niah_single_3_4096/ministral3-8b": {
+          "min": 3361,
+          "max": 3995,
+          "mean": 3953.1875
+        },
+        "ruler_niah_single_3_4096/qwen3-14b": {
+          "min": 3311,
+          "max": 3934,
+          "mean": 3892.8125
+        },
+        "ruler_niah_multikey_3_4096/ministral3-8b": {
+          "min": 3842,
+          "max": 3920,
+          "mean": 3889.75
+        },
+        "ruler_niah_multikey_3_4096/qwen3-14b": {
+          "min": 3766,
+          "max": 3850,
+          "mean": 3819.375
+        },
+        "ruler_niah_multivalue_4096/ministral3-8b": {
+          "min": 3359,
+          "max": 4001,
+          "mean": 3757.8125
+        },
+        "ruler_niah_multivalue_4096/qwen3-14b": {
+          "min": 3310,
+          "max": 3935,
+          "mean": 3701.5625
+        },
+        "ruler_niah_multiquery_4096/ministral3-8b": {
+          "min": 3318,
+          "max": 3964,
+          "mean": 3800.6875
+        },
+        "ruler_niah_multiquery_4096/qwen3-14b": {
+          "min": 3269,
+          "max": 3903,
+          "mean": 3742.875
+        },
+        "ruler_vt_4096/ministral3-8b": {
+          "min": 3994,
+          "max": 4009,
+          "mean": 4002.75
+        },
+        "ruler_vt_4096/qwen3-14b": {
+          "min": 3987,
+          "max": 3996,
+          "mean": 3991.375
+        },
+        "ruler_cwe_4096/ministral3-8b": {
+          "min": 3683,
+          "max": 3979,
+          "mean": 3863.75
+        },
+        "ruler_cwe_4096/qwen3-14b": {
+          "min": 3690,
+          "max": 3931,
+          "mean": 3817.5625
+        },
+        "ruler_fwe_4096/ministral3-8b": {
+          "min": 3223,
+          "max": 4004,
+          "mean": 3784.4375
+        },
+        "ruler_fwe_4096/qwen3-14b": {
+          "min": 3496,
+          "max": 3964,
+          "mean": 3749.625
+        },
+        "ruler_niah_single_3_16384/ministral3-8b": {
+          "min": 16513,
+          "max": 16519,
+          "mean": 16516.75
+        },
+        "ruler_niah_single_3_16384/qwen3-14b": {
+          "min": 16212,
+          "max": 16218,
+          "mean": 16215.6875
+        },
+        "ruler_niah_multikey_3_16384/ministral3-8b": {
+          "min": 14483,
+          "max": 16470,
+          "mean": 16285.8125
+        },
+        "ruler_niah_multikey_3_16384/qwen3-14b": {
+          "min": 14215,
+          "max": 16161,
+          "mean": 15992.8125
+        },
+        "ruler_niah_multivalue_16384/ministral3-8b": {
+          "min": 15936,
+          "max": 16527,
+          "mean": 16230.375
+        },
+        "ruler_niah_multivalue_16384/qwen3-14b": {
+          "min": 15640,
+          "max": 16221,
+          "mean": 15931.625
+        },
+        "ruler_niah_multiquery_16384/ministral3-8b": {
+          "min": 15901,
+          "max": 16491,
+          "mean": 16269.5625
+        },
+        "ruler_niah_multiquery_16384/qwen3-14b": {
+          "min": 15603,
+          "max": 16190,
+          "mean": 15970.25
+        },
+        "ruler_vt_16384/ministral3-8b": {
+          "min": 16285,
+          "max": 16297,
+          "mean": 16290.5
+        },
+        "ruler_vt_16384/qwen3-14b": {
+          "min": 16273,
+          "max": 16283,
+          "mean": 16278.375
+        },
+        "ruler_cwe_16384/ministral3-8b": {
+          "min": 15968,
+          "max": 16400,
+          "mean": 16168.625
+        },
+        "ruler_cwe_16384/qwen3-14b": {
+          "min": 15833,
+          "max": 16165,
+          "mean": 16008.9375
+        },
+        "ruler_fwe_16384/ministral3-8b": {
+          "min": 14475,
+          "max": 17066,
+          "mean": 15716.375
+        },
+        "ruler_fwe_16384/qwen3-14b": {
+          "min": 13190,
+          "max": 15847,
+          "mean": 15036.375
+        }
+      },
+      "evaluation": "results/research-v2/joint-copy-768/forward/copy-development",
+      "results": {
+        "ruler_niah_single_3_4096/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 1,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/transfer/early": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 83.33333333333334,
+            "lo": 50.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 83.33333333333334,
+            "lo": 50.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/target/early": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/source/early": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/transfer/middle": {
+          "standard": {
+            "n": 2,
+            "documents": 2,
+            "score": 50.0,
+            "lo": 0.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 2,
+            "documents": 2,
+            "score": 50.0,
+            "lo": 0.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/target/middle": {
+          "standard": {
+            "n": 2,
+            "documents": 2,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 2,
+            "documents": 2,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/source/middle": {
+          "standard": {
+            "n": 2,
+            "documents": 2,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 2,
+            "documents": 2,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/transfer/late": {
+          "standard": {
+            "n": 8,
+            "documents": 8,
+            "score": 87.5,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 8,
+            "documents": 8,
+            "score": 87.5,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 1,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/target/late": {
+          "standard": {
+            "n": 8,
+            "documents": 8,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 8,
+            "documents": 8,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/source/late": {
+          "standard": {
+            "n": 8,
+            "documents": 8,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 8,
+            "documents": 8,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 3,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/transfer/late": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 83.33333333333334,
+            "lo": 50.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 83.33333333333334,
+            "lo": 50.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 1,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/target/late": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/source/late": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/transfer/early": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 80.0,
+            "lo": 40.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 80.0,
+            "lo": 40.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 1,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/target/early": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/source/early": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/transfer/middle": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 80.0,
+            "lo": 40.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 80.0,
+            "lo": 40.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 1,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/target/middle": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/source/middle": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_4096/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 93.75,
+            "lo": 87.5,
+            "hi": 98.4375
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 75.0,
+            "lo": 50.0,
+            "hi": 93.75
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_4096/transfer/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 93.75,
+            "lo": 87.5,
+            "hi": 98.4375
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 75.0,
+            "lo": 50.0,
+            "hi": 93.75
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_4096/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_4096/target/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_4096/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_4096/source/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_4096/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_4096/transfer/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_4096/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_4096/target/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_4096/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 93.75,
+            "lo": 81.25,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 93.75,
+            "lo": 81.25,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_4096/source/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 93.75,
+            "lo": 81.25,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 93.75,
+            "lo": 81.25,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 1,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/transfer/middle": {
+          "standard": {
+            "n": 4,
+            "documents": 4,
+            "score": 75.0,
+            "lo": 25.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 4,
+            "documents": 4,
+            "score": 75.0,
+            "lo": 25.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/target/middle": {
+          "standard": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/source/middle": {
+          "standard": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/transfer/early": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 83.33333333333334,
+            "lo": 50.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 83.33333333333334,
+            "lo": 50.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/target/early": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/source/early": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/transfer/late": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 83.33333333333334,
+            "lo": 50.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 83.33333333333334,
+            "lo": 50.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 1,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/target/late": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/source/late": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 31.25,
+            "lo": 12.5,
+            "hi": 56.25
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 31.25,
+            "lo": 12.5,
+            "hi": 56.25
+          },
+          "extraneous_identifiers": 7,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/transfer/middle": {
+          "standard": {
+            "n": 7,
+            "documents": 7,
+            "score": 14.285714285714285,
+            "lo": 0.0,
+            "hi": 42.857142857142854
+          },
+          "exact_set": {
+            "n": 7,
+            "documents": 7,
+            "score": 14.285714285714285,
+            "lo": 0.0,
+            "hi": 42.857142857142854
+          },
+          "extraneous_identifiers": 3,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/target/middle": {
+          "standard": {
+            "n": 7,
+            "documents": 7,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 7,
+            "documents": 7,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/source/middle": {
+          "standard": {
+            "n": 7,
+            "documents": 7,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 7,
+            "documents": 7,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/transfer/early": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 20.0,
+            "lo": 0.0,
+            "hi": 60.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 20.0,
+            "lo": 0.0,
+            "hi": 60.0
+          },
+          "extraneous_identifiers": 3,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/target/early": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/source/early": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/transfer/late": {
+          "standard": {
+            "n": 4,
+            "documents": 4,
+            "score": 75.0,
+            "lo": 25.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 4,
+            "documents": 4,
+            "score": 75.0,
+            "lo": 25.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 1,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/target/late": {
+          "standard": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/source/late": {
+          "standard": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_16384/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 89.0625,
+            "lo": 81.25,
+            "hi": 95.3125
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 62.5,
+            "lo": 37.5,
+            "hi": 87.5
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 1
+        },
+        "ruler_niah_multivalue_16384/transfer/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 89.0625,
+            "lo": 81.25,
+            "hi": 95.3125
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 62.5,
+            "lo": 37.5,
+            "hi": 87.5
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 1
+        },
+        "ruler_niah_multivalue_16384/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_16384/target/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_16384/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_16384/source/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_16384/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 95.3125,
+            "lo": 90.625,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 1
+        },
+        "ruler_niah_multiquery_16384/transfer/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 95.3125,
+            "lo": 90.625,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 1
+        },
+        "ruler_niah_multiquery_16384/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_16384/target/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_16384/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 87.5,
+            "lo": 68.75,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 87.5,
+            "lo": 68.75,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_16384/source/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 87.5,
+            "lo": 68.75,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 87.5,
+            "lo": 68.75,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        }
+      },
+      "definition": "Position is the first byte of the answer divided by document bytes. Single values use thirds. Multiple and ambiguous placements remain separate. Exact set requires all and only the requested standalone seven-digit numbers or UUIDs after removing identifiers echoed from the question. Case, repetitions and order are ignored. The original RULER metric is unchanged.",
+      "uncertainty": "95% whole-document percentile bootstrap intervals with 3000 draws. Empty strata have no estimate."
+    }
+  },
+  "reverse": {
+    "config": {
+      "direction": "reverse",
+      "adapter": "results/research-v2/joint-copy-768/reverse/portable.safetensors",
+      "adapter_sha256": "05013e3070e3a7ed526e484615aefc5c3788602a33468f0921c6862dc7f80ec2",
+      "manifest_sha256": "5a7e5271c8ce946599f1f2a6f34c8a44f6457caa8cf3b4b328965ffb6e9ed58a",
+      "tasks": [
+        "ruler_niah_single_3_4096",
+        "ruler_niah_multikey_3_4096",
+        "ruler_niah_multivalue_4096",
+        "ruler_niah_multiquery_4096",
+        "ruler_vt_4096",
+        "ruler_cwe_4096",
+        "ruler_fwe_4096",
+        "ruler_niah_single_3_16384",
+        "ruler_niah_multikey_3_16384",
+        "ruler_niah_multivalue_16384",
+        "ruler_niah_multiquery_16384",
+        "ruler_vt_16384",
+        "ruler_cwe_16384",
+        "ruler_fwe_16384"
+      ],
+      "arms": [
+        "transfer",
+        "target",
+        "source"
+      ],
+      "max_tokens": 128,
+      "limit": 0,
+      "reuse_native": null,
+      "source_chunk": 0,
+      "matmul_precision": "high",
+      "native_protocol": {
+        "functions_sha256": "bff1fdcf796008f919b8c78a28c150644d8bf1dbb38bd850dabd1964a34e4672",
+        "prompts_sha256": "846e8f32edb102a45495ca169ad3cb6fd3fc8b6940c6f6ff5cc74d9c46838c1f",
+        "decoder_sha256": "b1277356420efc6daca684d7d0678e200800ab59e033d7fbf2e5ac1faf73ed59",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.23.0",
+        "models": {
+          "ministral3-8b": {
+            "repository": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+            "revision": "f6fae9795746f63c9be8344932f01275f3c63734"
+          },
+          "qwen3-14b": {
+            "repository": "Qwen/Qwen3-14B",
+            "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+          }
+        },
+        "matmul_precision": "high",
+        "attention": "sdpa",
+        "dtype": "bfloat16",
+        "prefill_chunk": 1024,
+        "greedy": true
+      },
+      "code_sha256": {
+        "/home/ubuntu/kv-crosswalk/research/evaluate.py": "34be3b57d968f32a571273d01893c49c72b7c5a9f1db0586ae2fac1736e7d747",
+        "bench/scoring.py": "ebe68f4496a34103bd42cfa52f342f028bcec761da570afe3d142616d4fde8db",
+        "research/metrics.py": "d45499a84286071e6615ef38948f41bd05ca1825d65b7df3b52bc24087cd52c4",
+        "research/inference.py": "fc37171259a061d7d0acdca1134211bc11c31107b727648c5ce435fda16a82c8",
+        "research/runtime.py": "02215400092cc813a01578bf8189d19846facf17124ed3eb845304d4917782d8",
+        "research/fast_runtime.py": "d4241279f0e7be44e17ebd67f4efbb724cbe5a0870fa256967a2d215b09fc781",
+        "research/execution.py": "bfae2aa6b3a19111d004ba9bb370dce3bf3bece35605ed738dc4c3718b693db6",
+        "research/token_features.py": "f97b95dcdc726053327837fa62f0a92738161a7ae78f2276104964fd8a3dd57a"
+      }
+    },
+    "backend": null,
+    "coverage": {
+      "ok": 672
+    },
+    "expected": 672,
+    "complete": true,
+    "tasks": {
+      "ruler_niah_single_3_4096": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 81.25,
+          "lo": 62.5,
+          "hi": 100.0
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -18.75,
+          "lo": -37.5,
+          "hi": 0.0
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_niah_multikey_3_4096": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 18.75,
+          "lo": 0.0,
+          "hi": 37.5
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -81.25,
+          "lo": -100.0,
+          "hi": -62.5
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_niah_multivalue_4096": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 76.5625,
+          "lo": 62.5,
+          "hi": 89.0625
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -23.4375,
+          "lo": -37.5,
+          "hi": -10.9375
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_niah_multiquery_4096": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 82.8125,
+          "lo": 73.4375,
+          "hi": 92.1875
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 93.75,
+          "lo": 81.25,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -10.9375,
+          "lo": -25.0,
+          "hi": 3.125
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 1,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_vt_4096": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 15.000000000000002,
+          "lo": 7.500000000000001,
+          "hi": 26.249999999999996
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 93.75,
+          "lo": 88.75,
+          "hi": 97.5
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -85.00000000000001,
+          "lo": -92.5,
+          "hi": -73.75
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_cwe_4096": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 0.625,
+          "lo": 0.0,
+          "hi": 1.8750000000000002
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -99.375,
+          "lo": -100.0,
+          "hi": -98.125
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 8,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_fwe_4096": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 54.166666666666664,
+          "lo": 39.58333333333333,
+          "hi": 68.75
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -45.833333333333336,
+          "lo": -60.41666666666667,
+          "hi": -31.25
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_niah_single_3_16384": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 81.25,
+          "lo": 62.5,
+          "hi": 100.0
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -18.75,
+          "lo": -37.5,
+          "hi": 0.0
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_niah_multikey_3_16384": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -100.0,
+          "lo": -100.0,
+          "hi": -100.0
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 1,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_niah_multivalue_16384": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 67.1875,
+          "lo": 50.0,
+          "hi": 82.8125
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -32.8125,
+          "lo": -50.0,
+          "hi": -17.1875
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 5,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_niah_multiquery_16384": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 62.5,
+          "lo": 53.125,
+          "hi": 71.875
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 87.5,
+          "lo": 68.75,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -25.0,
+          "lo": -37.5,
+          "hi": -9.375
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 2,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_vt_16384": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 13.750000000000002,
+          "lo": 5.0,
+          "hi": 23.75
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 100.0,
+          "lo": 100.0,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 87.5,
+          "lo": 72.50000000000001,
+          "hi": 98.75
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -86.25,
+          "lo": -95.0,
+          "hi": -76.25
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      },
+      "ruler_cwe_16384": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 1.8750000000000002,
+          "lo": 0.0,
+          "hi": 3.7500000000000004
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 97.5,
+          "lo": 94.37500000000001,
+          "hi": 100.0
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 91.875,
+          "lo": 80.62499999999999,
+          "hi": 98.75
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -95.625,
+          "lo": -98.75,
+          "hi": -92.5
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 12,
+          "target": 2,
+          "source": 1
+        }
+      },
+      "ruler_fwe_16384": {
+        "transfer": {
+          "n": 16,
+          "documents": 16,
+          "score": 47.916666666666664,
+          "lo": 33.33333333333333,
+          "hi": 62.5
+        },
+        "target": {
+          "n": 16,
+          "documents": 16,
+          "score": 91.66666666666666,
+          "lo": 83.33333333333333,
+          "hi": 97.91666666666666
+        },
+        "source": {
+          "n": 16,
+          "documents": 16,
+          "score": 85.41666666666666,
+          "lo": 77.08333333333333,
+          "hi": 93.75
+        },
+        "paired_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -43.75,
+          "lo": -58.333333333333336,
+          "hi": -27.083333333333336
+        },
+        "expected_questions": 16,
+        "length_terminated": {
+          "transfer": 0,
+          "target": 0,
+          "source": 0
+        }
+      }
+    },
+    "uncertainty": "95% percentile intervals; 3000 whole-document bootstrap resamples; questions weighted equally",
+    "retrieval": {
+      "manifest_sha256": "5a7e5271c8ce946599f1f2a6f34c8a44f6457caa8cf3b4b328965ffb6e9ed58a",
+      "needle_cases": 128,
+      "placement": {
+        "ruler_niah_single_3_4096/early": 6,
+        "ruler_niah_single_3_4096/middle": 2,
+        "ruler_niah_single_3_4096/late": 8,
+        "ruler_niah_multikey_3_4096/late": 6,
+        "ruler_niah_multikey_3_4096/early": 5,
+        "ruler_niah_multikey_3_4096/middle": 5,
+        "ruler_niah_multivalue_4096/multiple": 16,
+        "ruler_niah_multiquery_4096/multiple": 16,
+        "ruler_niah_single_3_16384/middle": 4,
+        "ruler_niah_single_3_16384/early": 6,
+        "ruler_niah_single_3_16384/late": 6,
+        "ruler_niah_multikey_3_16384/middle": 7,
+        "ruler_niah_multikey_3_16384/early": 5,
+        "ruler_niah_multikey_3_16384/late": 4,
+        "ruler_niah_multivalue_16384/multiple": 16,
+        "ruler_niah_multiquery_16384/multiple": 16
+      },
+      "actual_document_tokens": {
+        "ruler_niah_single_3_4096/ministral3-8b": {
+          "min": 3361,
+          "max": 3995,
+          "mean": 3953.1875
+        },
+        "ruler_niah_single_3_4096/qwen3-14b": {
+          "min": 3311,
+          "max": 3934,
+          "mean": 3892.8125
+        },
+        "ruler_niah_multikey_3_4096/ministral3-8b": {
+          "min": 3842,
+          "max": 3920,
+          "mean": 3889.75
+        },
+        "ruler_niah_multikey_3_4096/qwen3-14b": {
+          "min": 3766,
+          "max": 3850,
+          "mean": 3819.375
+        },
+        "ruler_niah_multivalue_4096/ministral3-8b": {
+          "min": 3359,
+          "max": 4001,
+          "mean": 3757.8125
+        },
+        "ruler_niah_multivalue_4096/qwen3-14b": {
+          "min": 3310,
+          "max": 3935,
+          "mean": 3701.5625
+        },
+        "ruler_niah_multiquery_4096/ministral3-8b": {
+          "min": 3318,
+          "max": 3964,
+          "mean": 3800.6875
+        },
+        "ruler_niah_multiquery_4096/qwen3-14b": {
+          "min": 3269,
+          "max": 3903,
+          "mean": 3742.875
+        },
+        "ruler_vt_4096/ministral3-8b": {
+          "min": 3994,
+          "max": 4009,
+          "mean": 4002.75
+        },
+        "ruler_vt_4096/qwen3-14b": {
+          "min": 3987,
+          "max": 3996,
+          "mean": 3991.375
+        },
+        "ruler_cwe_4096/ministral3-8b": {
+          "min": 3683,
+          "max": 3979,
+          "mean": 3863.75
+        },
+        "ruler_cwe_4096/qwen3-14b": {
+          "min": 3690,
+          "max": 3931,
+          "mean": 3817.5625
+        },
+        "ruler_fwe_4096/ministral3-8b": {
+          "min": 3223,
+          "max": 4004,
+          "mean": 3784.4375
+        },
+        "ruler_fwe_4096/qwen3-14b": {
+          "min": 3496,
+          "max": 3964,
+          "mean": 3749.625
+        },
+        "ruler_niah_single_3_16384/ministral3-8b": {
+          "min": 16513,
+          "max": 16519,
+          "mean": 16516.75
+        },
+        "ruler_niah_single_3_16384/qwen3-14b": {
+          "min": 16212,
+          "max": 16218,
+          "mean": 16215.6875
+        },
+        "ruler_niah_multikey_3_16384/ministral3-8b": {
+          "min": 14483,
+          "max": 16470,
+          "mean": 16285.8125
+        },
+        "ruler_niah_multikey_3_16384/qwen3-14b": {
+          "min": 14215,
+          "max": 16161,
+          "mean": 15992.8125
+        },
+        "ruler_niah_multivalue_16384/ministral3-8b": {
+          "min": 15936,
+          "max": 16527,
+          "mean": 16230.375
+        },
+        "ruler_niah_multivalue_16384/qwen3-14b": {
+          "min": 15640,
+          "max": 16221,
+          "mean": 15931.625
+        },
+        "ruler_niah_multiquery_16384/ministral3-8b": {
+          "min": 15901,
+          "max": 16491,
+          "mean": 16269.5625
+        },
+        "ruler_niah_multiquery_16384/qwen3-14b": {
+          "min": 15603,
+          "max": 16190,
+          "mean": 15970.25
+        },
+        "ruler_vt_16384/ministral3-8b": {
+          "min": 16285,
+          "max": 16297,
+          "mean": 16290.5
+        },
+        "ruler_vt_16384/qwen3-14b": {
+          "min": 16273,
+          "max": 16283,
+          "mean": 16278.375
+        },
+        "ruler_cwe_16384/ministral3-8b": {
+          "min": 15968,
+          "max": 16400,
+          "mean": 16168.625
+        },
+        "ruler_cwe_16384/qwen3-14b": {
+          "min": 15833,
+          "max": 16165,
+          "mean": 16008.9375
+        },
+        "ruler_fwe_16384/ministral3-8b": {
+          "min": 14475,
+          "max": 17066,
+          "mean": 15716.375
+        },
+        "ruler_fwe_16384/qwen3-14b": {
+          "min": 13190,
+          "max": 15847,
+          "mean": 15036.375
+        }
+      },
+      "evaluation": "results/research-v2/joint-copy-768/reverse/copy-development",
+      "results": {
+        "ruler_niah_single_3_4096/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 2,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/transfer/early": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 66.66666666666666,
+            "lo": 33.33333333333333,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 66.66666666666666,
+            "lo": 33.33333333333333,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 1,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/target/early": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/source/early": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/transfer/middle": {
+          "standard": {
+            "n": 2,
+            "documents": 2,
+            "score": 50.0,
+            "lo": 0.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 2,
+            "documents": 2,
+            "score": 50.0,
+            "lo": 0.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 1,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/target/middle": {
+          "standard": {
+            "n": 2,
+            "documents": 2,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 2,
+            "documents": 2,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/source/middle": {
+          "standard": {
+            "n": 2,
+            "documents": 2,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 2,
+            "documents": 2,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/transfer/late": {
+          "standard": {
+            "n": 8,
+            "documents": 8,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 8,
+            "documents": 8,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/target/late": {
+          "standard": {
+            "n": 8,
+            "documents": 8,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 8,
+            "documents": 8,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_4096/source/late": {
+          "standard": {
+            "n": 8,
+            "documents": 8,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 8,
+            "documents": 8,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 18.75,
+            "lo": 0.0,
+            "hi": 43.75
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 18.75,
+            "lo": 0.0,
+            "hi": 43.75
+          },
+          "extraneous_identifiers": 13,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/transfer/late": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 16.666666666666664,
+            "lo": 0.0,
+            "hi": 50.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 16.666666666666664,
+            "lo": 0.0,
+            "hi": 50.0
+          },
+          "extraneous_identifiers": 5,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/target/late": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/source/late": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/transfer/early": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 40.0,
+            "lo": 0.0,
+            "hi": 80.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 40.0,
+            "lo": 0.0,
+            "hi": 80.0
+          },
+          "extraneous_identifiers": 3,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/target/early": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/source/early": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/transfer/middle": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "extraneous_identifiers": 5,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/target/middle": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_4096/source/middle": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_4096/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 76.5625,
+            "lo": 62.5,
+            "hi": 89.0625
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 37.5,
+            "lo": 12.5,
+            "hi": 62.5
+          },
+          "extraneous_identifiers": 7,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_4096/transfer/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 76.5625,
+            "lo": 62.5,
+            "hi": 89.0625
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 37.5,
+            "lo": 12.5,
+            "hi": 62.5
+          },
+          "extraneous_identifiers": 7,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_4096/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_4096/target/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_4096/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_4096/source/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_4096/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 82.8125,
+            "lo": 73.4375,
+            "hi": 92.1875
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 43.75,
+            "lo": 18.75,
+            "hi": 68.75
+          },
+          "extraneous_identifiers": 6,
+          "length_terminated": 1
+        },
+        "ruler_niah_multiquery_4096/transfer/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 82.8125,
+            "lo": 73.4375,
+            "hi": 92.1875
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 43.75,
+            "lo": 18.75,
+            "hi": 68.75
+          },
+          "extraneous_identifiers": 6,
+          "length_terminated": 1
+        },
+        "ruler_niah_multiquery_4096/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 93.75,
+            "lo": 81.25,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 93.75,
+            "lo": 81.25,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_4096/target/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 93.75,
+            "lo": 81.25,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 93.75,
+            "lo": 81.25,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_4096/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_4096/source/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 3,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/transfer/middle": {
+          "standard": {
+            "n": 4,
+            "documents": 4,
+            "score": 75.0,
+            "lo": 25.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 4,
+            "documents": 4,
+            "score": 75.0,
+            "lo": 25.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 1,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/target/middle": {
+          "standard": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/source/middle": {
+          "standard": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/transfer/early": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 66.66666666666666,
+            "lo": 33.33333333333333,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 66.66666666666666,
+            "lo": 33.33333333333333,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 2,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/target/early": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/source/early": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/transfer/late": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/target/late": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_single_3_16384/source/late": {
+          "standard": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 6,
+            "documents": 6,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "extraneous_identifiers": 16,
+          "length_terminated": 1
+        },
+        "ruler_niah_multikey_3_16384/transfer/middle": {
+          "standard": {
+            "n": 7,
+            "documents": 7,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact_set": {
+            "n": 7,
+            "documents": 7,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "extraneous_identifiers": 7,
+          "length_terminated": 1
+        },
+        "ruler_niah_multikey_3_16384/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/target/middle": {
+          "standard": {
+            "n": 7,
+            "documents": 7,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 7,
+            "documents": 7,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/source/middle": {
+          "standard": {
+            "n": 7,
+            "documents": 7,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 7,
+            "documents": 7,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/transfer/early": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "extraneous_identifiers": 5,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/target/early": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/source/early": {
+          "standard": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 5,
+            "documents": 5,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/transfer/late": {
+          "standard": {
+            "n": 4,
+            "documents": 4,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact_set": {
+            "n": 4,
+            "documents": 4,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "extraneous_identifiers": 4,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/target/late": {
+          "standard": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multikey_3_16384/source/late": {
+          "standard": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 4,
+            "documents": 4,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_16384/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 67.1875,
+            "lo": 51.5625,
+            "hi": 82.8125
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 18.75,
+            "lo": 0.0,
+            "hi": 37.5
+          },
+          "extraneous_identifiers": 9,
+          "length_terminated": 5
+        },
+        "ruler_niah_multivalue_16384/transfer/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 67.1875,
+            "lo": 51.5625,
+            "hi": 82.8125
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 18.75,
+            "lo": 0.0,
+            "hi": 37.5
+          },
+          "extraneous_identifiers": 9,
+          "length_terminated": 5
+        },
+        "ruler_niah_multivalue_16384/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_16384/target/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_16384/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multivalue_16384/source/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_16384/transfer/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 62.5,
+            "lo": 53.125,
+            "hi": 71.875
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 6.25,
+            "lo": 0.0,
+            "hi": 18.75
+          },
+          "extraneous_identifiers": 10,
+          "length_terminated": 2
+        },
+        "ruler_niah_multiquery_16384/transfer/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 62.5,
+            "lo": 53.125,
+            "hi": 71.875
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 6.25,
+            "lo": 0.0,
+            "hi": 18.75
+          },
+          "extraneous_identifiers": 10,
+          "length_terminated": 2
+        },
+        "ruler_niah_multiquery_16384/target/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 87.5,
+            "lo": 68.75,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 87.5,
+            "lo": 68.75,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_16384/target/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 87.5,
+            "lo": 68.75,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 87.5,
+            "lo": 68.75,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_16384/source/all": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        },
+        "ruler_niah_multiquery_16384/source/multiple": {
+          "standard": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact_set": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "extraneous_identifiers": 0,
+          "length_terminated": 0
+        }
+      },
+      "definition": "Position is the first byte of the answer divided by document bytes. Single values use thirds. Multiple and ambiguous placements remain separate. Exact set requires all and only the requested standalone seven-digit numbers or UUIDs after removing identifiers echoed from the question. Case, repetitions and order are ignored. The original RULER metric is unchanged.",
+      "uncertainty": "95% whole-document percentile bootstrap intervals with 3000 draws. Empty strata have no estimate."
+    }
+  }
+}

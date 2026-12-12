@@ -6,11 +6,11 @@ Can one model read a document and another answer questions about it without rere
 
 ## Which tasks work after transfer?
 
-![Forward transfer on all 224 private questions at 4k and 16k compared with both native models](figures/research-v2/joint-copy-768-private-forward.png)
+![Both transfer directions on all 224 private questions at 4k and 16k compared with both native models](figures/research-v2/joint-copy-768-private-forward-reverse.png)
 
-The joint adapter recovered **95.3%** of the requested numbers on 16k multi-query lookups. It recovered **31.3%** of UUIDs when the lookup key was itself a UUID. Native Qwen scored 100% on both. The adapter struggled most with tracing variables and counting words. The [error analysis](research/README.md#where-does-retrieval-break) shows examples of the different failure modes.
+At 16k, **Ministral → Qwen** recovered 95.3% of the requested numbers on multi-query lookups. **Qwen → Ministral** recovered 62.5%. When the lookup key and answer were both UUIDs, the forward adapter got 5 of 16 questions right and the reverse adapter missed all 16. Both native models solved all 16. The [error analysis](research/README.md#where-does-retrieval-break) shows how the forward answers failed.
 
-Each point covers 16 private development questions. Lines show 95% document-bootstrap intervals for one training seed. All 672 generations count, including 31 transferred answers that reached the 512-token limit. [Vector figure](figures/research-v2/joint-copy-768-private-forward.pdf) · [Full scores and stricter metrics](figures/research-v2/joint-copy-768-private-forward.json)
+Each point covers 16 private development questions. Lines show 95% document-bootstrap intervals for one training seed. All 1,344 generations count, including 31 forward and 29 reverse transferred answers that reached the 512-token limit. [Vector figure](figures/research-v2/joint-copy-768-private-forward-reverse.pdf) · [Full scores and stricter metrics](figures/research-v2/joint-copy-768-private-forward-reverse.json)
 
 ## What changes when keys and values share information?
 
