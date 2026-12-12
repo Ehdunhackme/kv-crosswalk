@@ -4,6 +4,14 @@ This study evaluates **Ministral 3 8B → Qwen3 14B** and **Qwen3 14B → Minist
 
 [35-paper literature review](LITERATURE.md) · [Experiment decisions](EXPERIMENTS.md) · [Method and information boundaries](METHOD.md) · [Fixed protocol](protocol.md) · [Source manifest](sources.json)
 
+## Where does retrieval break?
+
+![Each symbol represents a generated answer. The forward model solved thirteen of sixteen single-ID questions at both lengths, but only five of sixteen long multi-key questions.](../figures/research-v2/joint-forward-uuid-errors.png)
+
+The selected 768-update fit maps Ministral to Qwen. Each row shows all 16 private questions in that condition, ordered by case number. Rows use independently generated documents. An ID here is a UUID, a string of 32 hexadecimal digits and four hyphens. The check ignores a repeated question key, accepts explanatory text and rejects additional complete IDs. The standard string score produced identical totals. The nominal length labels refer to the generator settings. These small sets motivated the [binding experiment](EXPERIMENTS.md#follow-up-on-matching-one-identifier-to-another).
+
+[Vector plot](../figures/research-v2/joint-forward-uuid-errors.pdf) · [Case labels, intervals and hashes](../figures/research-v2/joint-forward-uuid-errors-provenance.json)
+
 ## What changed
 
 The old adapter handled short IDs but lost most of its accuracy on long documents. The new experiments use complete shared-boundary token groups, three source layers per receiver layer, receiver-native chat headers, and continuation distillation. A second run maps keys before key normalization, uses four documents per optimizer update, and compares every selected checkpoint with the initial ridge map.

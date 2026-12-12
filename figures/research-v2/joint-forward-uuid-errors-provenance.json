@@ -1,0 +1,675 @@
+{
+  "direction": "forward",
+  "arm": "transfer",
+  "config": {
+    "direction": "forward",
+    "adapter": "results/research-v2/joint-copy-768/forward/portable.safetensors",
+    "adapter_sha256": "79d0d833e4ced45ff942ed04ecf56e9b7a08b180d00cd6c020464a54f25d5fc0",
+    "manifest_sha256": "5a7e5271c8ce946599f1f2a6f34c8a44f6457caa8cf3b4b328965ffb6e9ed58a",
+    "tasks": [
+      "ruler_niah_single_3_4096",
+      "ruler_niah_multikey_3_4096",
+      "ruler_niah_multivalue_4096",
+      "ruler_niah_multiquery_4096",
+      "ruler_vt_4096",
+      "ruler_cwe_4096",
+      "ruler_fwe_4096",
+      "ruler_niah_single_3_16384",
+      "ruler_niah_multikey_3_16384",
+      "ruler_niah_multivalue_16384",
+      "ruler_niah_multiquery_16384",
+      "ruler_vt_16384",
+      "ruler_cwe_16384",
+      "ruler_fwe_16384"
+    ],
+    "arms": [
+      "transfer",
+      "target",
+      "source"
+    ],
+    "max_tokens": 128,
+    "limit": 0,
+    "reuse_native": null,
+    "source_chunk": 0,
+    "matmul_precision": "high",
+    "native_protocol": {
+      "functions_sha256": "bff1fdcf796008f919b8c78a28c150644d8bf1dbb38bd850dabd1964a34e4672",
+      "prompts_sha256": "846e8f32edb102a45495ca169ad3cb6fd3fc8b6940c6f6ff5cc74d9c46838c1f",
+      "decoder_sha256": "b1277356420efc6daca684d7d0678e200800ab59e033d7fbf2e5ac1faf73ed59",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.23.0",
+      "models": {
+        "ministral3-8b": {
+          "repository": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+          "revision": "f6fae9795746f63c9be8344932f01275f3c63734"
+        },
+        "qwen3-14b": {
+          "repository": "Qwen/Qwen3-14B",
+          "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+        }
+      },
+      "matmul_precision": "high",
+      "attention": "sdpa",
+      "dtype": "bfloat16",
+      "prefill_chunk": 1024,
+      "greedy": true
+    },
+    "code_sha256": {
+      "/home/ubuntu/kv-crosswalk/research/evaluate.py": "34be3b57d968f32a571273d01893c49c72b7c5a9f1db0586ae2fac1736e7d747",
+      "bench/scoring.py": "ebe68f4496a34103bd42cfa52f342f028bcec761da570afe3d142616d4fde8db",
+      "research/metrics.py": "d45499a84286071e6615ef38948f41bd05ca1825d65b7df3b52bc24087cd52c4",
+      "research/inference.py": "fc37171259a061d7d0acdca1134211bc11c31107b727648c5ce435fda16a82c8",
+      "research/runtime.py": "02215400092cc813a01578bf8189d19846facf17124ed3eb845304d4917782d8",
+      "research/fast_runtime.py": "d4241279f0e7be44e17ebd67f4efbb724cbe5a0870fa256967a2d215b09fc781",
+      "research/execution.py": "bfae2aa6b3a19111d004ba9bb370dce3bf3bece35605ed738dc4c3718b693db6",
+      "research/token_features.py": "f97b95dcdc726053327837fa62f0a92738161a7ae78f2276104964fd8a3dd57a"
+    }
+  },
+  "tasks": {
+    "ruler_niah_single_3_4096": {
+      "counts": {
+        "exact": 13,
+        "missing": 2,
+        "novel": 1
+      },
+      "cases": [
+        {
+          "case": "0",
+          "docid": "8df3d5acce5c4d057d7887e3ccaa50318085abba85d10eead24b04dba6bebf75",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "edcf62fba1091ec2ddd99cba3e9e3fa00bcadd383b78011988182619f17b294e"
+        },
+        {
+          "case": "1",
+          "docid": "bd680109e05a9a85065112eaf13f514951b0c4f1d9f204ee42e6e71ab7b48b99",
+          "category": "missing",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "139f53945e382e9f28796ef492938448badccfc0d380e81e130568f02b197373"
+        },
+        {
+          "case": "2",
+          "docid": "497418b4e8e85da7d204f5af442d5d03d446d842169176f956dac5fd72706549",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "454e0e8bad5527614e21c8e652a68427634bfd3a496d13a6f55c3635a45106da"
+        },
+        {
+          "case": "3",
+          "docid": "c981ee31bb433e3d6e555037f63f185cde417337cd204438b4693b5d19680682",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "b773b2b0cf9bc9d0e467d65643f0a71698b5a1cfd6c6f087ae83135c5d8dff0e"
+        },
+        {
+          "case": "4",
+          "docid": "9f20fbef63ccc8f2524b3937a2e1e67469a9fe8210f714373a64ddc27f1ef232",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "ef4c2191b02f51a81cca6de687f81bdbfae08e1981efbdf6420798ac0f66b82a"
+        },
+        {
+          "case": "5",
+          "docid": "bac0ab6f05998f1bee2561c3297ea455740996ed214c76c0ac34da5cbd944755",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "064058b11d8f93ecd038c5acafe08b504c1a993211e3b1be1549b7be009706c2"
+        },
+        {
+          "case": "6",
+          "docid": "a978f6a7dc829bac3313883138fa31b68d0ed48421e89ef730f1ba568e625989",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "c45a19588f070b0d98c49af28a81306c0a9847391c8f931833a04e3bf019bc2a"
+        },
+        {
+          "case": "7",
+          "docid": "aefc3d93f23326c7aaeb9b7afb71ba007d509ebe3d9695ea5b96cba67609a752",
+          "category": "novel",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "b487cb380af2dc871644cf9f5512bff976f7c4935259b4687d1489208d15c73d"
+        },
+        {
+          "case": "8",
+          "docid": "5d33a1090374a1d86f2daf5725b8525099a503392b66f8f6f69c5bccd1d8ec75",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "35fffdcf1761fb9ddf551f9538eaae2c1e2c43b1ae7ad888453d83d4e1a3c894"
+        },
+        {
+          "case": "9",
+          "docid": "3a2b10744c71ae8d1406ff975f54ea917aa7f159a2ecf863aafcb6b0db1fa2a1",
+          "category": "missing",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "0ab0db95b1c9837de33d5f59eac44522c41e2b4a452626b77646420e66c8b6bf"
+        },
+        {
+          "case": "10",
+          "docid": "9472936aba740ba118b0424b1deec4877d5fab37678fdf96035db4467de5559c",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "b3da47023b3992f63746f62d954a441cd4acef71050719cf90a117a47e09aa86"
+        },
+        {
+          "case": "11",
+          "docid": "06da7c140c72cd58bfb89c5c4ccd487188c3d987f2f4abaf074cfed8fcd5119f",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "b7f889f259dce1d00cbded2e08e5e8f413b77edb7f80f4c9534b529796c341b7"
+        },
+        {
+          "case": "12",
+          "docid": "da9aaa3d270f7b18cfab78d5d66b48b51fa635050214598502f7645aceef7518",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "fc3322ebbb3c97390b4f22e30b826a19ac2721862e2050f411b556615751f6f3"
+        },
+        {
+          "case": "13",
+          "docid": "373f8ef72d0af6ebafa92c3d0d98c844aec6f590b8c1f33e8015ab4f1a91697c",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "e531b7119d729b3a460089a0ab7a7e947a256b49b91294d2517fa5694c4483f6"
+        },
+        {
+          "case": "14",
+          "docid": "42556bf1d2a791920ce89ad41e7de710a3caa051ea3f07ae973caf517395aa7a",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "822cadb95d355acf0ef8e752625f17b50eb1dbea1735e1f78cc81271c677f79a"
+        },
+        {
+          "case": "15",
+          "docid": "df02cdc38d812459bc41cefa7f958c24f6636f48b4ed4804bddc8ff300c417a4",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "a731a1fc1d1ff1c28a617499c6950e44cb3423c166159708960553b24a8b760c"
+        }
+      ],
+      "exact": {
+        "n": 16,
+        "documents": 16,
+        "score": 81.25,
+        "lo": 62.5,
+        "hi": 100.0
+      },
+      "standard": {
+        "n": 16,
+        "documents": 16,
+        "score": 81.25,
+        "lo": 62.5,
+        "hi": 100.0
+      }
+    },
+    "ruler_niah_single_3_16384": {
+      "counts": {
+        "exact": 13,
+        "missing": 2,
+        "novel": 1
+      },
+      "cases": [
+        {
+          "case": "0",
+          "docid": "3c39222a64c9f392d34e8725da2629479147aa174ff10ea7a72ac2030cbd1ab2",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "c720ab96d05051550fc2d023c975062ac445c5f6e5791bd766927ef9028ebb66"
+        },
+        {
+          "case": "1",
+          "docid": "9ac386fee8225d5c106629ef60e3d22d6feedf015a8d15fe510061d0959617bc",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "abb147ae1817de276bbe977ed5ec348ea605fce3d021b2fe64e61f1473cfc132"
+        },
+        {
+          "case": "2",
+          "docid": "66d3779cd75b87c63b70455e8e3011a4922b0171db362a511e5281804e687745",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "3900616f6b88fdf3a643db15dae4acdab6034f13e2e792adf6a057fb691578bb"
+        },
+        {
+          "case": "3",
+          "docid": "4b78bb180468441d9a3b4946d0048646cedf04ad79d6532a2d375f206bb21a21",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "847c56be23fee8964660f5b8b3edf58c06502fd6151164cb57e93a9b649add06"
+        },
+        {
+          "case": "4",
+          "docid": "f8661f5306f9c0396dfdd9201a706c4ba058dcc0c392150c212b76805900b88b",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "861c9860f56d30cbe1dba9115644fdeeaeaeaf57b49c5320728b22307e7e0d3d"
+        },
+        {
+          "case": "5",
+          "docid": "baedd9a97a928df295e76d792e6d9e97edd51a6c5f3c5bac6583d728c9a45f67",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "c6d9b707eaf821b585ec4b200eec736ceef84bdcca5c8652894a5b26e34f8f1d"
+        },
+        {
+          "case": "6",
+          "docid": "89b96c68e191fe6eef89fa42a1b9883a55333a5606494ceced28a1f76cc8db94",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "98f97c5351ad03c62c67d34d4c8ef172a7dfbf69397422546e0d1fe85183326a"
+        },
+        {
+          "case": "7",
+          "docid": "6e57a1197cf41b899d59a64ff48f25e67b38d5c13af76f74fbd5470dca587fd6",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "4a892df8867b12a566df753cd7955dbd45d1952609594e22b1c9f6712af57519"
+        },
+        {
+          "case": "8",
+          "docid": "47915a4b3798466928f5c1533cf89de4b925f6281abd120873060f8a381140b6",
+          "category": "missing",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "db0e4983be8ede725d8d859fc782e5ce32982b3ac7445b70ea0561e21ddf6f08"
+        },
+        {
+          "case": "9",
+          "docid": "3f8dffe775eea6e888e7f24cba35766af04c60c31004c5d9eb0f4c4ceee015e0",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "004a1edaf30fe64c1d8afbc928eec3a6acfe45602ddce4893f46dd70368b505d"
+        },
+        {
+          "case": "10",
+          "docid": "3b0d144b51b37bdd8303ca4886a40d9ed670d0367fe902dd5586a35a3506c01b",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "be4c7247e974f6bd693fc5e8414f74c0913dbdcf58141f8b11d889585553deee"
+        },
+        {
+          "case": "11",
+          "docid": "91077519b8e3a8a68f1dbf4b17e290239561ebeafe943a57a97542be2dbf5ea3",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "a15f57576bd86f40f0838cbb8a920b1f400acfe97f263dafdce34e51978fce43"
+        },
+        {
+          "case": "12",
+          "docid": "46f846c4cfe63a15acacff39dca3207dddcadc6a6def0f579930bb3633578846",
+          "category": "novel",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "23bfccbe00b0482a963ec8ceecabe85de30eea9635c3250aee916b7abbcd28f2"
+        },
+        {
+          "case": "13",
+          "docid": "db9f8123130f84ba1e4b9aec77a553a88d8f941b3353d202935bc53960eebb0c",
+          "category": "missing",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "6510bc598760f4423cdd66c4e8c0dd27dedd0b1307270f2a00c9c79b4e6908eb"
+        },
+        {
+          "case": "14",
+          "docid": "8a5626f110e3c41968f14de8b8e7d172f95fc350e70ae7e820025060f4fbcaef",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "ed18430c205293721e77978d75607e8b713a4d9f936ebbba4a740efc8a2c6875"
+        },
+        {
+          "case": "15",
+          "docid": "c9ec28c179569ef3136d8ec8cb099f88824768e46d8a2bfd34f56fe004ccebc3",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "b68cb46a502fc9c1b6ff1aa235da266165582948b27611e6ae9b0808564c5baa"
+        }
+      ],
+      "exact": {
+        "n": 16,
+        "documents": 16,
+        "score": 81.25,
+        "lo": 62.5,
+        "hi": 100.0
+      },
+      "standard": {
+        "n": 16,
+        "documents": 16,
+        "score": 81.25,
+        "lo": 62.5,
+        "hi": 100.0
+      }
+    },
+    "ruler_niah_multikey_3_4096": {
+      "counts": {
+        "exact": 13,
+        "novel": 2,
+        "distractor": 1
+      },
+      "cases": [
+        {
+          "case": "0",
+          "docid": "206ca195991656b54dfb1df09cf25e3f719492f849a5089ec53928e3b26aa28f",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "4bb790b142a4209225fb82f41d1829cdc7a6968746d02c6584b1b671a1622667"
+        },
+        {
+          "case": "1",
+          "docid": "8986c41ed2c74cb2ba043f5215720e42d6d340e4db2ce32b979ff273f5be7815",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "59017b3944b7a8901248e97ef71998304a5054b9fddc83e5a73c6915119616d7"
+        },
+        {
+          "case": "2",
+          "docid": "75f13b2d83053df9816680da2c59763a86be70bc850f2233ef488d19a4238118",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "93dddc3031dd8851eb4133047fc8a1452f07f14c21ac9ad3c3a748535c08a756"
+        },
+        {
+          "case": "3",
+          "docid": "976cbe993b9e77e53d3d723c1c085583fd17f51377a85473653ccb3a31898be7",
+          "category": "novel",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "b46e20430636766d01065fc510fc6fb55acb99842b032a5bf4d03e67362c94b1"
+        },
+        {
+          "case": "4",
+          "docid": "56a74cd275acd66a3373c6a9c45a6ef0def30b18a0c290643633fa15e30d377a",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "92b4d3bddca504e0c7d1d14bd501b5920d649676ec94d791e3eed468421b1eb6"
+        },
+        {
+          "case": "5",
+          "docid": "15a91e9a74fcddfb638f4d4cdaaf33df9d9d429dc48c55ed047762d684a5729d",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "f6b2d5db3f868204177b363048253b483d668d78e08896bfaffa5ffb94e8ee5a"
+        },
+        {
+          "case": "6",
+          "docid": "56028821f382f735d0405e4c95f9428452613ad4776fa618861f5b1b86cbeffd",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "1d653703a7100d50bbd4b3ef3429c4b214710137cf129bd1e9ba2f90daf5342a"
+        },
+        {
+          "case": "7",
+          "docid": "07282760434b53babc89d36c31ca20445b84412a0e4f1eed02cca2c49c6d3981",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "d292b735e0532a0320020cdcd9dffb3d76d30a00c1012d664d4771ec646f230d"
+        },
+        {
+          "case": "8",
+          "docid": "55fc5f66dfd91862d2d4717faad8af34c117ebf2ba4f926ac4f1883613d09312",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "d62b15ee3d80d10e062e364de70389b0940e8fd392e05d2f2df38260fd6ee074"
+        },
+        {
+          "case": "9",
+          "docid": "e498eb3ffe99e7dc07cc9cb52ce5411c56cb17c7b139aaea2c3ddf698b7a9758",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "c2fd95c1074682cdebc383b1c65f5c785628b876ceb5707729b5b106d6d6e0a0"
+        },
+        {
+          "case": "10",
+          "docid": "8d97cfc114c772e800b5d20a2dfa660f41a6ef8b6fa3f30bdc37650f4d45222b",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "28e8ee5660a27b509e82e9bd47efcf6f6b8d9ef0f974cfe53e700e771549b134"
+        },
+        {
+          "case": "11",
+          "docid": "86fd39e78b7bbb067350ef7e910bf6856890cad8e1bfd307b30849cbfbb737f3",
+          "category": "distractor",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "702c2201c8e8f722c37853e04b98d5514a14dc0535ff0370b2214e7ac29788ba"
+        },
+        {
+          "case": "12",
+          "docid": "df7e8d0e81be32a4af913a53b035f201b686e5ad80472f11f7a82cda2eb65319",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "2490989b3bdfab60867948de5111dd914323768d001d3d30b79b7950b3b4b50c"
+        },
+        {
+          "case": "13",
+          "docid": "2bb52ffc9401522f3dfeec78591c0e98f697ebdf06f9870ff7813a710560256f",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "abd1609c6b531d101a402621c4ff52f520a25b00cb703e1da3f8db816f2cc448"
+        },
+        {
+          "case": "14",
+          "docid": "5a04e28e7b51430951cefb013174f832419ebfd74ed33aca83b9c46b614adaaa",
+          "category": "novel",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "4f3f56d649071a57505055402f7e8c5a760836f7331cc94d192140695def97e6"
+        },
+        {
+          "case": "15",
+          "docid": "ff5ed0f37dcd72be683b7c5b6cf95507b8f9202ba25cfa28af129ee48f5fd862",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "c13032b9791ed0826e4d0ec078b8fb5f02a16a9d5784640c9f5a1cccec3e301f"
+        }
+      ],
+      "exact": {
+        "n": 16,
+        "documents": 16,
+        "score": 81.25,
+        "lo": 62.5,
+        "hi": 100.0
+      },
+      "standard": {
+        "n": 16,
+        "documents": 16,
+        "score": 81.25,
+        "lo": 62.5,
+        "hi": 100.0
+      }
+    },
+    "ruler_niah_multikey_3_16384": {
+      "counts": {
+        "distractor": 2,
+        "missing": 4,
+        "exact": 5,
+        "novel": 5
+      },
+      "cases": [
+        {
+          "case": "0",
+          "docid": "bae13b4fb8a1b1cfa40c6caf20f9fbb951ae255fd9a77ec3f4ec61a7583ff1af",
+          "category": "distractor",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "5f2ceee4a251e955a317952679f931cb0cb42a2e5a9052f814e37278d3d04093"
+        },
+        {
+          "case": "1",
+          "docid": "a2305b57dbfb7f48d11fb7a5521ee62866c5c5d34c6d9b921a9192077f304270",
+          "category": "missing",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "b4407df58ec3f4a83861d5af04ba9089ad67e64c9c8a1bee7a81f162dfa526cc"
+        },
+        {
+          "case": "2",
+          "docid": "bb338c33eed78527e85b9b99e4d02a3b1b49700ab2618733473ce0fc983fa1bf",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "79227e12c3573c9c49e32cde7c923165c1ca3b8173c1fa23a759934845dea2de"
+        },
+        {
+          "case": "3",
+          "docid": "adfd4cb81e81b3f24e3aa55916dc37d16cb75eb6e7389a0b5aedabf13cd3fe42",
+          "category": "missing",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "44a6321676e6004ac64721646f38cdb88d777ce36c75a5dc421aaf7d109533c6"
+        },
+        {
+          "case": "4",
+          "docid": "9f5c053e2d77de0eb9b7f95275020bcfbafdc9a2b242ba23d9c5f9382a671341",
+          "category": "missing",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "e8b8e91bcddb14d296752b922a6ec30f6c2d16c132bdb6813e378d2f04b80f5d"
+        },
+        {
+          "case": "5",
+          "docid": "e6e469f952578e70c0ce2c5106ed0ae7ab4ce3dbc57856b19d614e1a4de71fe9",
+          "category": "missing",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "27dfe46e87c1ecd57e972fc572183b6a27c7a47ff268904dc82d4b6b1d160f97"
+        },
+        {
+          "case": "6",
+          "docid": "d9058552274c47a89ba4472969be8c2f4d443e5ac32fbb2d7fb850bd83fc8c2d",
+          "category": "novel",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "fc4eb9509ac8d19aaaae1a089d33ca7c3cb0d6290029f2e32841c54b07da12c3"
+        },
+        {
+          "case": "7",
+          "docid": "72fb6795627aa666780840783a904205145f37b136beca1f000ad6ab44d0614c",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "8a62544e4eb6a819a43729487714c4063da2f5ebc0e24b33676bc76018401a56"
+        },
+        {
+          "case": "8",
+          "docid": "b0bd23848bd54ade613da2c8f690a51adbe0c45445ba28d527537492a0597444",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "1e1fa75ed451e7558c017de790b64b127516a3010e161900c60368d11f26b7bb"
+        },
+        {
+          "case": "9",
+          "docid": "1b4b290b2d28073dd94cf592d99d53352c100697fef941622671b925f8b73d25",
+          "category": "novel",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "2433c98e879f89bc7a26e99fde554dbf89c45d4c96b8a7b68e3848cf36961075"
+        },
+        {
+          "case": "10",
+          "docid": "459fc6264a3afbd3d5696f5ed566d524f8f05a11f2324e96c96829c1af07a66d",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "430f8a32183893a867bb81d0f209404a0cd8e9906e2283751e148b9f43ecafcf"
+        },
+        {
+          "case": "11",
+          "docid": "3fc277e55459cb5b58144e6955d1fddd136dc3f7b9fd259928d170e7dd3ab8e8",
+          "category": "novel",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "0908b71b99d4aebd71db14ddc7997abf5d45772fd285791289f6711b62ab9181"
+        },
+        {
+          "case": "12",
+          "docid": "648e7c57d6783992b3ebf4492c02d6038044f669e8d2532fd268811e798eb13f",
+          "category": "distractor",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "ab0347ddb99405fbc5380bcb69ffa9fe156120f085baf2e2e36d86dd3603b958"
+        },
+        {
+          "case": "13",
+          "docid": "423b7d101f1dd7e32449a0925fe97c72e2b463a89f58c1106ea97f3abdc937bf",
+          "category": "novel",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "adb9ff670dec5a41026887b42ef909e59b65c939987d64fd17b3d869a9b7ab54"
+        },
+        {
+          "case": "14",
+          "docid": "15dadc07650c9f307f1dba8cde09f15b9b61c400e645cc44ac35bff907b10d98",
+          "category": "exact",
+          "score": 1.0,
+          "standard": 1.0,
+          "source_sha256": "1527fa8a53d4daf0d4c545da9b858313e0a4c8f62aa89b65d05c9972df68de5a"
+        },
+        {
+          "case": "15",
+          "docid": "fcc2028fd3a0a9b21b0a33a28a449402220526b06b54680d26081e5119e2abfc",
+          "category": "novel",
+          "score": 0.0,
+          "standard": 0.0,
+          "source_sha256": "5faa33d655184419a965177bb5f11335c25e7040a00b8664318bb324fb88c2f5"
+        }
+      ],
+      "exact": {
+        "n": 16,
+        "documents": 16,
+        "score": 31.25,
+        "lo": 12.5,
+        "hi": 56.25
+      },
+      "standard": {
+        "n": 16,
+        "documents": 16,
+        "score": 31.25,
+        "lo": 12.5,
+        "hi": 56.25
+      }
+    }
+  }
+}
