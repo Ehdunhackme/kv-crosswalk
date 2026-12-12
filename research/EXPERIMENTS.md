@@ -97,6 +97,16 @@ Repeat both directions with `--run joint-copy-768` to measure the same intervent
 
 The 129-token cutoff covers 83 of 312 natural development questions with Qwen as receiver and 81 with Ministral. None of the 224 synthetic development questions fall below this cutoff. Separate fully recomputed and partially transferred examples when interpreting a gain.
 
+## Follow-up on matching one identifier to another
+
+The forward joint fit completed 768 updates. Summing the per-update timers gives 2,255 seconds, or 37.6 minutes on one H100. This excludes calibration, model loading, validation, checkpointing, restarts and evaluation. The lowest mixed development KL was 0.1491 at update 704, compared with 0.4243 before the updates and 0.1548 at the end.
+
+At the 512-token generation allowance, the selected forward map recovered 13/16 single UUIDs at each of 4k and 16k. Multi-key UUID retrieval fell from 13/16 to 5/16. The number of distinct UUIDs in the latter documents increased from 100 to 424, so length and interference vary together. Among the 11 failed 16k multi-key answers, four contained no complete UUID after removing the query key, two contained a different ID from the document and five contained a complete ID absent from the document. These counts describe outputs and cannot identify which attention heads caused the errors.
+
+The `binding-192` experiment starts from each direction's selected joint map. Each update uses two generated UUID-to-UUID records with independently sampled identifiers, one natural question and one natural continuation. Document lengths target 1,024 to 8,192 receiver tokens. Two layouts and three question wordings vary across examples. Queries sample all thirds of the document. The low-rank update uses rank 16 with a peak learning rate of 0.000007. Both base models stay frozen.
+
+Run `python -m research.binding_study --direction forward` and repeat with `reverse` in the project environment. The driver waits for the parent controls and measures paired differences from the parent on all 224 synthetic and 312 natural development questions. Its checkpoint selection uses a separate loss set. These results are exploratory because development errors motivated the intervention. The two-method public study stays fixed regardless of this outcome.
+
 ## Final evaluation conditions
 
 Before fitting finished, we checked the complete retrieval manifest for answer placement. Of 3,072 retrieval questions, 782 have a single answer in the first third of the document, 796 in the middle and 726 in the final third. The other 768 require multiple answers. All requested answer markers occurred exactly once per corresponding document. The split uses UTF-8 byte position and keeps every case.
