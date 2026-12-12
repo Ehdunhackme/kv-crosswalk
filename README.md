@@ -4,6 +4,16 @@ Can one model read a document and another answer questions about it without rere
 
 [Study and results](research/README.md) · [How cache transfer works](research/METHOD.md) · [35 papers and reviewer feedback](research/LITERATURE.md) · [Reproduce the experiments](REPRODUCE.md#expanded-bidirectional-study)
 
+## A comparison with the published approach
+
+With the same native boundary repair, the joint adapter retrieved **45/64 identifiers forward and 29/64 in reverse**. Our independent adaptation of [OneTriangle's published approach](https://onetriangle.ai/blog/cache-transfer) retrieved 0/64 and 1/64. These are private development questions. The code, model pairs and training data differ from OneTriangle's service.
+
+![Both recipes on 536 private questions in each direction. Joint mapping helps identifier retrieval but loses on some word counting tasks.](figures/research-v2/paired-repair.png)
+
+Both methods used the receiver for the first document token and up to 128 final tokens. The joint recipe also changed the training mix, rank and update schedule. It tied the reference on long multiple choice, lost on several word-count tasks and took longer on the 16k timing probe. [Paired estimates and costs](research/EXPERIMENTS.md#results-with-repair) · [Vector figure](figures/research-v2/paired-repair.pdf) · [Data](figures/research-v2/paired-repair.json)
+
+Points show mean task scores. Lines show 95% bootstrap intervals from 3,000 article or document resamples. Each direction includes 256 short questions, 56 long multiple-choice questions and 16 examples per synthetic task and length. All 2,144 outputs count.
+
 ## Which tasks work after transfer?
 
 ![Both transfer directions on all 224 private questions at 4k and 16k compared with both native models](figures/research-v2/joint-copy-768-private-forward-reverse.png)

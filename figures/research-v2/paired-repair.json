@@ -1,0 +1,2226 @@
+{
+  "forward": {
+    "tasks": {
+      "squad-development": {
+        "gap": {
+          "n": 256,
+          "documents": 41,
+          "score": 2.6335192668362826,
+          "lo": 0.3771299438798649,
+          "hi": 5.003650857426043
+        },
+        "partial_gap": {
+          "n": 173,
+          "documents": 41,
+          "score": 3.8969996087288328,
+          "lo": 0.7157969752513494,
+          "hi": 7.235895520342944
+        },
+        "fully_native": 83,
+        "joint": {
+          "overall": {
+            "n": 256,
+            "documents": 41,
+            "score": 76.9535255928201,
+            "lo": 71.90513267451286,
+            "hi": 82.02985813550066
+          },
+          "partial": {
+            "n": 173,
+            "documents": 41,
+            "score": 76.0650192756147,
+            "lo": 69.97614884459811,
+            "hi": 81.96911502416393
+          },
+          "exact": null,
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 256,
+            "documents": 41,
+            "score": 74.32000632598384,
+            "lo": 68.88802581823572,
+            "hi": 79.91330785096974
+          },
+          "partial": {
+            "n": 173,
+            "documents": 41,
+            "score": 72.16801966688587,
+            "lo": 65.67136662137601,
+            "hi": 78.82837190995185
+          },
+          "exact": null,
+          "limited": 0
+        }
+      },
+      "quality": {
+        "gap": {
+          "n": 56,
+          "documents": 14,
+          "score": 0.0,
+          "lo": -10.714285714285714,
+          "hi": 8.928571428571429
+        },
+        "partial_gap": {
+          "n": 56,
+          "documents": 14,
+          "score": 0.0,
+          "lo": -10.714285714285714,
+          "hi": 8.928571428571429
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 56,
+            "documents": 14,
+            "score": 71.42857142857143,
+            "lo": 60.71428571428571,
+            "hi": 82.14285714285714
+          },
+          "partial": {
+            "n": 56,
+            "documents": 14,
+            "score": 71.42857142857143,
+            "lo": 60.71428571428571,
+            "hi": 82.14285714285714
+          },
+          "exact": null,
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 56,
+            "documents": 14,
+            "score": 71.42857142857143,
+            "lo": 60.71428571428571,
+            "hi": 82.14285714285714
+          },
+          "partial": {
+            "n": 56,
+            "documents": 14,
+            "score": 71.42857142857143,
+            "lo": 60.71428571428571,
+            "hi": 82.14285714285714
+          },
+          "exact": null,
+          "limited": 0
+        }
+      },
+      "ruler_niah_single_3_4096": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 81.25,
+          "lo": 62.5,
+          "hi": 100.0
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 81.25,
+          "lo": 62.5,
+          "hi": 100.0
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 1
+        }
+      },
+      "ruler_niah_single_3_16384": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 81.25,
+          "lo": 62.5,
+          "hi": 100.0
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 81.25,
+          "lo": 62.5,
+          "hi": 100.0
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 0
+        }
+      },
+      "ruler_niah_multikey_3_4096": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 81.25,
+          "lo": 62.5,
+          "hi": 100.0
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 81.25,
+          "lo": 62.5,
+          "hi": 100.0
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 0
+        }
+      },
+      "ruler_niah_multikey_3_16384": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 37.5,
+          "lo": 12.5,
+          "hi": 62.5
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 37.5,
+          "lo": 12.5,
+          "hi": 62.5
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 37.5,
+            "lo": 12.5,
+            "hi": 62.5
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 37.5,
+            "lo": 12.5,
+            "hi": 62.5
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 37.5,
+            "lo": 12.5,
+            "hi": 62.5
+          },
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 0
+        }
+      },
+      "ruler_niah_multivalue_4096": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 90.625,
+          "lo": 82.8125,
+          "hi": 96.875
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 90.625,
+          "lo": 82.8125,
+          "hi": 96.875
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 90.625,
+            "lo": 82.8125,
+            "hi": 96.875
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 90.625,
+            "lo": 82.8125,
+            "hi": 96.875
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 68.75,
+            "lo": 43.75,
+            "hi": 87.5
+          },
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 4
+        }
+      },
+      "ruler_niah_multivalue_16384": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 84.375,
+          "lo": 76.5625,
+          "hi": 92.1875
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 84.375,
+          "lo": 76.5625,
+          "hi": 92.1875
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 85.9375,
+            "lo": 78.125,
+            "hi": 92.1875
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 85.9375,
+            "lo": 78.125,
+            "hi": 92.1875
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 50.0,
+            "lo": 25.0,
+            "hi": 75.0
+          },
+          "limited": 1
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 1.5625,
+            "lo": 0.0,
+            "hi": 4.6875
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 1.5625,
+            "lo": 0.0,
+            "hi": 4.6875
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 1
+        }
+      },
+      "ruler_niah_multiquery_4096": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 98.4375,
+          "lo": 95.3125,
+          "hi": 100.0
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 98.4375,
+          "lo": 95.3125,
+          "hi": 100.0
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 100.0,
+            "lo": 100.0,
+            "hi": 100.0
+          },
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 1.5625,
+            "lo": 0.0,
+            "hi": 4.6875
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 1.5625,
+            "lo": 0.0,
+            "hi": 4.6875
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 4
+        }
+      },
+      "ruler_niah_multiquery_16384": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 95.3125,
+          "lo": 90.625,
+          "hi": 100.0
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 95.3125,
+          "lo": 90.625,
+          "hi": 100.0
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 95.3125,
+            "lo": 90.625,
+            "hi": 100.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 95.3125,
+            "lo": 90.625,
+            "hi": 100.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "limited": 2
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 4
+        }
+      },
+      "ruler_vt_4096": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 12.5,
+          "lo": 7.500000000000001,
+          "hi": 17.5
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 12.5,
+          "lo": 7.500000000000001,
+          "hi": 17.5
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 17.5,
+            "lo": 11.25,
+            "hi": 25.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 17.5,
+            "lo": 11.25,
+            "hi": 25.0
+          },
+          "exact": null,
+          "limited": 2
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 5.0,
+            "lo": 0.0,
+            "hi": 12.5
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 5.0,
+            "lo": 0.0,
+            "hi": 12.5
+          },
+          "exact": null,
+          "limited": 0
+        }
+      },
+      "ruler_vt_16384": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 8.75,
+          "lo": 1.3877787807814457e-15,
+          "hi": 15.000000000000002
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 8.75,
+          "lo": 1.3877787807814457e-15,
+          "hi": 15.000000000000002
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 16.250000000000004,
+            "lo": 12.5,
+            "hi": 20.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 16.250000000000004,
+            "lo": 12.5,
+            "hi": 20.0
+          },
+          "exact": null,
+          "limited": 9
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 7.5,
+            "lo": 1.25,
+            "hi": 16.25
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 7.5,
+            "lo": 1.25,
+            "hi": 16.25
+          },
+          "exact": null,
+          "limited": 0
+        }
+      },
+      "ruler_cwe_4096": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -1.874999999999999,
+          "lo": -21.250000000000004,
+          "hi": 17.5
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -1.874999999999999,
+          "lo": -21.250000000000004,
+          "hi": 17.5
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 72.50000000000001,
+            "lo": 55.62499999999999,
+            "hi": 86.25
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 72.50000000000001,
+            "lo": 55.62499999999999,
+            "hi": 86.25
+          },
+          "exact": null,
+          "limited": 13
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 74.37499999999999,
+            "lo": 61.875,
+            "hi": 84.375
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 74.37499999999999,
+            "lo": 61.875,
+            "hi": 84.375
+          },
+          "exact": null,
+          "limited": 11
+        }
+      },
+      "ruler_cwe_16384": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -15.625,
+          "lo": -28.125,
+          "hi": -2.500000000000002
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -15.625,
+          "lo": -28.125,
+          "hi": -2.500000000000002
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 18.125000000000004,
+            "lo": 7.500000000000001,
+            "hi": 30.000000000000004
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 18.125000000000004,
+            "lo": 7.500000000000001,
+            "hi": 30.000000000000004
+          },
+          "exact": null,
+          "limited": 7
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 33.75,
+            "lo": 23.75,
+            "hi": 43.75
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 33.75,
+            "lo": 23.75,
+            "hi": 43.75
+          },
+          "exact": null,
+          "limited": 8
+        }
+      },
+      "ruler_fwe_4096": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 12.500000000000004,
+          "lo": 4.166666666666667,
+          "hi": 22.916666666666668
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 12.500000000000004,
+          "lo": 4.166666666666667,
+          "hi": 22.916666666666668
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 91.66666666666666,
+            "lo": 85.41666666666666,
+            "hi": 97.91666666666666
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 91.66666666666666,
+            "lo": 85.41666666666666,
+            "hi": 97.91666666666666
+          },
+          "exact": null,
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 79.16666666666666,
+            "lo": 68.75,
+            "hi": 87.5
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 79.16666666666666,
+            "lo": 68.75,
+            "hi": 87.5
+          },
+          "exact": null,
+          "limited": 0
+        }
+      },
+      "ruler_fwe_16384": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 20.833333333333336,
+          "lo": 8.333333333333334,
+          "hi": 33.333333333333336
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 20.833333333333336,
+          "lo": 8.333333333333334,
+          "hi": 33.333333333333336
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 77.08333333333333,
+            "lo": 64.58333333333333,
+            "hi": 87.5
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 77.08333333333333,
+            "lo": 64.58333333333333,
+            "hi": 87.5
+          },
+          "exact": null,
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 56.25,
+            "lo": 45.83333333333333,
+            "hi": 66.66666666666666
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 56.25,
+            "lo": 45.83333333333333,
+            "hi": 66.66666666666666
+          },
+          "exact": null,
+          "limited": 0
+        }
+      }
+    },
+    "timing": {
+      "joint": {
+        "quality": {
+          "n": 8,
+          "median_plain_ms": 375.77983998926356,
+          "median_repaired_ms": 457.0081269775983,
+          "median_added_ms": 81.22828698833473,
+          "median_repaired_handoff_ms": 225.40755453519523
+        },
+        "ruler_niah_single_3_16384": {
+          "n": 8,
+          "median_plain_ms": 968.1050204962958,
+          "median_repaired_ms": 1096.0022820218,
+          "median_added_ms": 122.57247901288792,
+          "median_repaired_handoff_ms": 451.6117009916343
+        },
+        "ruler_niah_single_3_4096": {
+          "n": 8,
+          "median_plain_ms": 241.97107553482056,
+          "median_repaired_ms": 305.58102900977246,
+          "median_added_ms": 65.73267350904644,
+          "median_repaired_handoff_ms": 164.9326935003046
+        },
+        "squad-development": {
+          "n": 8,
+          "median_plain_ms": 71.28426450071856,
+          "median_repaired_ms": 121.87978401198052,
+          "median_added_ms": 49.12571349996142,
+          "median_repaired_handoff_ms": 101.4340975380037
+        }
+      },
+      "separate": {
+        "quality": {
+          "n": 8,
+          "median_plain_ms": 352.0799274847377,
+          "median_repaired_ms": 430.88764348067343,
+          "median_added_ms": 76.57310599461198,
+          "median_repaired_handoff_ms": 201.50168100371957
+        },
+        "ruler_niah_single_3_16384": {
+          "n": 8,
+          "median_plain_ms": 912.6326499972492,
+          "median_repaired_ms": 1037.4949334654957,
+          "median_added_ms": 127.89800795144401,
+          "median_repaired_handoff_ms": 393.0387969594449
+        },
+        "ruler_niah_single_3_4096": {
+          "n": 8,
+          "median_plain_ms": 226.54280447750352,
+          "median_repaired_ms": 292.8726380050648,
+          "median_added_ms": 65.23550700512715,
+          "median_repaired_handoff_ms": 151.45281451987103
+        },
+        "squad-development": {
+          "n": 8,
+          "median_plain_ms": 70.53615845507011,
+          "median_repaired_ms": 120.40520098526031,
+          "median_added_ms": 48.82357403403148,
+          "median_repaired_handoff_ms": 98.93167149857618
+        }
+      }
+    },
+    "configs": {
+      "joint": {
+        "arguments": {
+          "direction": "forward",
+          "run": "joint-copy-768",
+          "backend": "segments"
+        },
+        "native_protocol": {
+          "functions_sha256": "bff1fdcf796008f919b8c78a28c150644d8bf1dbb38bd850dabd1964a34e4672",
+          "prompts_sha256": "846e8f32edb102a45495ca169ad3cb6fd3fc8b6940c6f6ff5cc74d9c46838c1f",
+          "decoder_sha256": "b1277356420efc6daca684d7d0678e200800ab59e033d7fbf2e5ac1faf73ed59",
+          "torch": "2.11.0+cu130",
+          "transformers": "5.23.0",
+          "models": {
+            "ministral3-8b": {
+              "repository": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+              "revision": "f6fae9795746f63c9be8344932f01275f3c63734"
+            },
+            "qwen3-14b": {
+              "repository": "Qwen/Qwen3-14B",
+              "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+            }
+          },
+          "matmul_precision": "high",
+          "attention": "sdpa",
+          "dtype": "bfloat16",
+          "prefill_chunk": 1024,
+          "greedy": true
+        },
+        "adapter_sha256": "79d0d833e4ced45ff942ed04ecf56e9b7a08b180d00cd6c020464a54f25d5fc0",
+        "inputs": {
+          ".cache/research-v2/natural-development.jsonl": "08cf973108d16f3d93848e58c180c406704f56dc9ff9015fbf54754984a81ed0",
+          ".cache/research-v2/synthetic-dev-chat512/manifest.jsonl": "5a7e5271c8ce946599f1f2a6f34c8a44f6457caa8cf3b4b328965ffb6e9ed58a"
+        },
+        "code_sha256": {
+          "research/repair_reference.py": "d8d6c9becc295935a6e6596a857f7eac7d78c9693db50182e51c57a4eee4e95b",
+          "research/runtime.py": "02215400092cc813a01578bf8189d19846facf17124ed3eb845304d4917782d8",
+          "research/token_features.py": "f97b95dcdc726053327837fa62f0a92738161a7ae78f2276104964fd8a3dd57a",
+          "research/execution.py": "bfae2aa6b3a19111d004ba9bb370dce3bf3bece35605ed738dc4c3718b693db6",
+          "research/fast_runtime.py": "d4241279f0e7be44e17ebd67f4efbb724cbe5a0870fa256967a2d215b09fc781",
+          "research/segment_runtime.py": "a1d980ad2b48ef20f45ddd17fc503da69f07acb1e78e72bb87ed72fa1034863a",
+          "research/inference.py": "fc37171259a061d7d0acdca1134211bc11c31107b727648c5ce435fda16a82c8",
+          "research/timing.py": "c9b6d3680f6e59ae19ad37c1cdc58dedf63648a769eec04f03b2008176862df1",
+          "research/metrics.py": "d45499a84286071e6615ef38948f41bd05ca1825d65b7df3b52bc24087cd52c4",
+          "research/report.py": "809354d2b5047a5933c81339bb71a1184cd7d4a85f4b864ea7a822f759ef4839"
+        },
+        "source_chunk": 0,
+        "sink": 1,
+        "tail": 128,
+        "boundary": "First document token computed natively. Last 128 nonoverlapping tokens recomputed by receiver against the earlier prefix. Full path includes source and repair costs. Receiver requires document tokens. Short documents can be entirely native. No serving overlap or network."
+      },
+      "separate": {
+        "arguments": {
+          "direction": "forward",
+          "run": "described-reference-01",
+          "backend": "segments"
+        },
+        "native_protocol": {
+          "functions_sha256": "bff1fdcf796008f919b8c78a28c150644d8bf1dbb38bd850dabd1964a34e4672",
+          "prompts_sha256": "846e8f32edb102a45495ca169ad3cb6fd3fc8b6940c6f6ff5cc74d9c46838c1f",
+          "decoder_sha256": "b1277356420efc6daca684d7d0678e200800ab59e033d7fbf2e5ac1faf73ed59",
+          "torch": "2.11.0+cu130",
+          "transformers": "5.23.0",
+          "models": {
+            "ministral3-8b": {
+              "repository": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+              "revision": "f6fae9795746f63c9be8344932f01275f3c63734"
+            },
+            "qwen3-14b": {
+              "repository": "Qwen/Qwen3-14B",
+              "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+            }
+          },
+          "matmul_precision": "high",
+          "attention": "sdpa",
+          "dtype": "bfloat16",
+          "prefill_chunk": 1024,
+          "greedy": true
+        },
+        "adapter_sha256": "0a19303b0e470122814be9098c4aebf53e2e67339f3f6defdbb4c8792592a91d",
+        "inputs": {
+          ".cache/research-v2/natural-development.jsonl": "08cf973108d16f3d93848e58c180c406704f56dc9ff9015fbf54754984a81ed0",
+          ".cache/research-v2/synthetic-dev-chat512/manifest.jsonl": "5a7e5271c8ce946599f1f2a6f34c8a44f6457caa8cf3b4b328965ffb6e9ed58a"
+        },
+        "code_sha256": {
+          "research/repair_reference.py": "d8d6c9becc295935a6e6596a857f7eac7d78c9693db50182e51c57a4eee4e95b",
+          "research/runtime.py": "02215400092cc813a01578bf8189d19846facf17124ed3eb845304d4917782d8",
+          "research/token_features.py": "f97b95dcdc726053327837fa62f0a92738161a7ae78f2276104964fd8a3dd57a",
+          "research/execution.py": "bfae2aa6b3a19111d004ba9bb370dce3bf3bece35605ed738dc4c3718b693db6",
+          "research/fast_runtime.py": "d4241279f0e7be44e17ebd67f4efbb724cbe5a0870fa256967a2d215b09fc781",
+          "research/segment_runtime.py": "a1d980ad2b48ef20f45ddd17fc503da69f07acb1e78e72bb87ed72fa1034863a",
+          "research/inference.py": "fc37171259a061d7d0acdca1134211bc11c31107b727648c5ce435fda16a82c8",
+          "research/timing.py": "c9b6d3680f6e59ae19ad37c1cdc58dedf63648a769eec04f03b2008176862df1",
+          "research/metrics.py": "d45499a84286071e6615ef38948f41bd05ca1825d65b7df3b52bc24087cd52c4",
+          "research/report.py": "809354d2b5047a5933c81339bb71a1184cd7d4a85f4b864ea7a822f759ef4839"
+        },
+        "source_chunk": 0,
+        "sink": 1,
+        "tail": 128,
+        "boundary": "First document token computed natively. Last 128 nonoverlapping tokens recomputed by receiver against the earlier prefix. Full path includes source and repair costs. Receiver requires document tokens. Short documents can be entirely native. No serving overlap or network."
+      }
+    }
+  },
+  "reverse": {
+    "tasks": {
+      "squad-development": {
+        "gap": {
+          "n": 256,
+          "documents": 41,
+          "score": 4.341699158611865,
+          "lo": 2.074062272453875,
+          "hi": 6.960809035035384
+        },
+        "partial_gap": {
+          "n": 175,
+          "documents": 41,
+          "score": 6.351285626312214,
+          "lo": 3.133924853150755,
+          "hi": 9.766380790932253
+        },
+        "fully_native": 81,
+        "joint": {
+          "overall": {
+            "n": 256,
+            "documents": 41,
+            "score": 65.19215435989409,
+            "lo": 59.09996006323228,
+            "hi": 71.31071166942566
+          },
+          "partial": {
+            "n": 175,
+            "documents": 41,
+            "score": 63.925033636407214,
+            "lo": 57.85048119100463,
+            "hi": 69.90946832719655
+          },
+          "exact": null,
+          "limited": 4
+        },
+        "separate": {
+          "overall": {
+            "n": 256,
+            "documents": 41,
+            "score": 60.85045520128224,
+            "lo": 54.62945946767187,
+            "hi": 67.26119474242982
+          },
+          "partial": {
+            "n": 175,
+            "documents": 41,
+            "score": 57.573748010095,
+            "lo": 51.336456670178684,
+            "hi": 63.84966715292344
+          },
+          "exact": null,
+          "limited": 4
+        }
+      },
+      "quality": {
+        "gap": {
+          "n": 56,
+          "documents": 14,
+          "score": 0.0,
+          "lo": -7.142857142857142,
+          "hi": 7.142857142857142
+        },
+        "partial_gap": {
+          "n": 56,
+          "documents": 14,
+          "score": 0.0,
+          "lo": -7.142857142857142,
+          "hi": 7.142857142857142
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 56,
+            "documents": 14,
+            "score": 58.92857142857143,
+            "lo": 50.0,
+            "hi": 66.07142857142857
+          },
+          "partial": {
+            "n": 56,
+            "documents": 14,
+            "score": 58.92857142857143,
+            "lo": 50.0,
+            "hi": 66.07142857142857
+          },
+          "exact": null,
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 56,
+            "documents": 14,
+            "score": 58.92857142857143,
+            "lo": 48.214285714285715,
+            "hi": 69.64285714285714
+          },
+          "partial": {
+            "n": 56,
+            "documents": 14,
+            "score": 58.92857142857143,
+            "lo": 48.214285714285715,
+            "hi": 69.64285714285714
+          },
+          "exact": null,
+          "limited": 0
+        }
+      },
+      "ruler_niah_single_3_4096": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 81.25,
+          "lo": 62.5,
+          "hi": 100.0
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 81.25,
+          "lo": 62.5,
+          "hi": 100.0
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 0
+        }
+      },
+      "ruler_niah_single_3_16384": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 81.25,
+          "lo": 62.5,
+          "hi": 100.0
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 81.25,
+          "lo": 62.5,
+          "hi": 100.0
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 81.25,
+            "lo": 62.5,
+            "hi": 100.0
+          },
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 0
+        }
+      },
+      "ruler_niah_multikey_3_4096": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 12.5,
+          "lo": 0.0,
+          "hi": 31.25
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 12.5,
+          "lo": 0.0,
+          "hi": 31.25
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 18.75,
+            "lo": 0.0,
+            "hi": 37.5
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 18.75,
+            "lo": 0.0,
+            "hi": 37.5
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 18.75,
+            "lo": 0.0,
+            "hi": 37.5
+          },
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 6.25,
+            "lo": 0.0,
+            "hi": 18.75
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 6.25,
+            "lo": 0.0,
+            "hi": 18.75
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 6.25,
+            "lo": 0.0,
+            "hi": 18.75
+          },
+          "limited": 0
+        }
+      },
+      "ruler_niah_multikey_3_16384": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 3
+        }
+      },
+      "ruler_niah_multivalue_4096": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 78.125,
+          "lo": 64.0625,
+          "hi": 90.625
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 78.125,
+          "lo": 64.0625,
+          "hi": 90.625
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 78.125,
+            "lo": 64.0625,
+            "hi": 90.625
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 78.125,
+            "lo": 64.0625,
+            "hi": 90.625
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 43.75,
+            "lo": 18.75,
+            "hi": 68.75
+          },
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 15
+        }
+      },
+      "ruler_niah_multivalue_16384": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 64.0625,
+          "lo": 48.4375,
+          "hi": 78.125
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 64.0625,
+          "lo": 48.4375,
+          "hi": 78.125
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 65.625,
+            "lo": 50.0,
+            "hi": 79.6875
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 65.625,
+            "lo": 50.0,
+            "hi": 79.6875
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 12.5,
+            "lo": 0.0,
+            "hi": 31.25
+          },
+          "limited": 4
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 1.5625,
+            "lo": 0.0,
+            "hi": 4.6875
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 1.5625,
+            "lo": 0.0,
+            "hi": 4.6875
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 16
+        }
+      },
+      "ruler_niah_multiquery_4096": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 82.8125,
+          "lo": 73.4375,
+          "hi": 90.625
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 82.8125,
+          "lo": 73.4375,
+          "hi": 90.625
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 84.375,
+            "lo": 75.0,
+            "hi": 92.1875
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 84.375,
+            "lo": 75.0,
+            "hi": 92.1875
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 50.0,
+            "lo": 25.0,
+            "hi": 75.0
+          },
+          "limited": 2
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 1.5625,
+            "lo": 0.0,
+            "hi": 4.6875
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 1.5625,
+            "lo": 0.0,
+            "hi": 4.6875
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 15
+        }
+      },
+      "ruler_niah_multiquery_16384": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 62.5,
+          "lo": 50.0,
+          "hi": 73.4375
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 62.5,
+          "lo": 50.0,
+          "hi": 73.4375
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 62.5,
+            "lo": 50.0,
+            "hi": 73.4375
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 62.5,
+            "lo": 50.0,
+            "hi": 73.4375
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 6.25,
+            "lo": 0.0,
+            "hi": 18.75
+          },
+          "limited": 4
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "exact": {
+            "n": 16,
+            "documents": 16,
+            "score": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "limited": 16
+        }
+      },
+      "ruler_vt_4096": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 12.5,
+          "lo": 2.5,
+          "hi": 23.75
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 12.5,
+          "lo": 2.5,
+          "hi": 23.75
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 13.750000000000002,
+            "lo": 5.0,
+            "hi": 25.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 13.750000000000002,
+            "lo": 5.0,
+            "hi": 25.0
+          },
+          "exact": null,
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 1.25,
+            "lo": 0.0,
+            "hi": 3.7500000000000004
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 1.25,
+            "lo": 0.0,
+            "hi": 3.7500000000000004
+          },
+          "exact": null,
+          "limited": 3
+        }
+      },
+      "ruler_vt_16384": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 20.0,
+          "lo": 10.0,
+          "hi": 32.5
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": 20.0,
+          "lo": 10.0,
+          "hi": 32.5
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 21.25,
+            "lo": 11.25,
+            "hi": 33.75
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 21.25,
+            "lo": 11.25,
+            "hi": 33.75
+          },
+          "exact": null,
+          "limited": 1
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 1.25,
+            "lo": 0.0,
+            "hi": 3.7500000000000004
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 1.25,
+            "lo": 0.0,
+            "hi": 3.7500000000000004
+          },
+          "exact": null,
+          "limited": 1
+        }
+      },
+      "ruler_cwe_4096": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -34.375,
+          "lo": -50.625,
+          "hi": -19.375000000000004
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -34.375,
+          "lo": -50.625,
+          "hi": -19.375000000000004
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 44.99999999999999,
+            "lo": 29.375,
+            "hi": 59.999999999999986
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 44.99999999999999,
+            "lo": 29.375,
+            "hi": 59.999999999999986
+          },
+          "exact": null,
+          "limited": 10
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 79.375,
+            "lo": 71.875,
+            "hi": 85.625
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 79.375,
+            "lo": 71.875,
+            "hi": 85.625
+          },
+          "exact": null,
+          "limited": 15
+        }
+      },
+      "ruler_cwe_16384": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -6.874999999999999,
+          "lo": -18.125000000000004,
+          "hi": 5.625
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -6.874999999999999,
+          "lo": -18.125000000000004,
+          "hi": 5.625
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 11.249999999999998,
+            "lo": 3.1093750000000053,
+            "hi": 21.250000000000004
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 11.249999999999998,
+            "lo": 3.1093750000000053,
+            "hi": 21.250000000000004
+          },
+          "exact": null,
+          "limited": 13
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 18.125000000000004,
+            "lo": 11.875,
+            "hi": 25.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 18.125000000000004,
+            "lo": 11.875,
+            "hi": 25.0
+          },
+          "exact": null,
+          "limited": 13
+        }
+      },
+      "ruler_fwe_4096": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -4.166666666666667,
+          "lo": -12.5,
+          "hi": 4.166666666666667
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -4.166666666666667,
+          "lo": -12.5,
+          "hi": 4.166666666666667
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 91.66666666666666,
+            "lo": 83.33333333333333,
+            "hi": 97.91666666666666
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 91.66666666666666,
+            "lo": 83.33333333333333,
+            "hi": 97.91666666666666
+          },
+          "exact": null,
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 95.83333333333333,
+            "lo": 89.58333333333333,
+            "hi": 100.0
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 95.83333333333333,
+            "lo": 89.58333333333333,
+            "hi": 100.0
+          },
+          "exact": null,
+          "limited": 0
+        }
+      },
+      "ruler_fwe_16384": {
+        "gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -3.469446951953614e-16,
+          "lo": -8.333333333333334,
+          "hi": 8.333333333333334
+        },
+        "partial_gap": {
+          "n": 16,
+          "documents": 16,
+          "score": -3.469446951953614e-16,
+          "lo": -8.333333333333334,
+          "hi": 8.333333333333334
+        },
+        "fully_native": 0,
+        "joint": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 79.16666666666666,
+            "lo": 70.83333333333333,
+            "hi": 87.5
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 79.16666666666666,
+            "lo": 70.83333333333333,
+            "hi": 87.5
+          },
+          "exact": null,
+          "limited": 0
+        },
+        "separate": {
+          "overall": {
+            "n": 16,
+            "documents": 16,
+            "score": 79.16666666666666,
+            "lo": 68.75,
+            "hi": 87.5
+          },
+          "partial": {
+            "n": 16,
+            "documents": 16,
+            "score": 79.16666666666666,
+            "lo": 68.75,
+            "hi": 87.5
+          },
+          "exact": null,
+          "limited": 0
+        }
+      }
+    },
+    "timing": {
+      "joint": {
+        "quality": {
+          "n": 8,
+          "median_plain_ms": 504.0538364846725,
+          "median_repaired_ms": 559.6554475196172,
+          "median_added_ms": 55.22992950864136,
+          "median_repaired_handoff_ms": 175.94821797683835
+        },
+        "ruler_niah_single_3_16384": {
+          "n": 8,
+          "median_plain_ms": 1349.877247470431,
+          "median_repaired_ms": 1444.1157499677502,
+          "median_added_ms": 94.70441451412626,
+          "median_repaired_handoff_ms": 375.80983148654923
+        },
+        "ruler_niah_single_3_4096": {
+          "n": 8,
+          "median_plain_ms": 308.5098009905778,
+          "median_repaired_ms": 356.75057300250046,
+          "median_added_ms": 48.3466069563292,
+          "median_repaired_handoff_ms": 125.88262947974727
+        },
+        "squad-development": {
+          "n": 8,
+          "median_plain_ms": 60.90378598310053,
+          "median_repaired_ms": 99.95112751494162,
+          "median_added_ms": 39.40884754410945,
+          "median_repaired_handoff_ms": 74.4368075102102
+        }
+      },
+      "separate": {
+        "quality": {
+          "n": 8,
+          "median_plain_ms": 484.0510034991894,
+          "median_repaired_ms": 540.0513260101434,
+          "median_added_ms": 53.96269547054544,
+          "median_repaired_handoff_ms": 153.45282049383968
+        },
+        "ruler_niah_single_3_16384": {
+          "n": 8,
+          "median_plain_ms": 1295.3423429862596,
+          "median_repaired_ms": 1403.4257199964486,
+          "median_added_ms": 106.74065299099311,
+          "median_repaired_handoff_ms": 321.9186920032371
+        },
+        "ruler_niah_single_3_4096": {
+          "n": 8,
+          "median_plain_ms": 295.83733750041574,
+          "median_repaired_ms": 345.91034302138723,
+          "median_added_ms": 50.55511853424832,
+          "median_repaired_handoff_ms": 114.05696152360179
+        },
+        "squad-development": {
+          "n": 8,
+          "median_plain_ms": 61.25502000213601,
+          "median_repaired_ms": 99.23201749916188,
+          "median_added_ms": 38.98371598916128,
+          "median_repaired_handoff_ms": 72.4715945252683
+        }
+      }
+    },
+    "configs": {
+      "joint": {
+        "arguments": {
+          "direction": "reverse",
+          "run": "joint-copy-768",
+          "backend": "segments"
+        },
+        "native_protocol": {
+          "functions_sha256": "bff1fdcf796008f919b8c78a28c150644d8bf1dbb38bd850dabd1964a34e4672",
+          "prompts_sha256": "846e8f32edb102a45495ca169ad3cb6fd3fc8b6940c6f6ff5cc74d9c46838c1f",
+          "decoder_sha256": "b1277356420efc6daca684d7d0678e200800ab59e033d7fbf2e5ac1faf73ed59",
+          "torch": "2.11.0+cu130",
+          "transformers": "5.23.0",
+          "models": {
+            "ministral3-8b": {
+              "repository": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+              "revision": "f6fae9795746f63c9be8344932f01275f3c63734"
+            },
+            "qwen3-14b": {
+              "repository": "Qwen/Qwen3-14B",
+              "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+            }
+          },
+          "matmul_precision": "high",
+          "attention": "sdpa",
+          "dtype": "bfloat16",
+          "prefill_chunk": 1024,
+          "greedy": true
+        },
+        "adapter_sha256": "05013e3070e3a7ed526e484615aefc5c3788602a33468f0921c6862dc7f80ec2",
+        "inputs": {
+          ".cache/research-v2/natural-development.jsonl": "08cf973108d16f3d93848e58c180c406704f56dc9ff9015fbf54754984a81ed0",
+          ".cache/research-v2/synthetic-dev-chat512/manifest.jsonl": "5a7e5271c8ce946599f1f2a6f34c8a44f6457caa8cf3b4b328965ffb6e9ed58a"
+        },
+        "code_sha256": {
+          "research/repair_reference.py": "d8d6c9becc295935a6e6596a857f7eac7d78c9693db50182e51c57a4eee4e95b",
+          "research/runtime.py": "02215400092cc813a01578bf8189d19846facf17124ed3eb845304d4917782d8",
+          "research/token_features.py": "f97b95dcdc726053327837fa62f0a92738161a7ae78f2276104964fd8a3dd57a",
+          "research/execution.py": "bfae2aa6b3a19111d004ba9bb370dce3bf3bece35605ed738dc4c3718b693db6",
+          "research/fast_runtime.py": "d4241279f0e7be44e17ebd67f4efbb724cbe5a0870fa256967a2d215b09fc781",
+          "research/segment_runtime.py": "a1d980ad2b48ef20f45ddd17fc503da69f07acb1e78e72bb87ed72fa1034863a",
+          "research/inference.py": "fc37171259a061d7d0acdca1134211bc11c31107b727648c5ce435fda16a82c8",
+          "research/timing.py": "c9b6d3680f6e59ae19ad37c1cdc58dedf63648a769eec04f03b2008176862df1",
+          "research/metrics.py": "d45499a84286071e6615ef38948f41bd05ca1825d65b7df3b52bc24087cd52c4",
+          "research/report.py": "809354d2b5047a5933c81339bb71a1184cd7d4a85f4b864ea7a822f759ef4839"
+        },
+        "source_chunk": 0,
+        "sink": 1,
+        "tail": 128,
+        "boundary": "First document token computed natively. Last 128 nonoverlapping tokens recomputed by receiver against the earlier prefix. Full path includes source and repair costs. Receiver requires document tokens. Short documents can be entirely native. No serving overlap or network."
+      },
+      "separate": {
+        "arguments": {
+          "direction": "reverse",
+          "run": "described-reference-01",
+          "backend": "segments"
+        },
+        "native_protocol": {
+          "functions_sha256": "bff1fdcf796008f919b8c78a28c150644d8bf1dbb38bd850dabd1964a34e4672",
+          "prompts_sha256": "846e8f32edb102a45495ca169ad3cb6fd3fc8b6940c6f6ff5cc74d9c46838c1f",
+          "decoder_sha256": "b1277356420efc6daca684d7d0678e200800ab59e033d7fbf2e5ac1faf73ed59",
+          "torch": "2.11.0+cu130",
+          "transformers": "5.23.0",
+          "models": {
+            "ministral3-8b": {
+              "repository": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+              "revision": "f6fae9795746f63c9be8344932f01275f3c63734"
+            },
+            "qwen3-14b": {
+              "repository": "Qwen/Qwen3-14B",
+              "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+            }
+          },
+          "matmul_precision": "high",
+          "attention": "sdpa",
+          "dtype": "bfloat16",
+          "prefill_chunk": 1024,
+          "greedy": true
+        },
+        "adapter_sha256": "90a761e161575ff699a5a4cb198d79bedfabfa238057fb51b7f5e9169c8a48cb",
+        "inputs": {
+          ".cache/research-v2/natural-development.jsonl": "08cf973108d16f3d93848e58c180c406704f56dc9ff9015fbf54754984a81ed0",
+          ".cache/research-v2/synthetic-dev-chat512/manifest.jsonl": "5a7e5271c8ce946599f1f2a6f34c8a44f6457caa8cf3b4b328965ffb6e9ed58a"
+        },
+        "code_sha256": {
+          "research/repair_reference.py": "d8d6c9becc295935a6e6596a857f7eac7d78c9693db50182e51c57a4eee4e95b",
+          "research/runtime.py": "02215400092cc813a01578bf8189d19846facf17124ed3eb845304d4917782d8",
+          "research/token_features.py": "f97b95dcdc726053327837fa62f0a92738161a7ae78f2276104964fd8a3dd57a",
+          "research/execution.py": "bfae2aa6b3a19111d004ba9bb370dce3bf3bece35605ed738dc4c3718b693db6",
+          "research/fast_runtime.py": "d4241279f0e7be44e17ebd67f4efbb724cbe5a0870fa256967a2d215b09fc781",
+          "research/segment_runtime.py": "a1d980ad2b48ef20f45ddd17fc503da69f07acb1e78e72bb87ed72fa1034863a",
+          "research/inference.py": "fc37171259a061d7d0acdca1134211bc11c31107b727648c5ce435fda16a82c8",
+          "research/timing.py": "c9b6d3680f6e59ae19ad37c1cdc58dedf63648a769eec04f03b2008176862df1",
+          "research/metrics.py": "d45499a84286071e6615ef38948f41bd05ca1825d65b7df3b52bc24087cd52c4",
+          "research/report.py": "809354d2b5047a5933c81339bb71a1184cd7d4a85f4b864ea7a822f759ef4839"
+        },
+        "source_chunk": 0,
+        "sink": 1,
+        "tail": 128,
+        "boundary": "First document token computed natively. Last 128 nonoverlapping tokens recomputed by receiver against the earlier prefix. Full path includes source and repair costs. Receiver requires document tokens. Short documents can be entirely native. No serving overlap or network."
+      }
+    }
+  }
+}

@@ -97,6 +97,21 @@ Repeat both directions with `--run joint-copy-768` to measure the same intervent
 
 The 129-token cutoff covers 83 of 312 natural development questions with Qwen as receiver and 81 with Ministral. None of the 224 synthetic development questions fall below this cutoff. Separate fully recomputed and partially transferred examples when interpreting a gain.
 
+### Results with repair
+
+All four runs finished with 536 questions each. The joint and separate recipes used the same direct pooling backend and repair budget. The table reports joint minus separate in score points. Intervals use 3,000 paired article resamples, with each question weighted equally. Both methods used one training seed.
+
+| Direction | SQuAD F1, joint / separate | Difference and 95% interval | Difference on documents over 129 tokens | QuALITY accuracy, joint / separate |
+| --- | ---: | ---: | ---: | ---: |
+| Ministral → Qwen | 77.0 / 74.3 | +2.6 [0.4, 5.0] | +3.9 [0.7, 7.2] | 71.4 / 71.4 |
+| Qwen → Ministral | 65.2 / 60.9 | +4.3 [2.1, 7.0] | +6.4 [3.1, 9.8] | 58.9 / 58.9 |
+
+Each direction has 256 SQuAD questions from 41 articles and 56 QuALITY questions from 14 stories. The longer SQuAD subset includes 173 forward and 175 reverse questions. QuALITY's paired intervals span −10.7 to 8.9 and −7.1 to 7.1 points. A tie on this sample leaves substantial uncertainty.
+
+Across four UUID conditions the strict identifier check found 45 versus 0 correct forward answers and 29 versus 1 in reverse, out of 64 per direction. Both recipes failed all 16 reverse multi-key questions at 16k. On the 4k common-word task in reverse, the joint recipe scored 45.0 against 79.4 for separate mapping. Generation limits affected 34 joint and 33 separate outputs forward, and 38 joint and 101 separate outputs in reverse. Every output was scored.
+
+Median first-token latency at 16k with repair was 1,096 ms joint versus 1,037 ms separate forward and 1,444 versus 1,403 ms in reverse. Each figure uses eight measured single-UUID requests after two warmups, including the sender, mapping, repair and receiver question. These small probes ran in separate sessions on one GPU. They exclude transport. The [complete table](../figures/research-v2/paired-repair.json) reports each task, cutoff counts, scores without fully recomputed documents, paired gaps, and the timings with and without repair. Rebuild it with `python -m research.repair_report`.
+
 ## Follow-up on matching one identifier to another
 
 The forward joint fit completed 768 updates. Summing the per-update timers gives 2,255 seconds, or 37.6 minutes on one H100. This excludes calibration, model loading, validation, checkpointing, restarts and evaluation. The lowest mixed development KL was 0.1491 at update 704, compared with 0.4243 before the updates and 0.1548 at the end.
@@ -108,6 +123,8 @@ The reverse fit selected update 768. Its mixed development KL fell from 0.6208 t
 The `binding-192` experiment starts from each direction's selected joint map. Each update uses two generated UUID-to-UUID documents with independently sampled identifiers, one natural question and one natural continuation. Document lengths target 1,024 to 8,192 receiver tokens. Two layouts and three question wordings vary across examples. Queries sample all thirds of the document. The low-rank update uses rank 16 with a peak learning rate of 0.000007. Both base models stay frozen.
 
 Run `python -m research.binding_study --direction forward` and repeat with `reverse` in the project environment. The driver waits for the parent controls and measures paired differences from the parent on all 224 synthetic and 312 natural development questions. Its checkpoint selection uses a separate loss set. These results are exploratory because development errors motivated the intervention. The two-method public study stays fixed regardless of this outcome.
+
+Both follow-up fits finished. At 4k, multi-key retrieval rose from 13/16 to 16/16 forward and 3/16 to 5/16 in reverse. At 16k it rose from 5/16 to 6/16 forward and stayed at 0/16 in reverse. Short-answer F1 fell from 76.2 to 74.7 forward, with a paired article interval of −3.0 to −0.2 points. It stayed at 64.2 in reverse. QuALITY accuracy was unchanged in both directions. The specialist fit has no clear general advantage.
 
 ## Final evaluation conditions
 

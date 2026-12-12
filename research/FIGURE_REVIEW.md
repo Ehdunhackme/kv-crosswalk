@@ -35,4 +35,6 @@ The `joint-copy-768-private-forward` PNG passed the layout check. All 14 task an
 
 The two-direction `joint-copy-768-private-forward-reverse` figure is now the README's first plot. I inspected both rows and checked that reverse-direction zeros are visible. The two axes retain the same scale and each column shows the nominal context length. All 1,344 generation records passed the audit.
 
+The `paired-repair` figure covers 2,144 development outputs with the same repair policy. I inspected both columns and all 16 rows. Scores at 0 and 100 are visible. Separate and joint markers use different shapes, colors and vertical positions. The plot shows per-method intervals. The linked table also provides paired differences.
+
 Full public-benchmark and RULER figures require separate completion audits and visual inspection when their data is ready. This record does not certify those pending outputs.
