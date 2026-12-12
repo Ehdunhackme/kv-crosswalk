@@ -7,6 +7,8 @@ export PYTHONPATH="$PWD/.cache/bench-tools:${PYTHONPATH:-}"
 command="$1"
 shift
 case "$command" in
+  soft_report) exec .venv/bin/python -u -m research.soft_report "$@" ;;
+  attention_fit|soft_answer|soft_pilot|soft_control|check_fused) exec flock .cache/experiment.lock .venv/bin/python -u -m "research.$command" "$@" ;;
   coverage) exec .venv/bin/python -u -m research.coverage "$@" ;;
   binding) exec flock .cache/experiment.lock .venv/bin/python -u -m research.binding "$@" ;;
   repair_reference) exec flock .cache/experiment.lock .venv/bin/python -u -m research.repair_reference "$@" ;;

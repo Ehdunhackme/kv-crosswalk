@@ -71,8 +71,12 @@ In a development experiment, both methods recomputed the first document token an
 
 The methods tied on QuALITY. The joint adapter lost on several word-count tasks. Training mix, rank and update schedule also differed, so the scores reflect the whole training recipe. [All tasks](research/EXPERIMENTS.md#results-with-repair) · [Paired estimates](figures/research-v2/paired-repair.json)
 
-## Research status
+## Experimental adapter
 
-The current implementation uses shared-boundary pooling, output distillation and PyTorch operations. The next experiments are learned cross-attention for token alignment and a loss that matches attention patterns. Training at 16k and a fused GPU projection kernel remain open. The [full evaluation plan](research/EXPERIMENTS.md#original-full-evaluation-plan-paused) is paused.
+We trained a [local cross-attention adapter](research/SOFT.md) on documents up to 17.8k tokens. It learns from the receiver’s attention patterns and uses a fused Triton projection. An optional repair step lets the receiver choose how much text to reread for each question.
+
+On eight new ID lookups per direction, adaptive repair and the simpler 128-token repair both scored **8/8**. Adaptive repair reread a median of 160 tokens. Without repair, the new adapter lost one forward lookup and gained none in reverse. The original adapter remains the default.
+
+[Run the pilot](research/SOFT.md#run-the-pilot) · [Per-question results](evidence/soft-v3.json) · [Full evaluation plan (paused)](research/EXPERIMENTS.md#original-full-evaluation-plan-paused)
 
 [Earlier 430-question benchmark](BENCHMARKS.md) · [MIT license](LICENSE) · [Data and model credits](DATA_LICENSE.md)

@@ -4,6 +4,8 @@ This study evaluates **Ministral 3 8B → Qwen3 14B** and **Qwen3 14B → Minist
 
 [35-paper literature review](LITERATURE.md) · [Experiment decisions](EXPERIMENTS.md) · [Method and information boundaries](METHOD.md) · [Fixed protocol](protocol.md) · [Source manifest](sources.json)
 
+For the 16k alignment experiment, see [soft attention and adaptive repair](SOFT.md). It includes the training commands, a four-way comparison and GPU timings.
+
 ## What survives transfer?
 
 ![On 224 forward development questions, the transferred receiver performs best on multi-query retrieval. Tracing variables and counting words remain difficult.](../figures/research-v2/joint-copy-768-private-forward.png)

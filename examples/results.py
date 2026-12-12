@@ -41,6 +41,28 @@ def summarize(direction):
           f"{cached:.0f} cached ({native/cached:.2f}x)")
 
 
+def summarize_soft():
+    data = read(ROOT / "evidence" / "soft-v3.json")
+    print("\nExperimental alignment pilot (separate questions)")
+    for direction, run in data["directions"].items():
+        ids = [c for c in run["cases"] if c["task"].startswith("ruler_niah_")]
+        qa = [c for c in run["cases"] if c["task"] == "hotpot"]
+        controls = run["control"]["rows"]
+        if (len(ids), len(qa), len(controls)) != (8, 6, 4):
+            raise ValueError(f"Incomplete pilot for {direction}")
+        print(direction)
+        for arm, label in (("joint", "Joint"), ("fixed", "Joint + 128"),
+                           ("soft", "Soft"), ("adaptive", "Soft + adaptive")):
+            hits = sum(c[arm]["score"] for c in ids)
+            f1 = 100 * mean(c[arm]["score"] for c in qa)
+            print(f"  {label:16} {hits:.0f}/{len(ids)} IDs   {f1:.1f} HotpotQA F1")
+        for arm in ("joint", "soft_torch", "soft_triton"):
+            ms = median(r[arm]["prefix_ms"] for r in controls)
+            kl = mean(r[arm]["attention_kl"] for r in controls)
+            print(f"  {arm:16} {ms:6.1f} ms to prefix before repair   {kl:.3f} attention KL")
+
+
 if __name__ == "__main__":
     for direction in ("forward", "reverse"):
         summarize(direction)
+    summarize_soft()
