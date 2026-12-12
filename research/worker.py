@@ -4,18 +4,23 @@ import argparse
 import os
 import signal
 import subprocess
-import sys
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--slice-seconds', type=int, default=600)
-    parser.add_argument('--backend', choices=('cumsum', 'segments'), default='cumsum')
+    parser.add_argument("--slice-seconds", type=int, default=600)
+    parser.add_argument("--backend", choices=("cumsum", "segments"), default="cumsum")
     args, evaluation = parser.parse_known_args()
     if not evaluation or args.slice_seconds <= 0:
-        parser.error('Provide evaluation arguments and a positive slice duration')
-    operation = 'segmented_evaluate' if args.backend == 'segments' else 'evaluate'
-    command = ['bin/research-v2', operation, *evaluation, '--yield-seconds', str(args.slice_seconds)]
+        parser.error("Provide evaluation arguments and a positive slice duration")
+    operation = "segmented_evaluate" if args.backend == "segments" else "evaluate"
+    command = [
+        "bin/research-v2",
+        operation,
+        *evaluation,
+        "--yield-seconds",
+        str(args.slice_seconds),
+    ]
     child = None
 
     def stop(signum, frame):
@@ -28,7 +33,7 @@ def main():
             child = subprocess.Popen(command, start_new_session=True)
             code = child.wait()
             if code == 75:
-                print('SLICE SAVED; rejoining the experiment queue', flush=True)
+                print("SLICE SAVED; rejoining the experiment queue", flush=True)
                 continue
             raise SystemExit(code)
     finally:
@@ -41,5 +46,5 @@ def main():
             child.wait()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

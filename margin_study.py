@@ -1,17 +1,22 @@
 """Compare a target's preference for two nearly identical IDs across cache paths."""
+
 import argparse
-import json
-import math
 import random
 from pathlib import Path
 
 import torch
-from huggingface_hub import snapshot_download
-from speculative_encoding.api import SpeculativeEncoder
-from speculative_encoding.models import CATALOG
 
-from benchmark import REV, SOURCE, TARGET, gpu_idle_for_us, score, write_json
 from challenge import inspect_id, make_one_letter_cases
+from common import (
+    check_run_config,
+    gpu_idle_for_us,
+    load_translator,
+    log_scores,
+    score,
+    score_questions,
+    translator_config,
+    write_json,
+)
 from corpus import QUESTION, code
 
 CONDITIONS = ("short", "archive")
@@ -27,12 +32,11 @@ def add_archive(row, seed):
             value = code(rng)
             if value in row["document"]:
                 raise ValueError("An archive ID collides with a current assignment")
-            records.append(f"Archive {index * 8 + slot + 1:02d}. Bay {index + 1}-{slot + 1}. Confirmation ID: {value}.")
+            records.append(
+                f"Archive {index * 8 + slot + 1:02d}. Bay {index + 1}-{slot + 1}. Confirmation ID: {value}."
+            )
         records.append(depot)
     return "\n".join(records)
-
-
-from common import score_questions, log_scores
 
 
 def main():
@@ -48,20 +52,21 @@ def main():
     rows.mkdir(exist_ok=True)
     gpu_idle_for_us()
     torch.manual_seed(args.seed)
-    config = dict(protocol=1, seed=args.seed, layouts=args.pairs, conditions=CONDITIONS,
-                  source=SOURCE, target=TARGET, base_revisions={m: CATALOG[m].revision for m in (SOURCE, TARGET)},
-                  translator_revision=REV, torch=str(torch.__version__), device=torch.cuda.get_device_name(),
-                  question=QUESTION, blind_document=BLIND)
-    config_path = args.out / "config.json"
-    if config_path.exists() and json.loads(config_path.read_text()) != json.loads(json.dumps(config)):
-        raise ValueError("Output directory already contains a different configuration")
-    write_json(config_path, config)
-    checkpoint = Path(snapshot_download("RampPublic/speculative-encoding", revision=REV, local_files_only=True))
-    enc = SpeculativeEncoder.from_pretrained(checkpoint / "translator", source=SOURCE, target=TARGET,
-                                              device="cuda", level=0)
+    config = translator_config(
+        args.seed,
+        QUESTION,
+        protocol=1,
+        layouts=args.pairs,
+        conditions=CONDITIONS,
+        blind_document=BLIND,
+    )
+    check_run_config(args.out, config)
+    enc = load_translator()
     tokenizers = (enc.source_tokenizer, enc.target_tokenizer)
     cases = make_one_letter_cases(*tokenizers, args.pairs, args.seed)
-    question = enc.question(QUESTION, metric="free", max_tokens=24, sampling={"temperature": 0.0, "seed": args.seed})
+    question = enc.question(
+        QUESTION, metric="free", max_tokens=24, sampling={"temperature": 0.0, "seed": args.seed}
+    )
     blind = enc.encode(BLIND, questions=[question]).full
     blind_table = {}
     for case in cases:
@@ -72,9 +77,11 @@ def main():
             null = enc.answer_hf(blind, scoring, native=True)
             blind_scores = log_scores(null, lengths)
             blind_table[candidates] = blind_scores
-            blind_table[candidates[::-1]] = dict(correct_logp=blind_scores["decoy_logp"],
-                                                  decoy_logp=blind_scores["correct_logp"],
-                                                  margin=-blind_scores["margin"])
+            blind_table[candidates[::-1]] = dict(
+                correct_logp=blind_scores["decoy_logp"],
+                decoy_logp=blind_scores["correct_logp"],
+                margin=-blind_scores["margin"],
+            )
         for condition in CONDITIONS:
             path = rows / f"{case['case']}-{condition}.json"
             if path.exists():
@@ -82,19 +89,37 @@ def main():
             gpu_idle_for_us()
             doc = case["document"] if condition == "short" else add_archive(case, args.seed)
             boundaries = inspect_id(tokenizers, doc, "North", case["answer"])
-            if [sorted(v) for v in boundaries] != [case["source_boundaries"], case["target_boundaries"]]:
+            if [sorted(v) for v in boundaries] != [
+                case["source_boundaries"],
+                case["target_boundaries"],
+            ]:
                 raise ValueError("Archive changed the ID boundary condition")
             counts = [len(t.encode(doc, add_special_tokens=False)) for t in tokenizers]
             if counts[0] > enc.config["max_doc_tokens"]:
                 raise ValueError("Document would be truncated")
             full = enc.encode(doc, questions=[question]).full
-            rec = dict(case, document=doc, condition=condition, source_tokens=counts[0], target_tokens=counts[1],
-                       candidate_tokens=lengths, blind=blind_table[candidates])
+            rec = dict(
+                case,
+                document=doc,
+                condition=condition,
+                source_tokens=counts[0],
+                target_tokens=counts[1],
+                candidate_tokens=lengths,
+                blind=blind_table[candidates],
+            )
             for arm in ("native", "translated"):
-                correct, decoy, generated = enc.answer_hf(full, [*scoring, question], native=arm=="native")
-                rec[arm] = dict(**log_scores([correct, decoy], lengths), **score(generated["text"], case["answer"]))
+                correct, decoy, generated = enc.answer_hf(
+                    full, [*scoring, question], native=arm == "native"
+                )
+                rec[arm] = dict(
+                    **log_scores([correct, decoy], lengths),
+                    **score(generated["text"], case["answer"]),
+                )
             write_json(path, rec)
-            print(f"{path.stem} {rec['native']['margin']:.2f} {rec['translated']['margin']:.2f}", flush=True)
+            print(
+                f"{path.stem} {rec['native']['margin']:.2f} {rec['translated']['margin']:.2f}",
+                flush=True,
+            )
             del full
     if len(list(rows.glob("*.json"))) != 8 * args.pairs:
         raise ValueError("Incorrect number of output rows")

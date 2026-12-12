@@ -97,7 +97,7 @@ def render(summary, live=None):
         "",
         "The benchmark uses short inputs and IDs of one shape. End-to-end latency, long contexts and other model families were outside this test. The sender assumes a completed prompt because a source token can cross a receiver-token boundary.",
         "",
-        "[Precision study in both directions](PRECISION.md) · [Final training protocol](direct/contrast_protocol.md) · [Raw cases and packet check](evidence/contrast/) · [Reproduce](REPRODUCE.md)",
+        "[Precision study in both directions](PRECISION.md) · [Final training protocol](../direct/contrast_protocol.md) · [Raw cases and packet check](../evidence/contrast/) · [Reproduce](../REPRODUCE.md)",
     ]
     if live:
         counts = {
@@ -111,7 +111,7 @@ def render(summary, live=None):
             "",
             f"With the exported forward weights, we fed a separate run only the documents and questions and performed each native retry on demand. It answered {counts['correct']}/{counts['n']} main prompts exactly, including {counts['retried']} native retries. On the changed format it answered {changed['correct']}/{changed['n']} exactly with {changed['retried']} retries. A wrong answer that is a real ID can pass the membership check. Both models were resident on one GPU for this verification; serving latency was not measured.",
             "",
-            "[Raw live outputs](evidence/contrast/live-routes.jsonl)",
+            "[Raw live outputs](../evidence/contrast/live-routes.jsonl)",
         ]
         out[-2:-2] = section
     return "\n".join(out) + "\n"
@@ -148,7 +148,7 @@ def main():
     assert not tested_ids(rows) & tested_ids(previous)
     summary = summarize(rows)
     snapshot = args.out / "summary.json"
-    report = args.out.parent.parent / "NEAR-PERFECT.md"
+    report = args.out.parent.parent / "docs" / "NEAR-PERFECT.md"
     live_path = args.out / "live-summary.json"
     live = json.loads(live_path.read_text()) if live_path.exists() else None
     if args.audit:
@@ -160,6 +160,7 @@ def main():
         )
     else:
         snapshot.write_text(json.dumps(summary, indent=2) + "\n")
+        report.parent.mkdir(parents=True, exist_ok=True)
         report.write_text(render(summary, live))
 
 

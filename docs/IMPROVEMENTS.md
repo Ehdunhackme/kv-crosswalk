@@ -67,4 +67,4 @@ Each experiment uses its own ID sets. Interpret comparisons within the same row.
 
 The benchmarks cover one model pair, short English passages and one synthetic manifest format. The native column measures the receiver prefilling the original document. The transfer columns use source KV plus span alignment at the sender; the receiver gets a KV packet and a question. Long context, other scripts, a third model family and end-to-end latency remain open measurements.
 
-The training protocols, raw generations, checksums and reproduction commands ship with the source. [Answer-fit protocol](direct/answer_fit_protocol.md) · [Raw cases](evidence/answer-fit/) · [Reproduction](REPRODUCE.md) · [Weights](CHECKPOINTS.md)
+The training protocols, raw generations, checksums and reproduction commands ship with the source. [Answer-fit protocol](../direct/answer_fit_protocol.md) · [Raw cases](../evidence/answer-fit/) · [Reproduction](../REPRODUCE.md) · [Weights](CHECKPOINTS.md)

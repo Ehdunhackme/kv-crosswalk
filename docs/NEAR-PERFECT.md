@@ -37,6 +37,6 @@ The benchmark uses short inputs and IDs of one shape. End-to-end latency, long c
 
 With the exported forward weights, we fed a separate run only the documents and questions and performed each native retry on demand. It answered 256/256 main prompts exactly, including 12 native retries. On the changed format it answered 31/32 exactly with 3 retries. A wrong answer that is a real ID can pass the membership check. Both models were resident on one GPU for this verification; serving latency was not measured.
 
-[Raw live outputs](evidence/contrast/live-routes.jsonl)
+[Raw live outputs](../evidence/contrast/live-routes.jsonl)
 
-[Precision study in both directions](PRECISION.md) · [Final training protocol](direct/contrast_protocol.md) · [Raw cases and packet check](evidence/contrast/) · [Reproduce](REPRODUCE.md)
+[Precision study in both directions](PRECISION.md) · [Final training protocol](../direct/contrast_protocol.md) · [Raw cases and packet check](../evidence/contrast/) · [Reproduce](../REPRODUCE.md)

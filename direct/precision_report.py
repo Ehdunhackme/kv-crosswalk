@@ -154,7 +154,7 @@ def markdown(summary):
         "",
         "The data cover short English passages, one model pair, and a structured ID format. The exported tables support up to 4,096 receiver document tokens; the study did not establish accuracy at that length.",
         "",
-        "[Fixed experiment protocol](direct/precision_protocol.md) · [Case-level answers](evidence/precision/) · [Reproduction](REPRODUCE.md)",
+        "[Fixed experiment protocol](../direct/precision_protocol.md) · [Case-level answers](../evidence/precision/) · [Reproduction](../REPRODUCE.md)",
     ]
     return "\n".join(lines) + "\n"
 
@@ -197,7 +197,7 @@ def main():
         }
     assert prompts["forward"] == prompts["reverse"]
     snapshot = args.out / "summary.json"
-    report = args.out.parent.parent / "PRECISION.md"
+    report = args.out.parent.parent / "docs" / "PRECISION.md"
     if args.audit:
         assert json.loads(snapshot.read_text()) == summary and report.read_text() == markdown(
             summary
@@ -205,6 +205,7 @@ def main():
         print("Verified 624 case records, matched prompts, scoring, route replay and report.")
     else:
         snapshot.write_text(json.dumps(summary, indent=2) + "\n")
+        report.parent.mkdir(parents=True, exist_ok=True)
         report.write_text(markdown(summary))
 
 

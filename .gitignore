@@ -6,3 +6,7 @@ logs/
 results/
 __pycache__/
 *.pyc
+.ruff_cache/
+.pytest_cache/
+*.safetensors
+*.pt

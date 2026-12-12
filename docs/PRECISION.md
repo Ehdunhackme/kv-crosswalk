@@ -46,4 +46,4 @@ The new adapter reads each deeper source stream plus the first-layer value of th
 
 The data cover short English passages, one model pair, and a structured ID format. The exported tables support up to 4,096 receiver document tokens; the study did not establish accuracy at that length.
 
-[Fixed experiment protocol](direct/precision_protocol.md) · [Case-level answers](evidence/precision/) · [Reproduction](REPRODUCE.md)
+[Fixed experiment protocol](../direct/precision_protocol.md) · [Case-level answers](../evidence/precision/) · [Reproduction](../REPRODUCE.md)

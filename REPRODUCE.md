@@ -1,5 +1,7 @@
 # Reproducing KV Crosswalk
 
+[Project layout and earlier studies](docs/README.md)
+
 ## Audit the shipped measurements
 
 From the top of the source archive, run the following commands with Python 3.10 or newer. Reading the evidence requires only the Python standard library.
@@ -51,7 +53,7 @@ To export a different already-fitted baseline, run:
 
 The offline native-repair conditions are intentionally confined to the research runner. Mapping timers in the evidence cover the eager mapping operation on this GPU. They exclude tokenization, network transport, startup and decoding. They cannot establish a serving speedup.
 
-To regenerate the three-page brief from the released numbers, install ReportLab in a document environment and run `python -m direct.brief evidence kv-crosswalk-brief.pdf`.
+To regenerate the three-page brief from the released numbers, install ReportLab in a document environment and run `python -m direct.brief evidence docs/kv-crosswalk-brief.pdf`.
 
 ## Reproduce the adapter improvement experiments
 
@@ -70,7 +72,7 @@ Run the evidence exporters with `python -m direct.coverage_release` followed by 
 
     python -m direct.coverage_release --audit-only
     python -m direct.answer_release --audit-only
-    python -m direct.improvement_report evidence IMPROVEMENTS.md
+    python -m direct.improvement_report evidence docs/IMPROVEMENTS.md
 
 To try either tuned weight file, use the same sender and receiver commands above and substitute the corresponding answer-tuned safetensors path.
 

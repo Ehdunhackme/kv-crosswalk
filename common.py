@@ -5,6 +5,7 @@ import math
 import os
 import re
 import subprocess
+from pathlib import Path
 
 SOURCE, TARGET = "ministral3-8b", "qwen3-14b"
 REV = "eec4d43036a15035817418be2e4591b8e42a06cf"
@@ -27,6 +28,45 @@ def write_json(path, obj):
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(obj, indent=2) + "\n")
     tmp.replace(path)
+
+
+def check_run_config(folder, config):
+    """Refuse to mix results from incompatible runs, including after JSON round trips."""
+    path = folder / "config.json"
+    if path.exists():
+        if json.loads(path.read_text()) != json.loads(json.dumps(config)):
+            raise ValueError(f"Run configuration differs from {path}")
+        return
+    write_json(path, config)
+
+
+def translator_config(seed, question, **settings):
+    import torch
+    from speculative_encoding.models import CATALOG
+
+    return {
+        "source": SOURCE,
+        "target": TARGET,
+        "base_revisions": {name: CATALOG[name].revision for name in (SOURCE, TARGET)},
+        "translator_revision": REV,
+        "seed": seed,
+        "question": question,
+        "device": torch.cuda.get_device_name(),
+        "torch": str(torch.__version__),
+        **settings,
+    }
+
+
+def load_translator():
+    from huggingface_hub import snapshot_download
+    from speculative_encoding.api import SpeculativeEncoder
+
+    checkpoint = snapshot_download(
+        "RampPublic/speculative-encoding", revision=REV, local_files_only=True
+    )
+    return SpeculativeEncoder.from_pretrained(
+        Path(checkpoint) / "translator", source=SOURCE, target=TARGET, device="cuda", level=0
+    )
 
 
 def score(text, answer):

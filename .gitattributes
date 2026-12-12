@@ -1,1 +1,6 @@
 research/patches/*.patch whitespace=-blank-at-eol
+*.py text eol=lf
+*.sh text eol=lf
+bin/* text eol=lf
+evidence/**/*.json text eol=lf
+evidence/**/*.jsonl text eol=lf

@@ -2,12 +2,11 @@
 
 import argparse
 from hashlib import sha256
-import json
 import os
 from pathlib import Path
 import time
 
-from safetensors import SafetensorError, safe_open
+from common import write_json
 
 
 def digest(path):
@@ -19,6 +18,8 @@ def digest(path):
 
 
 def capture(root):
+    from safetensors import SafetensorError, safe_open
+
     source = root / 'best.safetensors'
     if not source.exists():
         return None
@@ -59,10 +60,7 @@ def capture(root):
         record = dict(step=step, checkpoint=str(destination), sha256=digest(destination),
                       metadata=metadata, source=str(source),
                       note='Selected checkpoints retained by hard link before future atomic replacements; not all optimizer steps are saved.')
-        path = archive / f'{step:04}.json'
-        temporary = path.with_suffix('.tmp')
-        temporary.write_text(json.dumps(record, indent=2) + '\n')
-        temporary.replace(path)
+        write_json(archive / f'{step:04}.json', record)
         return record
     finally:
         pending.unlink(missing_ok=True)

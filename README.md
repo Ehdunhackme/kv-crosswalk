@@ -60,4 +60,4 @@ cd kv-crosswalk
 python examples/results.py
 ```
 
-[Original benchmark](BENCHMARKS.md) · [Papers](research/LITERATURE.md) · [Data and models](DATA_LICENSE.md) · [MIT license](LICENSE)
+[Project guide](docs/README.md) · [Original benchmark](BENCHMARKS.md) · [Papers](research/LITERATURE.md) · [Data and models](DATA_LICENSE.md) · [MIT license](LICENSE)

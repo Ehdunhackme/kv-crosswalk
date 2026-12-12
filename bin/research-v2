@@ -4,18 +4,40 @@ cd "$(dirname "$0")/.."
 source env.sh
 export HF_HUB_OFFLINE=1
 export PYTHONPATH="$PWD/.cache/bench-tools:${PYTHONPATH:-}"
-command="$1"
-shift
-case "$command" in
-  soft_report) exec .venv/bin/python -u -m research.soft_report "$@" ;;
-  attention_fit|soft_answer|soft_pilot|soft_control|check_fused) exec flock .cache/experiment.lock .venv/bin/python -u -m "research.$command" "$@" ;;
-  coverage) exec .venv/bin/python -u -m research.coverage "$@" ;;
-  binding) exec flock .cache/experiment.lock .venv/bin/python -u -m research.binding "$@" ;;
-  repair_reference) exec flock .cache/experiment.lock .venv/bin/python -u -m research.repair_reference "$@" ;;
-  workload_timing) exec flock .cache/experiment.lock .venv/bin/python -u -m research.workload_timing "$@" ;;
-  segmented_evaluate) exec flock .cache/experiment.lock .venv/bin/python -u -m research.segmented evaluate "$@" ;;
-  segmented_timing) exec flock .cache/experiment.lock .venv/bin/python -u -m research.segmented timing "$@" ;;
-  segmented_pack) exec flock .cache/experiment.lock .venv/bin/python -u -m research.segmented pack "$@" ;;
-  diagnostic|train|evaluate|development|long_control|portable|runtime_control|timing|repair|execution_control|copy_study|oracle_copy|segment_control|handoff_control|layer_repair|profile_mapping|reference_fit) exec flock .cache/experiment.lock .venv/bin/python -u -m "research.$command" "$@" ;;
-  *) echo "Unknown research command" >&2; exit 2 ;;
+usage() {
+  cat <<'HELP'
+Usage: bin/research-v2 COMMAND [options]
+
+Training       train, reference_fit, attention_fit, binding, copy_study
+Evaluation     evaluate, development, diagnostic, coverage, long_control, oracle_copy
+Transfer       portable, repair, layer_repair, repair_reference
+Soft adapter   soft_answer, soft_pilot, soft_control, soft_report, check_fused
+Timing         timing, workload_timing, profile_mapping
+Controls       runtime_control, execution_control, segment_control, handoff_control
+Segmented      segmented_evaluate, segmented_timing, segmented_pack
+HELP
+}
+
+case "${1:-}" in
+  -h|--help) usage; exit 0 ;;
+  "") usage >&2; exit 2 ;;
 esac
+
+command=$1
+shift
+lock=(flock .cache/experiment.lock)
+case "$command" in
+  coverage|soft_report) lock=() ;;
+  segmented_evaluate|segmented_timing|segmented_pack)
+    set -- "${command#segmented_}" "$@"
+    command=segmented
+    ;;
+  train|reference_fit|attention_fit|binding|copy_study) ;;
+  evaluate|development|diagnostic|long_control|oracle_copy) ;;
+  portable|repair|layer_repair|repair_reference) ;;
+  soft_answer|soft_pilot|soft_control|check_fused) ;;
+  timing|workload_timing|profile_mapping) ;;
+  runtime_control|execution_control|segment_control|handoff_control) ;;
+  *) echo "Unknown research command: $command" >&2; usage >&2; exit 2 ;;
+esac
+exec "${lock[@]}" .venv/bin/python -u -m "research.$command" "$@"

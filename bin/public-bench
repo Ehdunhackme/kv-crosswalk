@@ -5,9 +5,11 @@ source env.sh
 export HF_HUB_OFFLINE=1
 export MPLCONFIGDIR="$PWD/.cache/public-bench/mpl"
 export PYTHONPATH="$PWD/.cache/bench-tools:${PYTHONPATH:-}"
-cmd="$1"; shift
-case "$cmd" in
-  data|report|plot) exec .venv/bin/python -u -m "bench.$cmd" "$@" ;;
-  run|choices) exec flock -w 45 .cache/experiment.lock .venv/bin/python -u -m "bench.$cmd" "$@" ;;
-  *) echo "Expected data, run, choices, report or plot" >&2; exit 2 ;;
+case "${1:-}" in
+  data|report|plot) lock=() ;;
+  run|choices) lock=(flock -w 45 .cache/experiment.lock) ;;
+  *) echo "Usage: bin/public-bench {data|run|choices|report|plot} [options]" >&2; exit 2 ;;
 esac
+cmd=$1
+shift
+exec "${lock[@]}" .venv/bin/python -u -m "bench.$cmd" "$@"
