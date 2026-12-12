@@ -40,6 +40,10 @@ def validate_manifests():
             raise ValueError('RULER task/length grid changed')
         metadata = json.loads(groups.with_suffix('.config.json').read_text())
         digest = sha256(path.read_bytes()).hexdigest()
+        declared = {'public': '6cd24816f6442b34a2643a48d395bb6358f7d868d6a5f30759d9b4764f3040e6',
+                    'ruler': '4d1ef5b5e28130a243267edf013d860654cb9099159a71ceff6896f980342332'}
+        if digest != declared[suite]:
+            raise ValueError(f'{suite} inputs differ from the frozen benchmark manifest')
         if metadata['manifest_sha256'] != digest or metadata['sidecar_sha256'] != sha256(groups.read_bytes()).hexdigest():
             raise ValueError('Subgroup definitions do not match the benchmark')
         result[suite] = dict(questions=expected, tasks=dict(counts), manifest_sha256=digest,
@@ -70,6 +74,9 @@ def main():
             commands.append(dict(kind='timing', command=['bin/research-v2', timing_operation,
                 '--direction', direction, '--adapter', str(folder / 'portable.safetensors'),
                 '--out', str(folder / timing_subdirectory), '--source-chunk', '0', '--matmul-precision', 'high']))
+            commands.append(dict(kind='workload', command=['bin/research-v2', 'workload_timing',
+                '--direction', direction, '--adapter', str(folder / 'portable.safetensors'),
+                '--backend', args.backend, '--out', str(folder / ('workload-' + args.backend))]))
     for suite, (manifest, groups, _) in SUITES.items():
         for method, run in runs.items():
             for direction in ('forward', 'reverse'):
@@ -100,6 +107,11 @@ def main():
                 plot += ['--timing', str(Path('results/research-v2') / runs[method]),
                          '--timing-subdirectory', timing_subdirectory]
             commands.append(dict(kind='plot', command=plot))
+            if suite == 'ruler':
+                for direction, folder in [('forward', forward), ('reverse', reverse)]:
+                    commands.append(dict(kind='retrieval', command=python + ['research.needle_audit',
+                        '--folder', str(folder), '--manifest', str(manifest),
+                        '--out', str(args.out / method / direction / 'retrieval.json')]))
         for direction in ('forward', 'reverse'):
             commands.append(dict(kind='compare', command=python + ['research.compare_runs',
                 '--candidate', str(args.out / 'candidate' / direction / suite),
@@ -129,7 +141,8 @@ def main():
     tracked = [Path('research') / (name + '.py') for name in
                ('full_study', 'worker', 'evaluate', 'segmented', 'segment_runtime', 'runtime', 'execution',
                 'fast_runtime', 'token_features', 'inference', 'report', 'subgroup_report', 'compare_runs',
-                'plot_full', 'plot_ruler', 'plot')]
+                'plot_full', 'plot_ruler', 'plot', 'needle_audit', 'metrics', 'workload_timing')]
+    tracked += [Path('bench/scoring.py'), args.selection]
     hashes = {str(p): sha256(p.read_bytes()).hexdigest() for p in tracked}
     record = dict(arguments={k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
                   data=data, commands=commands, adapter_sha256=checkpoints, code_sha256=hashes,
@@ -148,6 +161,19 @@ def main():
         for name, digest in {**hashes, **checkpoints}.items():
             if sha256(Path(name).read_bytes()).hexdigest() != digest:
                 raise ValueError(f'Frozen full-study input changed: {name}')
+        if stage['kind'] == 'timing':
+            command = stage['command']
+            folder = Path(command[command.index('--out') + 1])
+            if (folder / 'trials.json').exists():
+                config = json.loads((folder / 'config.json').read_text())
+                trials = json.loads((folder / 'trials.json').read_text())
+                if (config['adapter_sha256'] != checkpoints[command[command.index('--adapter') + 1]]
+                        or config['cases'] != 16 or config['lengths'] != [256, 512, 1024, 2048, 4096, 8192, 16384]
+                        or Counter(t['length'] for t in trials) != Counter({k:16 for k in config['lengths']})
+                        or (folder / 'backend-spec.json').exists() != (args.backend == 'segments')):
+                    raise ValueError('Existing timing trials differ from the selected protocol')
+                print('TIMING REUSED', folder, flush=True)
+                continue
         print('FULL STUDY', index + 1, '/', len(commands), stage['command'], flush=True)
         subprocess.run(stage['command'], check=True)
         (args.out / 'stage.json').write_text(json.dumps(dict(completed_stage=index + 1, total=len(commands))) + '\n')

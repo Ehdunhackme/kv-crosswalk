@@ -1,12 +1,24 @@
 # KV Crosswalk
 
-KV Crosswalk studies document-cache transfer between **Ministral 3 8B and Qwen3 14B**. Each direction uses its own adapter to translate attention keys and values across different tokenizers. The receiver generates from the translated cache and the question.
+Can one model read a document and another answer questions about it without rereading the document? KV Crosswalk tests this in both directions between **Ministral 3 8B and Qwen3 14B**. Each direction uses a fitted adapter. Both language models stay frozen.
 
-**The bidirectional study is in progress.** The new manifest includes all 12,961 questions in four public splits, including documents up to 22,029 tokens. Training and evaluation status, the 35-paper research review, and the experiment checklist are in [the research record](research/README.md). The results below belong to the earlier frozen adapter and its 430-question evaluation.
+[Study and results](research/README.md) · [How cache transfer works](research/METHOD.md) · [35 papers and reviewer feedback](research/LITERATURE.md) · [Reproduce the experiments](REPRODUCE.md#expanded-bidirectional-study)
 
-[Benchmark methods and results](BENCHMARKS.md) · [Reproduce the runs](REPRODUCE.md) · [Adapter checksums](CHECKPOINTS.md)
+## What changes when keys and values share information?
 
-## Earlier benchmark results
+The two tokenizers can split the same identifier into different pieces. The sender groups pieces that cover the same bytes and maps their cached states into the receiver's layers. In the joint version, the receiver's key and value projections can each read both kinds of sender state. The sender builds this cache before seeing the question.
+
+![Four forward pilots compared with native Qwen on two identifier tasks, short QA and long multiple choice](figures/research-v2/copy-pilot-capacity.png)
+
+On **32 private identifier lookups**, the joint version recovered 23 answers. Separate projections recovered 10 with three source layers and 19 with six. The six-layer version matched the joint mapper's parameter count and scored better on short QA. Native Qwen recovered all 32 identifiers.
+
+Each panel shows 16 development questions after 128 training updates with one seed. The bars give 95% Wilson intervals for retrieval and article-bootstrap intervals for the natural questions. [Vector figure](figures/research-v2/copy-pilot-capacity.pdf) · [Data sources](figures/research-v2/copy-pilot-capacity-provenance.json) · [Paired comparisons and failures](research/EXPERIMENTS.md)
+
+**The full comparison is running in stages.** The study covers 12,961 questions from four public splits and 4,992 RULER questions. The earlier adapter needed a 4k limit. The current evaluator accepts all the selected documents, including a 22,029-token input. Qwen as sender also needs extra key states captured during prefill. That requirement affects memory and whether an existing cache can be used.
+
+The [evaluation protocol](research/protocol.md) compares the new adapter with an independent implementation based on [OneTriangle's published method](https://onetriangle.ai/blog/cache-transfer). OneTriangle's reported systems use different model pairs. Our experiments cannot establish a direct win over their service.
+
+## Earlier 430-question benchmark
 
 We tested the frozen adapter on **430 questions across 339 documents**, including Wikipedia passages, fiction and scientific papers. Native Qwen scored higher on all four tasks. Every arm evaluated the same document-and-question pairs. The transferred prefix was built from the document before the receiver read the question. The mapped path used no native retries.
 
@@ -21,23 +33,23 @@ We tested the frozen adapter on **430 questions across 339 documents**, includin
 
 The adapter scored **26.0 F1** on HotpotQA, where answering can require combining facts from different paragraphs. Qwen scored **27.1** with just the question and **70.7** when it read the documents itself. On QuALITY, mapped Qwen began only **9 of 96** answers with a recognized option letter. Restricting it to A–D raised its accuracy from **2.1%** to **17.7%**. Native Qwen scored **88.5%** under that same restriction. [Scoring, question-only controls and diagnostic](BENCHMARKS.md#legal-answer-ranking)
 
-## Context length
+### Context length
 
 We kept the evidence passage and question fixed for 48 additional BoolQ items and added unrelated text. From 256 to 4,096 document tokens, mapped accuracy went from **77.1%** to **0.0%**. Native Qwen went from **91.7%** to **91.7%**. At 4,096 tokens, restricting the mapped model to yes/no produced **60.4%** accuracy on the balanced set. [Answer-format diagnostic](BENCHMARKS.md#free-generation-and-restricted-label-selection)
 
 ![Accuracy for the same 48 BoolQ questions at five document lengths](figures/context-quality.png)
 
-## Time to first token
+### Time to first token
 
 At 4,096 tokens the mapped path took **302 ms** versus **249 ms** for native Qwen. Native Qwen had the lower median at every measured length. These are warm, batch-one measurements with both models on one H100 80 GB. They include tokenization, source prefill, mapping, cache import and first-token selection. Network transfer, disk I/O and serving queues are outside the timer.
 
 ![Median time to first token and interquartile ranges for three inference paths](figures/first-token-latency.png)
 
-## Exact ID copying
+### Exact ID copying
 
 On short dispatch records, Qwen copied **244 of 256** unseen IDs exactly from the mapped cache. When the sender requested a native reread for the 12 IDs missing from their documents, Qwen answered **256 of 256** correctly. Changing the record layout and requested depot reduced those scores to **28/32** and **31/32**. [ID experiment and live retry results](NEAR-PERFECT.md)
 
-## Run a handoff
+## Run a handoff with the earlier checkpoint
 
 Use the forward near-miss checkpoint listed in [CHECKPOINTS.md](CHECKPOINTS.md). On a CUDA machine, run these commands from the source directory. The preparation step installs the pinned runtime and downloads both models.
 

@@ -89,6 +89,10 @@ This is an independent adaptation, not OneTriangle's weights or serving system. 
 
 ## Final evaluation conditions
 
+Before fitting finished, we checked the complete retrieval manifest for answer placement. Of 3,072 retrieval questions, 782 have a single answer in the first third of the document, 796 in the middle and 726 in the final third. The other 768 require multiple answers. All requested answer markers occurred exactly once per corresponding document. The split uses UTF-8 byte position and keeps every case.
+
+An additional identifier-set check rejects answers that include unrelated complete IDs. It preserved the four forward pilot totals of 10, 19, 23 and 13 out of 32 in table order. It does not require an answer to consist solely of the ID. The primary benchmark still uses the RULER string metric.
+
 - Finish all 12,961 questions in the four declared public splits, including long Qasper documents and Unicode cases.
 - Finish the predefined 4,992 RULER questions: all 13 task configurations, 128 examples each at 4k, 8k and 16k, in both directions.
 - Keep native sender, native receiver and question-only controls. Reuse native outputs only under an identical inference protocol.

@@ -47,7 +47,7 @@ The full-document audit found zero duplicates across fitting, development and ev
 
 ## Work record
 
-- [x] Review 35 relevant papers and accessible discussions for three directly related OpenReview submissions.
+- [x] Review 35 relevant papers and accessible OpenReview discussions for three direct transfer studies and five supporting papers.
 - [x] Replace the original figures with paper-sized PDF, SVG and PNG exports.
 - [x] Preserve and audit the original results, including the failures.
 - [x] Enumerate all four public splits without the old length or offset exclusions.

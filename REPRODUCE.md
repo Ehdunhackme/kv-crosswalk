@@ -257,3 +257,11 @@ python -m research.full_study --candidate-run joint-copy-768 \
 ```
 
 The dry run verifies all manifest and subgroup counts but launches no model evaluation. An actual run requires a selection record naming `candidate_run`, `reference_run`, `backend`, and `private_evidence_sha256` (a mapping from completed private evidence paths to their SHA-256 hashes). Remove `--dry-run` only after recording that decision. The segmented path also requires both methods' completed private backend studies. Final plotting checks that mapped accuracy and timing use the same checkpoint and backend. Native timing retains the separate full-prompt boundary documented in [METHOD.md](research/METHOD.md#native-repair-and-serving-costs).
+
+To make that decision automatically and launch the selected run after the private jobs complete, use the following command once from the project environment.
+
+```bash
+PYTHONPATH=".cache/bench-tools:$PYTHONPATH" .venv/bin/python -u -m research.launch_study --wait --launch
+```
+
+The [selection rule](research/protocol.md#runtime-selection-before-public-evaluation) uses private data only. The launcher holds a process lock to prevent duplicate runs. It can wait while other jobs use the GPU. The primary study expects full native controls in `results/research-v2/native-public` and `results/research-v2/native-ruler`. A complete result includes scores for every case, subgroup tables, paired method differences and a separate retrieval audit per direction.
