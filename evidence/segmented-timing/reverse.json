@@ -1,0 +1,3474 @@
+[
+  {
+    "length": 256,
+    "case": "d73f814d5adbb66eac4bba0e78e03a675b886218d45d7564e83ad83800a24cf3",
+    "position_band": 2,
+    "source_tokens": 247,
+    "target_tokens": 255,
+    "arms": {
+      "transfer": {
+        "total_ms": 125.10589597513899,
+        "source_ms": 57.4004509835504,
+        "alignment_mapping_ms": 15.30939998337999,
+        "receiver_ms": 52.3960450082086,
+        "first_token": 34567,
+        "payload_bytes": 35790848,
+        "native_source_bytes": 40960000,
+        "pre_norm_sidecar_bytes": 20480000,
+        "peak_bytes": 49389115392,
+        "handoff_ms": 36.086865002289414
+      },
+      "source": {
+        "total_ms": 60.453344020061195,
+        "first_token": 33555,
+        "peak_bytes": 49354780672
+      },
+      "target": {
+        "total_ms": 51.31615203572437,
+        "first_token": 34567,
+        "peak_bytes": 49339154432
+      }
+    }
+  },
+  {
+    "length": 256,
+    "case": "ca1c188d6700cffae9e94ed82f3807e4d10af58757d54404d92c662d8cdcd6ab",
+    "position_band": 0,
+    "source_tokens": 247,
+    "target_tokens": 256,
+    "arms": {
+      "target": {
+        "total_ms": 51.28309497376904,
+        "first_token": 94173,
+        "peak_bytes": 49192374784
+      },
+      "transfer": {
+        "total_ms": 94.66334205353633,
+        "source_ms": 25.895511964336038,
+        "alignment_mapping_ms": 15.3538400772959,
+        "receiver_ms": 53.41399001190439,
+        "first_token": 94173,
+        "payload_bytes": 35930112,
+        "native_source_bytes": 40960000,
+        "pre_norm_sidecar_bytes": 20480000,
+        "peak_bytes": 49389447168,
+        "handoff_ms": 35.90134298428893
+      },
+      "source": {
+        "total_ms": 59.71862899605185,
+        "first_token": 36125,
+        "peak_bytes": 49352913920
+      }
+    }
+  },
+  {
+    "length": 256,
+    "case": "205f570a94ca63f624ffda0b9608f749a48003802fa96234d6c0902cd6a292e7",
+    "position_band": 1,
+    "source_tokens": 250,
+    "target_tokens": 256,
+    "arms": {
+      "transfer": {
+        "total_ms": 124.51696000061929,
+        "source_ms": 57.27404198842123,
+        "alignment_mapping_ms": 15.208379016257823,
+        "receiver_ms": 52.03453899594024,
+        "first_token": 31035,
+        "payload_bytes": 35930112,
+        "native_source_bytes": 41451520,
+        "pre_norm_sidecar_bytes": 20725760,
+        "peak_bytes": 49390135296,
+        "handoff_ms": 36.15896898554638
+      },
+      "source": {
+        "total_ms": 60.511633986607194,
+        "first_token": 26972,
+        "peak_bytes": 49355150336
+      },
+      "target": {
+        "total_ms": 51.08051700517535,
+        "first_token": 47569,
+        "peak_bytes": 49339317248
+      }
+    }
+  },
+  {
+    "length": 256,
+    "case": "b816c2644597903b6498e6baaf75dd8c915ac9d3ae39845dd1573e037799157a",
+    "position_band": 2,
+    "source_tokens": 247,
+    "target_tokens": 256,
+    "arms": {
+      "target": {
+        "total_ms": 51.58518999814987,
+        "first_token": 46107,
+        "peak_bytes": 49192891904
+      },
+      "transfer": {
+        "total_ms": 94.31444597430527,
+        "source_ms": 25.902392982970923,
+        "alignment_mapping_ms": 15.016955032479018,
+        "receiver_ms": 53.39509795885533,
+        "first_token": 60908,
+        "payload_bytes": 35930112,
+        "native_source_bytes": 40960000,
+        "pre_norm_sidecar_bytes": 20480000,
+        "peak_bytes": 49389447168,
+        "handoff_ms": 35.930430982261896
+      },
+      "source": {
+        "total_ms": 59.43371501052752,
+        "first_token": 41198,
+        "peak_bytes": 49353533440
+      }
+    }
+  },
+  {
+    "length": 256,
+    "case": "23d749401c9e454a3ea6b7792203847be25cc0d3c043e996d50cb80aff654f13",
+    "position_band": 0,
+    "source_tokens": 249,
+    "target_tokens": 256,
+    "arms": {
+      "source": {
+        "total_ms": 64.08859201474115,
+        "first_token": 26972,
+        "peak_bytes": 49212341760
+      },
+      "transfer": {
+        "total_ms": 100.20992596400902,
+        "source_ms": 25.898571009747684,
+        "alignment_mapping_ms": 15.113401983398944,
+        "receiver_ms": 59.19795297086239,
+        "first_token": 1052,
+        "payload_bytes": 35930112,
+        "native_source_bytes": 41287680,
+        "pre_norm_sidecar_bytes": 20643840,
+        "peak_bytes": 49389905920,
+        "handoff_ms": 35.6337979901582
+      },
+      "target": {
+        "total_ms": 56.01079802727327,
+        "first_token": 1052,
+        "peak_bytes": 49341414400
+      }
+    }
+  },
+  {
+    "length": 256,
+    "case": "99d3c401d87782c125481d0888e0a1ad53d5f535f6062c8047154041feaab478",
+    "position_band": 1,
+    "source_tokens": 251,
+    "target_tokens": 255,
+    "arms": {
+      "source": {
+        "total_ms": 60.67984801484272,
+        "first_token": 11654,
+        "peak_bytes": 49213302272
+      },
+      "transfer": {
+        "total_ms": 124.75997599540278,
+        "source_ms": 56.82552099460736,
+        "alignment_mapping_ms": 15.139731985982507,
+        "receiver_ms": 52.79472301481292,
+        "first_token": 17502,
+        "payload_bytes": 35790848,
+        "native_source_bytes": 41615360,
+        "pre_norm_sidecar_bytes": 20807680,
+        "peak_bytes": 49390032896,
+        "handoff_ms": 35.883405013009906
+      },
+      "target": {
+        "total_ms": 19.682859012391418,
+        "first_token": 97257,
+        "peak_bytes": 49341881344
+      }
+    }
+  },
+  {
+    "length": 256,
+    "case": "9eddedbe9210323f3865808468d74cf69ab0a0d184ee4995ad722aba67120372",
+    "position_band": 2,
+    "source_tokens": 247,
+    "target_tokens": 256,
+    "arms": {
+      "transfer": {
+        "total_ms": 62.3268120107241,
+        "source_ms": 26.008132030256093,
+        "alignment_mapping_ms": 15.179004985839128,
+        "receiver_ms": 21.139674994628876,
+        "first_token": 60390,
+        "payload_bytes": 35930112,
+        "native_source_bytes": 40960000,
+        "pre_norm_sidecar_bytes": 20480000,
+        "peak_bytes": 49389447168,
+        "handoff_ms": 36.44360799808055
+      },
+      "target": {
+        "total_ms": 19.346905988641083,
+        "first_token": 60390,
+        "peak_bytes": 49338629120
+      },
+      "source": {
+        "total_ms": 63.12250497285277,
+        "first_token": 32227,
+        "peak_bytes": 49353842688
+      }
+    }
+  },
+  {
+    "length": 256,
+    "case": "df038ae307ddbdb5457e75b312a3a41f30ba3636979fdcd94867dceb8a6793db",
+    "position_band": 0,
+    "source_tokens": 247,
+    "target_tokens": 254,
+    "arms": {
+      "source": {
+        "total_ms": 28.81882799556479,
+        "first_token": 2753,
+        "peak_bytes": 49208055296
+      },
+      "transfer": {
+        "total_ms": 94.1721829585731,
+        "source_ms": 25.92625899706036,
+        "alignment_mapping_ms": 15.178115980233997,
+        "receiver_ms": 53.06780798127875,
+        "first_token": 4753,
+        "payload_bytes": 35651584,
+        "native_source_bytes": 40960000,
+        "pre_norm_sidecar_bytes": 20480000,
+        "peak_bytes": 49388783616,
+        "handoff_ms": 35.833157948218286
+      },
+      "target": {
+        "total_ms": 19.275416969321668,
+        "first_token": 4753,
+        "peak_bytes": 49337869312
+      }
+    }
+  },
+  {
+    "length": 256,
+    "case": "d175d9968ded9ca2ce73b8e00d00aa8cf78a688bf0ea7fa17ea37013b00cc12c",
+    "position_band": 1,
+    "source_tokens": 247,
+    "target_tokens": 256,
+    "arms": {
+      "source": {
+        "total_ms": 28.68606400443241,
+        "first_token": 47586,
+        "peak_bytes": 49207745024
+      },
+      "target": {
+        "total_ms": 20.065576012711972,
+        "first_token": 118476,
+        "peak_bytes": 49192633856
+      },
+      "transfer": {
+        "total_ms": 97.51174203120172,
+        "source_ms": 26.024823950137943,
+        "alignment_mapping_ms": 16.950418066699058,
+        "receiver_ms": 54.53650001436472,
+        "first_token": 118476,
+        "payload_bytes": 35930112,
+        "native_source_bytes": 40960000,
+        "pre_norm_sidecar_bytes": 20480000,
+        "peak_bytes": 49389447168,
+        "handoff_ms": 36.4395470242016
+      }
+    }
+  },
+  {
+    "length": 256,
+    "case": "4770d7b7e90cb768d0121b2240a895d528eb136869f790a7d0ee6c61be6dac44",
+    "position_band": 2,
+    "source_tokens": 247,
+    "target_tokens": 256,
+    "arms": {
+      "target": {
+        "total_ms": 51.33630702039227,
+        "first_token": 34895,
+        "peak_bytes": 49192116736
+      },
+      "source": {
+        "total_ms": 59.98444103170186,
+        "first_token": 25018,
+        "peak_bytes": 49207125504
+      },
+      "transfer": {
+        "total_ms": 94.76271300809458,
+        "source_ms": 25.962261017411947,
+        "alignment_mapping_ms": 15.273656987119466,
+        "receiver_ms": 53.526795003563166,
+        "first_token": 34895,
+        "payload_bytes": 35930112,
+        "native_source_bytes": 40960000,
+        "pre_norm_sidecar_bytes": 20480000,
+        "peak_bytes": 49389447168,
+        "handoff_ms": 36.04092000750825
+      }
+    }
+  },
+  {
+    "length": 256,
+    "case": "8d84083d9e1ef59011d6450a692bd253a42384450283b32d3c6fc91f013e98e9",
+    "position_band": 0,
+    "source_tokens": 251,
+    "target_tokens": 256,
+    "arms": {
+      "target": {
+        "total_ms": 19.49649100424722,
+        "first_token": 78403,
+        "peak_bytes": 49192891904
+      },
+      "source": {
+        "total_ms": 28.661360032856464,
+        "first_token": 53083,
+        "peak_bytes": 49209294336
+      },
+      "transfer": {
+        "total_ms": 62.466694973409176,
+        "source_ms": 25.937883998267353,
+        "alignment_mapping_ms": 15.367265965323895,
+        "receiver_ms": 21.161545009817928,
+        "first_token": 78403,
+        "payload_bytes": 35930112,
+        "native_source_bytes": 41615360,
+        "pre_norm_sidecar_bytes": 20807680,
+        "peak_bytes": 49390364672,
+        "handoff_ms": 36.903649976011366
+      }
+    }
+  },
+  {
+    "length": 256,
+    "case": "35c605632ed7c41e10b539b8967486e4c6288b30eafaa0f3da18f95007627573",
+    "position_band": 1,
+    "source_tokens": 250,
+    "target_tokens": 256,
+    "arms": {
+      "target": {
+        "total_ms": 49.79365295730531,
+        "first_token": 62082,
+        "peak_bytes": 49194960384
+      },
+      "source": {
+        "total_ms": 59.720011020544916,
+        "first_token": 785,
+        "peak_bytes": 49212101120
+      },
+      "transfer": {
+        "total_ms": 98.07166300015524,
+        "source_ms": 25.87472600862384,
+        "alignment_mapping_ms": 15.47088596271351,
+        "receiver_ms": 56.72605102881789,
+        "first_token": 62082,
+        "payload_bytes": 35930112,
+        "native_source_bytes": 41451520,
+        "pre_norm_sidecar_bytes": 20725760,
+        "peak_bytes": 49390135296,
+        "handoff_ms": 37.47475100681186
+      }
+    }
+  },
+  {
+    "length": 256,
+    "case": "1ab78975fa28049f124f60af8a893739a1f10d94f3d0656d667e3c0f060e1eb1",
+    "position_band": 2,
+    "source_tokens": 252,
+    "target_tokens": 256,
+    "arms": {
+      "transfer": {
+        "total_ms": 126.76445295801386,
+        "source_ms": 56.08546402072534,
+        "alignment_mapping_ms": 14.898255933076143,
+        "receiver_ms": 55.78073300421238,
+        "first_token": 1049,
+        "payload_bytes": 35930112,
+        "native_source_bytes": 41779200,
+        "pre_norm_sidecar_bytes": 20889600,
+        "peak_bytes": 49390594048,
+        "handoff_ms": 35.982926026917994
+      },
+      "source": {
+        "total_ms": 28.569866030011326,
+        "first_token": 16,
+        "peak_bytes": 49354370048
+      },
+      "target": {
+        "total_ms": 53.247614996507764,
+        "first_token": 1049,
+        "peak_bytes": 49337965568
+      }
+    }
+  },
+  {
+    "length": 256,
+    "case": "1144e8e1d7fa0a0584f4be637862f321786f049b439fb7b9826301d2eff4d2d5",
+    "position_band": 0,
+    "source_tokens": 250,
+    "target_tokens": 256,
+    "arms": {
+      "target": {
+        "total_ms": 19.724586978554726,
+        "first_token": 4753,
+        "peak_bytes": 49192891904
+      },
+      "source": {
+        "total_ms": 28.732063015922904,
+        "first_token": 2753,
+        "peak_bytes": 49208984064
+      },
+      "transfer": {
+        "total_ms": 62.53041897434741,
+        "source_ms": 26.019937999080867,
+        "alignment_mapping_ms": 15.11810498777777,
+        "receiver_ms": 21.392375987488776,
+        "first_token": 4753,
+        "payload_bytes": 35930112,
+        "native_source_bytes": 41451520,
+        "pre_norm_sidecar_bytes": 20725760,
+        "peak_bytes": 49390135296,
+        "handoff_ms": 35.500519967172295
+      }
+    }
+  },
+  {
+    "length": 256,
+    "case": "fbb1a37e39d83a48c37707f025e44ab47ff1d1738d6da3822b956440d47425b8",
+    "position_band": 1,
+    "source_tokens": 252,
+    "target_tokens": 256,
+    "arms": {
+      "target": {
+        "total_ms": 49.65519602410495,
+        "first_token": 1077,
+        "peak_bytes": 49193409024
+      },
+      "source": {
+        "total_ms": 28.638601943384856,
+        "first_token": 44,
+        "peak_bytes": 49211140608
+      },
+      "transfer": {
+        "total_ms": 92.26716501871124,
+        "source_ms": 25.88389499578625,
+        "alignment_mapping_ms": 14.915117993950844,
+        "receiver_ms": 51.468152028974146,
+        "first_token": 1077,
+        "payload_bytes": 35930112,
+        "native_source_bytes": 41779200,
+        "pre_norm_sidecar_bytes": 20889600,
+        "peak_bytes": 49390594048,
+        "handoff_ms": 35.66692699678242
+      }
+    }
+  },
+  {
+    "length": 256,
+    "case": "1b77f854af9a0f456338bfddd5fb7168e417a74bbf730a5ba434746ef4c4ec74",
+    "position_band": 2,
+    "source_tokens": 248,
+    "target_tokens": 256,
+    "arms": {
+      "transfer": {
+        "total_ms": 122.38691298989579,
+        "source_ms": 56.52642296627164,
+        "alignment_mapping_ms": 14.999994018580765,
+        "receiver_ms": 50.86049600504339,
+        "first_token": 1784,
+        "payload_bytes": 35930112,
+        "native_source_bytes": 41123840,
+        "pre_norm_sidecar_bytes": 20561920,
+        "peak_bytes": 49389676544,
+        "handoff_ms": 35.726981004700065
+      },
+      "target": {
+        "total_ms": 49.02437300188467,
+        "first_token": 1784,
+        "peak_bytes": 49339892736
+      },
+      "source": {
+        "total_ms": 58.791132003534585,
+        "first_token": 785,
+        "peak_bytes": 49355311104
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "d73f814d5adbb66eac4bba0e78e03a675b886218d45d7564e83ad83800a24cf3",
+    "position_band": 2,
+    "source_tokens": 499,
+    "target_tokens": 512,
+    "arms": {
+      "target": {
+        "total_ms": 24.55544500844553,
+        "first_token": 34567,
+        "peak_bytes": 49279393280
+      },
+      "transfer": {
+        "total_ms": 102.9144010390155,
+        "source_ms": 65.76410197885707,
+        "alignment_mapping_ms": 16.24415605328977,
+        "receiver_ms": 20.90614300686866,
+        "first_token": 34567,
+        "payload_bytes": 71581696,
+        "native_source_bytes": 82247680,
+        "pre_norm_sidecar_bytes": 41123840,
+        "peak_bytes": 49657911296,
+        "handoff_ms": 37.06702898489311
+      },
+      "source": {
+        "total_ms": 69.94345400016755,
+        "first_token": 33555,
+        "peak_bytes": 49602443264
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "ca1c188d6700cffae9e94ed82f3807e4d10af58757d54404d92c662d8cdcd6ab",
+    "position_band": 0,
+    "source_tokens": 491,
+    "target_tokens": 511,
+    "arms": {
+      "target": {
+        "total_ms": 55.06433098344132,
+        "first_token": 94173,
+        "peak_bytes": 49278888448
+      },
+      "transfer": {
+        "total_ms": 131.6623329767026,
+        "source_ms": 65.38991304114461,
+        "alignment_mapping_ms": 16.276343958452344,
+        "receiver_ms": 49.99607597710565,
+        "first_token": 94173,
+        "payload_bytes": 71442432,
+        "native_source_bytes": 80936960,
+        "pre_norm_sidecar_bytes": 40468480,
+        "peak_bytes": 49655519232,
+        "handoff_ms": 36.84834501473233
+      },
+      "source": {
+        "total_ms": 71.28229300724342,
+        "first_token": 36125,
+        "peak_bytes": 49596414976
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "205f570a94ca63f624ffda0b9608f749a48003802fa96234d6c0902cd6a292e7",
+    "position_band": 1,
+    "source_tokens": 495,
+    "target_tokens": 511,
+    "arms": {
+      "target": {
+        "total_ms": 58.51466802414507,
+        "first_token": 47569,
+        "peak_bytes": 49279104512
+      },
+      "source": {
+        "total_ms": 38.39822101872414,
+        "first_token": 26972,
+        "peak_bytes": 49311106560
+      },
+      "transfer": {
+        "total_ms": 102.84735995810479,
+        "source_ms": 35.43733397964388,
+        "alignment_mapping_ms": 16.120706975925714,
+        "receiver_ms": 51.289319002535194,
+        "first_token": 31035,
+        "payload_bytes": 71442432,
+        "native_source_bytes": 81592320,
+        "pre_norm_sidecar_bytes": 40796160,
+        "peak_bytes": 49656502272,
+        "handoff_ms": 40.04537797300145
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "b816c2644597903b6498e6baaf75dd8c915ac9d3ae39845dd1573e037799157a",
+    "position_band": 2,
+    "source_tokens": 494,
+    "target_tokens": 512,
+    "arms": {
+      "transfer": {
+        "total_ms": 132.63190700672567,
+        "source_ms": 65.7320769969374,
+        "alignment_mapping_ms": 16.408191004302353,
+        "receiver_ms": 50.49163900548592,
+        "first_token": 60908,
+        "payload_bytes": 71581696,
+        "native_source_bytes": 81428480,
+        "pre_norm_sidecar_bytes": 40714240,
+        "peak_bytes": 49656723456,
+        "handoff_ms": 37.49033098574728
+      },
+      "target": {
+        "total_ms": 24.5824980083853,
+        "first_token": 46107,
+        "peak_bytes": 49572579328
+      },
+      "source": {
+        "total_ms": 71.41550199594349,
+        "first_token": 41198,
+        "peak_bytes": 49599298560
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "23d749401c9e454a3ea6b7792203847be25cc0d3c043e996d50cb80aff654f13",
+    "position_band": 0,
+    "source_tokens": 496,
+    "target_tokens": 512,
+    "arms": {
+      "transfer": {
+        "total_ms": 136.1301359720528,
+        "source_ms": 66.14782998804003,
+        "alignment_mapping_ms": 16.68963802512735,
+        "receiver_ms": 53.29266795888543,
+        "first_token": 1052,
+        "payload_bytes": 71581696,
+        "native_source_bytes": 81756160,
+        "pre_norm_sidecar_bytes": 40878080,
+        "peak_bytes": 49657198592,
+        "handoff_ms": 37.21551800845191
+      },
+      "target": {
+        "total_ms": 61.262021015863866,
+        "first_token": 1052,
+        "peak_bytes": 49575091200
+      },
+      "source": {
+        "total_ms": 68.72808397747576,
+        "first_token": 26972,
+        "peak_bytes": 49601983488
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "99d3c401d87782c125481d0888e0a1ad53d5f535f6062c8047154041feaab478",
+    "position_band": 1,
+    "source_tokens": 503,
+    "target_tokens": 512,
+    "arms": {
+      "transfer": {
+        "total_ms": 133.55385599425063,
+        "source_ms": 67.24019802641124,
+        "alignment_mapping_ms": 16.24974299920723,
+        "receiver_ms": 50.06391496863216,
+        "first_token": 97257,
+        "payload_bytes": 71581696,
+        "native_source_bytes": 82903040,
+        "pre_norm_sidecar_bytes": 41451520,
+        "peak_bytes": 49658861568,
+        "handoff_ms": 37.17070003040135
+      },
+      "target": {
+        "total_ms": 59.17682300787419,
+        "first_token": 97257,
+        "peak_bytes": 49576966144
+      },
+      "source": {
+        "total_ms": 68.60246800351888,
+        "first_token": 11654,
+        "peak_bytes": 49606914048
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "9eddedbe9210323f3865808468d74cf69ab0a0d184ee4995ad722aba67120372",
+    "position_band": 2,
+    "source_tokens": 495,
+    "target_tokens": 511,
+    "arms": {
+      "target": {
+        "total_ms": 24.753831967245787,
+        "first_token": 60390,
+        "peak_bytes": 49279104512
+      },
+      "source": {
+        "total_ms": 69.37453703721985,
+        "first_token": 32227,
+        "peak_bytes": 49311231488
+      },
+      "transfer": {
+        "total_ms": 72.81199202407151,
+        "source_ms": 35.4240849846974,
+        "alignment_mapping_ms": 16.091820027213544,
+        "receiver_ms": 21.29608701216057,
+        "first_token": 60390,
+        "payload_bytes": 71442432,
+        "native_source_bytes": 81592320,
+        "pre_norm_sidecar_bytes": 40796160,
+        "peak_bytes": 49656502272,
+        "handoff_ms": 37.188076006714255
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "df038ae307ddbdb5457e75b312a3a41f30ba3636979fdcd94867dceb8a6793db",
+    "position_band": 0,
+    "source_tokens": 496,
+    "target_tokens": 512,
+    "arms": {
+      "transfer": {
+        "total_ms": 72.84492399776354,
+        "source_ms": 35.57748900493607,
+        "alignment_mapping_ms": 16.10121497651562,
+        "receiver_ms": 21.166220016311854,
+        "first_token": 4753,
+        "payload_bytes": 71581696,
+        "native_source_bytes": 81756160,
+        "pre_norm_sidecar_bytes": 40878080,
+        "peak_bytes": 49657198592,
+        "handoff_ms": 36.34377202251926
+      },
+      "source": {
+        "total_ms": 38.59987395117059,
+        "first_token": 2753,
+        "peak_bytes": 49599971328
+      },
+      "target": {
+        "total_ms": 24.637766007799655,
+        "first_token": 4753,
+        "peak_bytes": 49573070848
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "d175d9968ded9ca2ce73b8e00d00aa8cf78a688bf0ea7fa17ea37013b00cc12c",
+    "position_band": 1,
+    "source_tokens": 499,
+    "target_tokens": 512,
+    "arms": {
+      "target": {
+        "total_ms": 54.44629699923098,
+        "first_token": 118476,
+        "peak_bytes": 49279032832
+      },
+      "transfer": {
+        "total_ms": 103.51682599866763,
+        "source_ms": 35.35640804329887,
+        "alignment_mapping_ms": 16.17334794718772,
+        "receiver_ms": 51.987070008181036,
+        "first_token": 118476,
+        "payload_bytes": 71581696,
+        "native_source_bytes": 82247680,
+        "pre_norm_sidecar_bytes": 41123840,
+        "peak_bytes": 49657911296,
+        "handoff_ms": 37.18854900216684
+      },
+      "source": {
+        "total_ms": 68.37340403581038,
+        "first_token": 47586,
+        "peak_bytes": 49600889856
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "4770d7b7e90cb768d0121b2240a895d528eb136869f790a7d0ee6c61be6dac44",
+    "position_band": 2,
+    "source_tokens": 495,
+    "target_tokens": 511,
+    "arms": {
+      "target": {
+        "total_ms": 55.77275302493945,
+        "first_token": 34895,
+        "peak_bytes": 49278815744
+      },
+      "source": {
+        "total_ms": 68.18872800795361,
+        "first_token": 25018,
+        "peak_bytes": 49310729728
+      },
+      "transfer": {
+        "total_ms": 103.9476310252212,
+        "source_ms": 35.42531398124993,
+        "alignment_mapping_ms": 16.17445203009993,
+        "receiver_ms": 52.34786501387134,
+        "first_token": 34895,
+        "payload_bytes": 71442432,
+        "native_source_bytes": 81592320,
+        "pre_norm_sidecar_bytes": 40796160,
+        "peak_bytes": 49656502272,
+        "handoff_ms": 36.87087894650176
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "8d84083d9e1ef59011d6450a692bd253a42384450283b32d3c6fc91f013e98e9",
+    "position_band": 0,
+    "source_tokens": 497,
+    "target_tokens": 511,
+    "arms": {
+      "target": {
+        "total_ms": 25.240921997465193,
+        "first_token": 78403,
+        "peak_bytes": 49279032832
+      },
+      "source": {
+        "total_ms": 71.04745897231624,
+        "first_token": 53083,
+        "peak_bytes": 49311357440
+      },
+      "transfer": {
+        "total_ms": 132.00680998852476,
+        "source_ms": 65.49201696179807,
+        "alignment_mapping_ms": 16.147128015290946,
+        "receiver_ms": 50.36766501143575,
+        "first_token": 78403,
+        "payload_bytes": 71442432,
+        "native_source_bytes": 81920000,
+        "pre_norm_sidecar_bytes": 40960000,
+        "peak_bytes": 49656993792,
+        "handoff_ms": 37.104095972608775
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "35c605632ed7c41e10b539b8967486e4c6288b30eafaa0f3da18f95007627573",
+    "position_band": 1,
+    "source_tokens": 495,
+    "target_tokens": 510,
+    "arms": {
+      "target": {
+        "total_ms": 54.905814002268016,
+        "first_token": 62082,
+        "peak_bytes": 49280455168
+      },
+      "source": {
+        "total_ms": 38.489092024974525,
+        "first_token": 785,
+        "peak_bytes": 49312110080
+      },
+      "transfer": {
+        "total_ms": 105.74644600274041,
+        "source_ms": 35.42793996166438,
+        "alignment_mapping_ms": 16.118439030833542,
+        "receiver_ms": 54.20006701024249,
+        "first_token": 62082,
+        "payload_bytes": 71303168,
+        "native_source_bytes": 81592320,
+        "pre_norm_sidecar_bytes": 40796160,
+        "peak_bytes": 49656182784,
+        "handoff_ms": 37.45639999397099
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "1ab78975fa28049f124f60af8a893739a1f10d94f3d0656d667e3c0f060e1eb1",
+    "position_band": 2,
+    "source_tokens": 498,
+    "target_tokens": 511,
+    "arms": {
+      "target": {
+        "total_ms": 56.222672981675714,
+        "first_token": 1049,
+        "peak_bytes": 49278599680
+      },
+      "source": {
+        "total_ms": 37.91533299954608,
+        "first_token": 16,
+        "peak_bytes": 49310729728
+      },
+      "transfer": {
+        "total_ms": 131.89549202797934,
+        "source_ms": 65.476908988785,
+        "alignment_mapping_ms": 16.100253036711365,
+        "receiver_ms": 50.31833000248298,
+        "first_token": 1049,
+        "payload_bytes": 71442432,
+        "native_source_bytes": 82083840,
+        "pre_norm_sidecar_bytes": 41041920,
+        "peak_bytes": 49657239552,
+        "handoff_ms": 36.768177000340074
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "1144e8e1d7fa0a0584f4be637862f321786f049b439fb7b9826301d2eff4d2d5",
+    "position_band": 0,
+    "source_tokens": 495,
+    "target_tokens": 512,
+    "arms": {
+      "target": {
+        "total_ms": 24.69899400603026,
+        "first_token": 4753,
+        "peak_bytes": 49279104512
+      },
+      "source": {
+        "total_ms": 38.72323199175298,
+        "first_token": 2753,
+        "peak_bytes": 49311106560
+      },
+      "transfer": {
+        "total_ms": 73.23237403761595,
+        "source_ms": 35.57627601549029,
+        "alignment_mapping_ms": 16.367143020033836,
+        "receiver_ms": 21.288955002091825,
+        "first_token": 4753,
+        "payload_bytes": 71581696,
+        "native_source_bytes": 81592320,
+        "pre_norm_sidecar_bytes": 40796160,
+        "peak_bytes": 49656961024,
+        "handoff_ms": 36.62720898864791
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "fbb1a37e39d83a48c37707f025e44ab47ff1d1738d6da3822b956440d47425b8",
+    "position_band": 1,
+    "source_tokens": 494,
+    "target_tokens": 507,
+    "arms": {
+      "target": {
+        "total_ms": 24.706105003133416,
+        "first_token": 1077,
+        "peak_bytes": 49278888448
+      },
+      "source": {
+        "total_ms": 38.60533400438726,
+        "first_token": 44,
+        "peak_bytes": 49311231488
+      },
+      "transfer": {
+        "total_ms": 103.78804098581895,
+        "source_ms": 35.38623597705737,
+        "alignment_mapping_ms": 16.262259043287486,
+        "receiver_ms": 52.1395459654741,
+        "first_token": 1077,
+        "payload_bytes": 70885376,
+        "native_source_bytes": 81428480,
+        "pre_norm_sidecar_bytes": 40714240,
+        "peak_bytes": 49654880256,
+        "handoff_ms": 37.4703670386225
+      }
+    }
+  },
+  {
+    "length": 512,
+    "case": "1b77f854af9a0f456338bfddd5fb7168e417a74bbf730a5ba434746ef4c4ec74",
+    "position_band": 2,
+    "source_tokens": 494,
+    "target_tokens": 512,
+    "arms": {
+      "source": {
+        "total_ms": 38.6774719809182,
+        "first_token": 785,
+        "peak_bytes": 49311482368
+      },
+      "target": {
+        "total_ms": 55.16171298222616,
+        "first_token": 1784,
+        "peak_bytes": 49280350720
+      },
+      "transfer": {
+        "total_ms": 105.09964899392799,
+        "source_ms": 35.76355299446732,
+        "alignment_mapping_ms": 17.348583962302655,
+        "receiver_ms": 51.98751203715801,
+        "first_token": 1784,
+        "payload_bytes": 71581696,
+        "native_source_bytes": 81428480,
+        "pre_norm_sidecar_bytes": 40714240,
+        "peak_bytes": 49656723456,
+        "handoff_ms": 36.38342703925446
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "d73f814d5adbb66eac4bba0e78e03a675b886218d45d7564e83ad83800a24cf3",
+    "position_band": 2,
+    "source_tokens": 1019,
+    "target_tokens": 1024,
+    "arms": {
+      "source": {
+        "total_ms": 98.36076298961416,
+        "first_token": 33555,
+        "peak_bytes": 49451421184
+      },
+      "target": {
+        "total_ms": 68.38877400150523,
+        "first_token": 34567,
+        "peak_bytes": 49392512512
+      },
+      "transfer": {
+        "total_ms": 160.36045097280294,
+        "source_ms": 90.07395803928375,
+        "alignment_mapping_ms": 19.763608928769827,
+        "receiver_ms": 50.52288400474936,
+        "first_token": 34567,
+        "payload_bytes": 142884864,
+        "native_source_bytes": 167444480,
+        "pre_norm_sidecar_bytes": 83722240,
+        "peak_bytes": 50199480320,
+        "handoff_ms": 40.016875020228326
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "ca1c188d6700cffae9e94ed82f3807e4d10af58757d54404d92c662d8cdcd6ab",
+    "position_band": 0,
+    "source_tokens": 1012,
+    "target_tokens": 1021,
+    "arms": {
+      "transfer": {
+        "total_ms": 133.14447196898982,
+        "source_ms": 60.52599096437916,
+        "alignment_mapping_ms": 20.54601802956313,
+        "receiver_ms": 52.07246297504753,
+        "first_token": 94173,
+        "payload_bytes": 142467072,
+        "native_source_bytes": 166297600,
+        "pre_norm_sidecar_bytes": 83148800,
+        "peak_bytes": 50199214080,
+        "handoff_ms": 41.42129997489974
+      },
+      "source": {
+        "total_ms": 95.51214304519817,
+        "first_token": 36125,
+        "peak_bytes": 50033259520
+      },
+      "target": {
+        "total_ms": 67.8714609821327,
+        "first_token": 94173,
+        "peak_bytes": 49978073088
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "205f570a94ca63f624ffda0b9608f749a48003802fa96234d6c0902cd6a292e7",
+    "position_band": 1,
+    "source_tokens": 1017,
+    "target_tokens": 1023,
+    "arms": {
+      "target": {
+        "total_ms": 68.34477698430419,
+        "first_token": 31035,
+        "peak_bytes": 49391478272
+      },
+      "source": {
+        "total_ms": 65.42270100908354,
+        "first_token": 26972,
+        "peak_bytes": 49446582784
+      },
+      "transfer": {
+        "total_ms": 165.06191599182785,
+        "source_ms": 93.63439294975251,
+        "alignment_mapping_ms": 20.454447017982602,
+        "receiver_ms": 50.973076024092734,
+        "first_token": 31035,
+        "payload_bytes": 142745600,
+        "native_source_bytes": 167116800,
+        "pre_norm_sidecar_bytes": 83558400,
+        "peak_bytes": 50199369728,
+        "handoff_ms": 40.66371597582474
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "b816c2644597903b6498e6baaf75dd8c915ac9d3ae39845dd1573e037799157a",
+    "position_band": 2,
+    "source_tokens": 1017,
+    "target_tokens": 1023,
+    "arms": {
+      "transfer": {
+        "total_ms": 132.1379630244337,
+        "source_ms": 60.49089500447735,
+        "alignment_mapping_ms": 20.25817905087024,
+        "receiver_ms": 51.38888896908611,
+        "first_token": 60908,
+        "payload_bytes": 142745600,
+        "native_source_bytes": 167116800,
+        "pre_norm_sidecar_bytes": 83558400,
+        "peak_bytes": 50199369728,
+        "handoff_ms": 39.64688099222258
+      },
+      "source": {
+        "total_ms": 65.35042403265834,
+        "first_token": 41198,
+        "peak_bytes": 50035559424
+      },
+      "target": {
+        "total_ms": 68.25061299605295,
+        "first_token": 60908,
+        "peak_bytes": 49978611712
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "23d749401c9e454a3ea6b7792203847be25cc0d3c043e996d50cb80aff654f13",
+    "position_band": 0,
+    "source_tokens": 1020,
+    "target_tokens": 1024,
+    "arms": {
+      "transfer": {
+        "total_ms": 165.79600295517594,
+        "source_ms": 91.28205198794603,
+        "alignment_mapping_ms": 20.063854986801744,
+        "receiver_ms": 54.45009598042816,
+        "first_token": 1052,
+        "payload_bytes": 142884864,
+        "native_source_bytes": 167608320,
+        "pre_norm_sidecar_bytes": 83804160,
+        "peak_bytes": 50199414784,
+        "handoff_ms": 41.29670700058341
+      },
+      "target": {
+        "total_ms": 70.88175194803625,
+        "first_token": 1052,
+        "peak_bytes": 49981983744
+      },
+      "source": {
+        "total_ms": 98.64487498998642,
+        "first_token": 26972,
+        "peak_bytes": 50038365184
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "99d3c401d87782c125481d0888e0a1ad53d5f535f6062c8047154041feaab478",
+    "position_band": 1,
+    "source_tokens": 1022,
+    "target_tokens": 1024,
+    "arms": {
+      "transfer": {
+        "total_ms": 176.1721089715138,
+        "source_ms": 105.16171803465113,
+        "alignment_mapping_ms": 19.93740093894303,
+        "receiver_ms": 51.07298999791965,
+        "first_token": 97257,
+        "payload_bytes": 142884864,
+        "native_source_bytes": 167936000,
+        "pre_norm_sidecar_bytes": 83968000,
+        "peak_bytes": 50199562240,
+        "handoff_ms": 40.372503048274666
+      },
+      "target": {
+        "total_ms": 69.4659540313296,
+        "first_token": 97257,
+        "peak_bytes": 49981853696
+      },
+      "source": {
+        "total_ms": 97.43604500545189,
+        "first_token": 11654,
+        "peak_bytes": 50039403520
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "9eddedbe9210323f3865808468d74cf69ab0a0d184ee4995ad722aba67120372",
+    "position_band": 2,
+    "source_tokens": 1018,
+    "target_tokens": 1024,
+    "arms": {
+      "target": {
+        "total_ms": 38.43669599154964,
+        "first_token": 60390,
+        "peak_bytes": 49391737344
+      },
+      "transfer": {
+        "total_ms": 161.40975803136826,
+        "source_ms": 91.3151649874635,
+        "alignment_mapping_ms": 19.936016062274575,
+        "receiver_ms": 50.158576981630176,
+        "first_token": 60390,
+        "payload_bytes": 142884864,
+        "native_source_bytes": 167280640,
+        "pre_norm_sidecar_bytes": 83640320,
+        "peak_bytes": 50199545856,
+        "handoff_ms": 39.88813003525138
+      },
+      "source": {
+        "total_ms": 95.50604299874976,
+        "first_token": 32227,
+        "peak_bytes": 50036092928
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "df038ae307ddbdb5457e75b312a3a41f30ba3636979fdcd94867dceb8a6793db",
+    "position_band": 0,
+    "source_tokens": 1012,
+    "target_tokens": 1022,
+    "arms": {
+      "source": {
+        "total_ms": 95.57796997250989,
+        "first_token": 2753,
+        "peak_bytes": 49445033472
+      },
+      "transfer": {
+        "total_ms": 134.6031569992192,
+        "source_ms": 60.26506202761084,
+        "alignment_mapping_ms": 19.981112971436232,
+        "receiver_ms": 54.35698200017214,
+        "first_token": 4753,
+        "payload_bytes": 142606336,
+        "native_source_bytes": 166297600,
+        "pre_norm_sidecar_bytes": 83148800,
+        "peak_bytes": 50199455744,
+        "handoff_ms": 43.74157800339162
+      },
+      "target": {
+        "total_ms": 68.10332299210131,
+        "first_token": 4753,
+        "peak_bytes": 49978717184
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "d175d9968ded9ca2ce73b8e00d00aa8cf78a688bf0ea7fa17ea37013b00cc12c",
+    "position_band": 1,
+    "source_tokens": 1018,
+    "target_tokens": 1024,
+    "arms": {
+      "target": {
+        "total_ms": 38.28471596352756,
+        "first_token": 118476,
+        "peak_bytes": 49391220224
+      },
+      "transfer": {
+        "total_ms": 133.47512303153053,
+        "source_ms": 60.7739039696753,
+        "alignment_mapping_ms": 20.482518069911748,
+        "receiver_ms": 52.21870099194348,
+        "first_token": 118476,
+        "payload_bytes": 142884864,
+        "native_source_bytes": 167280640,
+        "pre_norm_sidecar_bytes": 83640320,
+        "peak_bytes": 50199545856,
+        "handoff_ms": 40.515100001357496
+      },
+      "source": {
+        "total_ms": 65.73666899930686,
+        "first_token": 47586,
+        "peak_bytes": 50035661824
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "4770d7b7e90cb768d0121b2240a895d528eb136869f790a7d0ee6c61be6dac44",
+    "position_band": 2,
+    "source_tokens": 1018,
+    "target_tokens": 1024,
+    "arms": {
+      "source": {
+        "total_ms": 65.76798600144684,
+        "first_token": 25018,
+        "peak_bytes": 49445963264
+      },
+      "transfer": {
+        "total_ms": 132.9739509965293,
+        "source_ms": 60.972550010774285,
+        "alignment_mapping_ms": 20.36539895925671,
+        "receiver_ms": 51.63600202649832,
+        "first_token": 34895,
+        "payload_bytes": 142884864,
+        "native_source_bytes": 167280640,
+        "pre_norm_sidecar_bytes": 83640320,
+        "peak_bytes": 50199545856,
+        "handoff_ms": 40.27782997582108
+      },
+      "target": {
+        "total_ms": 69.43091098219156,
+        "first_token": 34895,
+        "peak_bytes": 49978131456
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "8d84083d9e1ef59011d6450a692bd253a42384450283b32d3c6fc91f013e98e9",
+    "position_band": 0,
+    "source_tokens": 1015,
+    "target_tokens": 1022,
+    "arms": {
+      "target": {
+        "total_ms": 38.386965985409915,
+        "first_token": 78403,
+        "peak_bytes": 49390961152
+      },
+      "transfer": {
+        "total_ms": 131.94035697961226,
+        "source_ms": 90.56382300332189,
+        "alignment_mapping_ms": 20.218411984387785,
+        "receiver_ms": 21.15812199190259,
+        "first_token": 78403,
+        "payload_bytes": 142606336,
+        "native_source_bytes": 166789120,
+        "pre_norm_sidecar_bytes": 83394560,
+        "peak_bytes": 50199259136,
+        "handoff_ms": 39.71001296304166
+      },
+      "source": {
+        "total_ms": 65.44409599155188,
+        "first_token": 53083,
+        "peak_bytes": 50035193856
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "35c605632ed7c41e10b539b8967486e4c6288b30eafaa0f3da18f95007627573",
+    "position_band": 1,
+    "source_tokens": 1014,
+    "target_tokens": 1023,
+    "arms": {
+      "source": {
+        "total_ms": 102.4319040006958,
+        "first_token": 785,
+        "peak_bytes": 49451211264
+      },
+      "target": {
+        "total_ms": 68.64226999459788,
+        "first_token": 62082,
+        "peak_bytes": 49393288704
+      },
+      "transfer": {
+        "total_ms": 160.68473004270345,
+        "source_ms": 90.22918302798644,
+        "alignment_mapping_ms": 19.948265980929136,
+        "receiver_ms": 50.507281033787876,
+        "first_token": 62082,
+        "payload_bytes": 142745600,
+        "native_source_bytes": 166625280,
+        "pre_norm_sidecar_bytes": 83312640,
+        "peak_bytes": 50199566336,
+        "handoff_ms": 40.03014601767063
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "1ab78975fa28049f124f60af8a893739a1f10d94f3d0656d667e3c0f060e1eb1",
+    "position_band": 2,
+    "source_tokens": 1017,
+    "target_tokens": 1024,
+    "arms": {
+      "transfer": {
+        "total_ms": 132.70172500051558,
+        "source_ms": 60.5058740475215,
+        "alignment_mapping_ms": 20.00598795711994,
+        "receiver_ms": 52.18986299587414,
+        "first_token": 1049,
+        "payload_bytes": 142884864,
+        "native_source_bytes": 167116800,
+        "pre_norm_sidecar_bytes": 83558400,
+        "peak_bytes": 50199611392,
+        "handoff_ms": 40.397934964857996
+      },
+      "target": {
+        "total_ms": 69.61584504460916,
+        "first_token": 1049,
+        "peak_bytes": 49977404416
+      },
+      "source": {
+        "total_ms": 96.44622297491878,
+        "first_token": 16,
+        "peak_bytes": 50032201728
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "1144e8e1d7fa0a0584f4be637862f321786f049b439fb7b9826301d2eff4d2d5",
+    "position_band": 0,
+    "source_tokens": 1014,
+    "target_tokens": 1020,
+    "arms": {
+      "transfer": {
+        "total_ms": 131.97644095635042,
+        "source_ms": 60.5237859999761,
+        "alignment_mapping_ms": 19.936179975047708,
+        "receiver_ms": 51.51647498132661,
+        "first_token": 4753,
+        "payload_bytes": 142327808,
+        "native_source_bytes": 166625280,
+        "pre_norm_sidecar_bytes": 83312640,
+        "peak_bytes": 50198841344,
+        "handoff_ms": 39.880464028101414
+      },
+      "target": {
+        "total_ms": 68.29188199480996,
+        "first_token": 4753,
+        "peak_bytes": 49978281984
+      },
+      "source": {
+        "total_ms": 95.09538300335407,
+        "first_token": 2753,
+        "peak_bytes": 50034146304
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "fbb1a37e39d83a48c37707f025e44ab47ff1d1738d6da3822b956440d47425b8",
+    "position_band": 1,
+    "source_tokens": 1017,
+    "target_tokens": 1023,
+    "arms": {
+      "target": {
+        "total_ms": 38.488113961648196,
+        "first_token": 1077,
+        "peak_bytes": 49391737344
+      },
+      "source": {
+        "total_ms": 65.6367979827337,
+        "first_token": 44,
+        "peak_bytes": 49447202304
+      },
+      "transfer": {
+        "total_ms": 132.77517800452188,
+        "source_ms": 60.64451398560777,
+        "alignment_mapping_ms": 20.667792996391654,
+        "receiver_ms": 51.46287102252245,
+        "first_token": 1077,
+        "payload_bytes": 142745600,
+        "native_source_bytes": 167116800,
+        "pre_norm_sidecar_bytes": 83558400,
+        "peak_bytes": 50199369728,
+        "handoff_ms": 40.30433500884101
+      }
+    }
+  },
+  {
+    "length": 1024,
+    "case": "1b77f854af9a0f456338bfddd5fb7168e417a74bbf730a5ba434746ef4c4ec74",
+    "position_band": 2,
+    "source_tokens": 1014,
+    "target_tokens": 1024,
+    "arms": {
+      "target": {
+        "total_ms": 68.25930200284347,
+        "first_token": 1784,
+        "peak_bytes": 49392771584
+      },
+      "transfer": {
+        "total_ms": 131.47207297151908,
+        "source_ms": 60.17900601727888,
+        "alignment_mapping_ms": 19.880685955286026,
+        "receiver_ms": 51.41238099895418,
+        "first_token": 1784,
+        "payload_bytes": 142884864,
+        "native_source_bytes": 166625280,
+        "pre_norm_sidecar_bytes": 83312640,
+        "peak_bytes": 50199808000,
+        "handoff_ms": 40.44932499527931
+      },
+      "source": {
+        "total_ms": 95.43377399677411,
+        "first_token": 785,
+        "peak_bytes": 50036073472
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "d73f814d5adbb66eac4bba0e78e03a675b886218d45d7564e83ad83800a24cf3",
+    "position_band": 2,
+    "source_tokens": 2042,
+    "target_tokens": 2048,
+    "arms": {
+      "source": {
+        "total_ms": 150.22883197525516,
+        "first_token": 33555,
+        "peak_bytes": 49766324736
+      },
+      "transfer": {
+        "total_ms": 199.20277502387762,
+        "source_ms": 147.33279903884977,
+        "alignment_mapping_ms": 30.63080395804718,
+        "receiver_ms": 21.23917202698067,
+        "first_token": 34567,
+        "payload_bytes": 285491200,
+        "native_source_bytes": 335052800,
+        "pre_norm_sidecar_bytes": 167526400,
+        "peak_bytes": 51277363200,
+        "handoff_ms": 50.001508032437414
+      },
+      "target": {
+        "total_ms": 71.03112200275064,
+        "first_token": 34567,
+        "peak_bytes": 50831679488
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "ca1c188d6700cffae9e94ed82f3807e4d10af58757d54404d92c662d8cdcd6ab",
+    "position_band": 0,
+    "source_tokens": 2037,
+    "target_tokens": 2046,
+    "arms": {
+      "target": {
+        "total_ms": 100.28260899707675,
+        "first_token": 94173,
+        "peak_bytes": 49655225856
+      },
+      "transfer": {
+        "total_ms": 229.09997397800907,
+        "source_ms": 148.6478649894707,
+        "alignment_mapping_ms": 30.180422007106245,
+        "receiver_ms": 50.27168698143214,
+        "first_token": 94173,
+        "payload_bytes": 285212672,
+        "native_source_bytes": 334233600,
+        "pre_norm_sidecar_bytes": 167116800,
+        "peak_bytes": 51276744704,
+        "handoff_ms": 49.819281965028495
+      },
+      "source": {
+        "total_ms": 147.3748540156521,
+        "first_token": 36125,
+        "peak_bytes": 50936262656
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "205f570a94ca63f624ffda0b9608f749a48003802fa96234d6c0902cd6a292e7",
+    "position_band": 1,
+    "source_tokens": 2043,
+    "target_tokens": 2048,
+    "arms": {
+      "transfer": {
+        "total_ms": 227.73259197128937,
+        "source_ms": 146.9685829943046,
+        "alignment_mapping_ms": 30.49627400469035,
+        "receiver_ms": 50.26773497229442,
+        "first_token": 31035,
+        "payload_bytes": 285491200,
+        "native_source_bytes": 335216640,
+        "pre_norm_sidecar_bytes": 167608320,
+        "peak_bytes": 51277347328,
+        "handoff_ms": 49.90561900194734
+      },
+      "source": {
+        "total_ms": 148.23504799278453,
+        "first_token": 26972,
+        "peak_bytes": 50938804736
+      },
+      "target": {
+        "total_ms": 100.88391503086314,
+        "first_token": 31035,
+        "peak_bytes": 50830923264
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "b816c2644597903b6498e6baaf75dd8c915ac9d3ae39845dd1573e037799157a",
+    "position_band": 2,
+    "source_tokens": 2040,
+    "target_tokens": 2048,
+    "arms": {
+      "source": {
+        "total_ms": 118.26033401302993,
+        "first_token": 41198,
+        "peak_bytes": 49763483136
+      },
+      "target": {
+        "total_ms": 100.4729819833301,
+        "first_token": 46107,
+        "peak_bytes": 49656260096
+      },
+      "transfer": {
+        "total_ms": 200.43975301086903,
+        "source_ms": 118.17170702852309,
+        "alignment_mapping_ms": 31.077608990017325,
+        "receiver_ms": 51.190436992328614,
+        "first_token": 60908,
+        "payload_bytes": 285491200,
+        "native_source_bytes": 334725120,
+        "pre_norm_sidecar_bytes": 167362560,
+        "peak_bytes": 51277395968,
+        "handoff_ms": 49.87408802844584
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "23d749401c9e454a3ea6b7792203847be25cc0d3c043e996d50cb80aff654f13",
+    "position_band": 0,
+    "source_tokens": 2042,
+    "target_tokens": 2048,
+    "arms": {
+      "source": {
+        "total_ms": 154.45924398954958,
+        "first_token": 26972,
+        "peak_bytes": 49767974400
+      },
+      "transfer": {
+        "total_ms": 200.0852210330777,
+        "source_ms": 117.57311504334211,
+        "alignment_mapping_ms": 30.45990999089554,
+        "receiver_ms": 52.052195998840034,
+        "first_token": 1052,
+        "payload_bytes": 285491200,
+        "native_source_bytes": 335052800,
+        "pre_norm_sidecar_bytes": 167526400,
+        "peak_bytes": 51277363712,
+        "handoff_ms": 50.2836550003849
+      },
+      "target": {
+        "total_ms": 106.07731301570311,
+        "first_token": 1052,
+        "peak_bytes": 50833219072
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "99d3c401d87782c125481d0888e0a1ad53d5f535f6062c8047154041feaab478",
+    "position_band": 1,
+    "source_tokens": 2045,
+    "target_tokens": 2047,
+    "arms": {
+      "transfer": {
+        "total_ms": 230.9096300159581,
+        "source_ms": 149.6595200151205,
+        "alignment_mapping_ms": 30.606251035351306,
+        "receiver_ms": 50.64385896548629,
+        "first_token": 97257,
+        "payload_bytes": 285351936,
+        "native_source_bytes": 335544320,
+        "pre_norm_sidecar_bytes": 167772160,
+        "peak_bytes": 51276995072,
+        "handoff_ms": 50.69728899979964
+      },
+      "source": {
+        "total_ms": 155.55962803773582,
+        "first_token": 11654,
+        "peak_bytes": 50943004160
+      },
+      "target": {
+        "total_ms": 72.60119199054316,
+        "first_token": 97257,
+        "peak_bytes": 50833100288
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "9eddedbe9210323f3865808468d74cf69ab0a0d184ee4995ad722aba67120372",
+    "position_band": 2,
+    "source_tokens": 2040,
+    "target_tokens": 2048,
+    "arms": {
+      "target": {
+        "total_ms": 70.49966300837696,
+        "first_token": 60390,
+        "peak_bytes": 49656519168
+      },
+      "source": {
+        "total_ms": 150.39348701247945,
+        "first_token": 32227,
+        "peak_bytes": 49763793408
+      },
+      "transfer": {
+        "total_ms": 171.50514299282804,
+        "source_ms": 118.75622801017016,
+        "alignment_mapping_ms": 31.70144895557314,
+        "receiver_ms": 21.047466027084738,
+        "first_token": 60390,
+        "payload_bytes": 285491200,
+        "native_source_bytes": 334725120,
+        "pre_norm_sidecar_bytes": 167362560,
+        "peak_bytes": 51277395968,
+        "handoff_ms": 50.11856200871989
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "df038ae307ddbdb5457e75b312a3a41f30ba3636979fdcd94867dceb8a6793db",
+    "position_band": 0,
+    "source_tokens": 2036,
+    "target_tokens": 2044,
+    "arms": {
+      "transfer": {
+        "total_ms": 226.99331701733172,
+        "source_ms": 146.499902009964,
+        "alignment_mapping_ms": 30.471717996988446,
+        "receiver_ms": 50.021697010379285,
+        "first_token": 4753,
+        "payload_bytes": 284934144,
+        "native_source_bytes": 334069760,
+        "pre_norm_sidecar_bytes": 167034880,
+        "peak_bytes": 51276183552,
+        "handoff_ms": 50.15352199552581
+      },
+      "source": {
+        "total_ms": 150.0874889898114,
+        "first_token": 2753,
+        "peak_bytes": 50936481792
+      },
+      "target": {
+        "total_ms": 70.56726102018729,
+        "first_token": 4753,
+        "peak_bytes": 50829611008
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "d175d9968ded9ca2ce73b8e00d00aa8cf78a688bf0ea7fa17ea37013b00cc12c",
+    "position_band": 1,
+    "source_tokens": 2040,
+    "target_tokens": 2048,
+    "arms": {
+      "target": {
+        "total_ms": 100.32353299902752,
+        "first_token": 118476,
+        "peak_bytes": 49656002048
+      },
+      "source": {
+        "total_ms": 148.12873397022486,
+        "first_token": 47586,
+        "peak_bytes": 49763173888
+      },
+      "transfer": {
+        "total_ms": 201.53104298515245,
+        "source_ms": 117.37757502123713,
+        "alignment_mapping_ms": 30.479797977022827,
+        "receiver_ms": 53.67366998689249,
+        "first_token": 118476,
+        "payload_bytes": 285491200,
+        "native_source_bytes": 334725120,
+        "pre_norm_sidecar_bytes": 167362560,
+        "peak_bytes": 51277395968,
+        "handoff_ms": 51.962041994556785
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "4770d7b7e90cb768d0121b2240a895d528eb136869f790a7d0ee6c61be6dac44",
+    "position_band": 2,
+    "source_tokens": 2040,
+    "target_tokens": 2048,
+    "arms": {
+      "source": {
+        "total_ms": 147.35908899456263,
+        "first_token": 25018,
+        "peak_bytes": 49762554368
+      },
+      "target": {
+        "total_ms": 100.5509719834663,
+        "first_token": 34895,
+        "peak_bytes": 49655484928
+      },
+      "transfer": {
+        "total_ms": 202.81922398135066,
+        "source_ms": 117.70249396795407,
+        "alignment_mapping_ms": 30.33719299128279,
+        "receiver_ms": 54.7795370221138,
+        "first_token": 34895,
+        "payload_bytes": 285491200,
+        "native_source_bytes": 334725120,
+        "pre_norm_sidecar_bytes": 167362560,
+        "peak_bytes": 51277395968,
+        "handoff_ms": 50.33128598006442
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "8d84083d9e1ef59011d6450a692bd253a42384450283b32d3c6fc91f013e98e9",
+    "position_band": 0,
+    "source_tokens": 2042,
+    "target_tokens": 2048,
+    "arms": {
+      "transfer": {
+        "total_ms": 169.0778440097347,
+        "source_ms": 117.76842101244256,
+        "alignment_mapping_ms": 30.324391031172127,
+        "receiver_ms": 20.985031966120005,
+        "first_token": 78403,
+        "payload_bytes": 285491200,
+        "native_source_bytes": 335052800,
+        "pre_norm_sidecar_bytes": 167526400,
+        "peak_bytes": 51277363200,
+        "handoff_ms": 50.009182014036924
+      },
+      "source": {
+        "total_ms": 148.0674449703656,
+        "first_token": 53083,
+        "peak_bytes": 50938483712
+      },
+      "target": {
+        "total_ms": 70.93008200172335,
+        "first_token": 78403,
+        "peak_bytes": 50830657536
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "35c605632ed7c41e10b539b8967486e4c6288b30eafaa0f3da18f95007627573",
+    "position_band": 1,
+    "source_tokens": 2037,
+    "target_tokens": 2044,
+    "arms": {
+      "target": {
+        "total_ms": 71.11876003909856,
+        "first_token": 62082,
+        "peak_bytes": 49657294336
+      },
+      "source": {
+        "total_ms": 118.83690301328897,
+        "first_token": 785,
+        "peak_bytes": 49766050304
+      },
+      "transfer": {
+        "total_ms": 200.47566195717081,
+        "source_ms": 118.16302197985351,
+        "alignment_mapping_ms": 30.933951027691364,
+        "receiver_ms": 51.37868894962594,
+        "first_token": 62082,
+        "payload_bytes": 284934144,
+        "native_source_bytes": 334233600,
+        "pre_norm_sidecar_bytes": 167116800,
+        "peak_bytes": 51276179456,
+        "handoff_ms": 49.82005798956379
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "1ab78975fa28049f124f60af8a893739a1f10d94f3d0656d667e3c0f060e1eb1",
+    "position_band": 2,
+    "source_tokens": 2039,
+    "target_tokens": 2045,
+    "arms": {
+      "source": {
+        "total_ms": 147.4986330140382,
+        "first_token": 16,
+        "peak_bytes": 49761315328
+      },
+      "target": {
+        "total_ms": 100.47574300551787,
+        "first_token": 1049,
+        "peak_bytes": 49653933568
+      },
+      "transfer": {
+        "total_ms": 232.20890999073163,
+        "source_ms": 149.26336100324988,
+        "alignment_mapping_ms": 30.51274997415021,
+        "receiver_ms": 52.43279901333153,
+        "first_token": 1049,
+        "payload_bytes": 285073408,
+        "native_source_bytes": 334561280,
+        "pre_norm_sidecar_bytes": 167280640,
+        "peak_bytes": 51276453888,
+        "handoff_ms": 50.83840398583561
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "1144e8e1d7fa0a0584f4be637862f321786f049b439fb7b9826301d2eff4d2d5",
+    "position_band": 0,
+    "source_tokens": 2041,
+    "target_tokens": 2048,
+    "arms": {
+      "target": {
+        "total_ms": 70.526295050513,
+        "first_token": 4753,
+        "peak_bytes": 49656260096
+      },
+      "source": {
+        "total_ms": 118.21824801154435,
+        "first_token": 2753,
+        "peak_bytes": 49763793408
+      },
+      "transfer": {
+        "total_ms": 201.09335001325235,
+        "source_ms": 146.85396698769182,
+        "alignment_mapping_ms": 30.51855502417311,
+        "receiver_ms": 23.720828001387417,
+        "first_token": 4753,
+        "payload_bytes": 285491200,
+        "native_source_bytes": 334888960,
+        "pre_norm_sidecar_bytes": 167444480,
+        "peak_bytes": 51277379584,
+        "handoff_ms": 49.87275699386373
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "fbb1a37e39d83a48c37707f025e44ab47ff1d1738d6da3822b956440d47425b8",
+    "position_band": 1,
+    "source_tokens": 2043,
+    "target_tokens": 2048,
+    "arms": {
+      "source": {
+        "total_ms": 118.70141298277304,
+        "first_token": 44,
+        "peak_bytes": 49766050304
+      },
+      "target": {
+        "total_ms": 70.26427099481225,
+        "first_token": 1077,
+        "peak_bytes": 49656777216
+      },
+      "transfer": {
+        "total_ms": 171.36562697123736,
+        "source_ms": 119.16099401423708,
+        "alignment_mapping_ms": 30.93405393883586,
+        "receiver_ms": 21.270579018164426,
+        "first_token": 1077,
+        "payload_bytes": 285491200,
+        "native_source_bytes": 335216640,
+        "pre_norm_sidecar_bytes": 167608320,
+        "peak_bytes": 51277347328,
+        "handoff_ms": 49.956160015426576
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "case": "1b77f854af9a0f456338bfddd5fb7168e417a74bbf730a5ba434746ef4c4ec74",
+    "position_band": 2,
+    "source_tokens": 2039,
+    "target_tokens": 2048,
+    "arms": {
+      "transfer": {
+        "total_ms": 199.58611496258527,
+        "source_ms": 117.02725797658786,
+        "alignment_mapping_ms": 30.99322400521487,
+        "receiver_ms": 51.56563298078254,
+        "first_token": 1784,
+        "payload_bytes": 285491200,
+        "native_source_bytes": 334561280,
+        "pre_norm_sidecar_bytes": 167280640,
+        "peak_bytes": 51277412352,
+        "handoff_ms": 49.901173973921686
+      },
+      "source": {
+        "total_ms": 119.24380896380171,
+        "first_token": 785,
+        "peak_bytes": 50938796032
+      },
+      "target": {
+        "total_ms": 100.97047296585515,
+        "first_token": 1784,
+        "peak_bytes": 50831948800
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "d73f814d5adbb66eac4bba0e78e03a675b886218d45d7564e83ad83800a24cf3",
+    "position_band": 2,
+    "source_tokens": 4036,
+    "target_tokens": 4094,
+    "arms": {
+      "target": {
+        "total_ms": 139.9656040011905,
+        "first_token": 34567,
+        "peak_bytes": 50188401152
+      },
+      "transfer": {
+        "total_ms": 370.6014230265282,
+        "source_ms": 260.461108002346,
+        "alignment_mapping_ms": 58.661638002377,
+        "receiver_ms": 51.4786770218052,
+        "first_token": 34567,
+        "payload_bytes": 570425344,
+        "native_source_bytes": 661749760,
+        "pre_norm_sidecar_bytes": 330874880,
+        "peak_bytes": 53427121152,
+        "handoff_ms": 78.86893500108272
+      },
+      "source": {
+        "total_ms": 229.81672099558637,
+        "first_token": 33555,
+        "peak_bytes": 52731578368
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "ca1c188d6700cffae9e94ed82f3807e4d10af58757d54404d92c662d8cdcd6ab",
+    "position_band": 0,
+    "source_tokens": 4035,
+    "target_tokens": 4095,
+    "arms": {
+      "target": {
+        "total_ms": 169.13761000614613,
+        "first_token": 94173,
+        "peak_bytes": 50187116032
+      },
+      "transfer": {
+        "total_ms": 346.46961401449516,
+        "source_ms": 233.11329900752753,
+        "alignment_mapping_ms": 58.45546402269974,
+        "receiver_ms": 54.90085098426789,
+        "first_token": 94173,
+        "payload_bytes": 570564608,
+        "native_source_bytes": 661585920,
+        "pre_norm_sidecar_bytes": 330792960,
+        "peak_bytes": 53427264512,
+        "handoff_ms": 81.08049799920991
+      },
+      "source": {
+        "total_ms": 260.473765025381,
+        "first_token": 36125,
+        "peak_bytes": 52730366976
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "205f570a94ca63f624ffda0b9608f749a48003802fa96234d6c0902cd6a292e7",
+    "position_band": 1,
+    "source_tokens": 4039,
+    "target_tokens": 4096,
+    "arms": {
+      "source": {
+        "total_ms": 260.7349220197648,
+        "first_token": 26972,
+        "peak_bytes": 50388048384
+      },
+      "transfer": {
+        "total_ms": 376.401738030836,
+        "source_ms": 261.07033900916576,
+        "alignment_mapping_ms": 58.848485990893096,
+        "receiver_ms": 56.48291303077713,
+        "first_token": 31035,
+        "payload_bytes": 570703872,
+        "native_source_bytes": 662241280,
+        "pre_norm_sidecar_bytes": 331120640,
+        "peak_bytes": 53427899392,
+        "handoff_ms": 83.67778197862208
+      },
+      "target": {
+        "total_ms": 167.41363803157583,
+        "first_token": 31035,
+        "peak_bytes": 52533338624
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "b816c2644597903b6498e6baaf75dd8c915ac9d3ae39845dd1573e037799157a",
+    "position_band": 2,
+    "source_tokens": 4038,
+    "target_tokens": 4096,
+    "arms": {
+      "target": {
+        "total_ms": 167.3623050446622,
+        "first_token": 46107,
+        "peak_bytes": 50187887104
+      },
+      "source": {
+        "total_ms": 264.2279610154219,
+        "first_token": 41198,
+        "peak_bytes": 50387969536
+      },
+      "transfer": {
+        "total_ms": 371.26174703007564,
+        "source_ms": 261.2224790500477,
+        "alignment_mapping_ms": 58.53996297810227,
+        "receiver_ms": 51.49930500192568,
+        "first_token": 60908,
+        "payload_bytes": 570703872,
+        "native_source_bytes": 662077440,
+        "pre_norm_sidecar_bytes": 331038720,
+        "peak_bytes": 53427801088,
+        "handoff_ms": 78.56173499021679
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "23d749401c9e454a3ea6b7792203847be25cc0d3c043e996d50cb80aff654f13",
+    "position_band": 0,
+    "source_tokens": 4039,
+    "target_tokens": 4095,
+    "arms": {
+      "transfer": {
+        "total_ms": 346.07092302758247,
+        "source_ms": 232.71471995394677,
+        "alignment_mapping_ms": 58.263080078177154,
+        "receiver_ms": 55.09312299545854,
+        "first_token": 31035,
+        "payload_bytes": 570564608,
+        "native_source_bytes": 662241280,
+        "pre_norm_sidecar_bytes": 331120640,
+        "peak_bytes": 53427657728,
+        "handoff_ms": 80.98154800245538
+      },
+      "target": {
+        "total_ms": 168.19514596136287,
+        "first_token": 1052,
+        "peak_bytes": 52535116288
+      },
+      "source": {
+        "total_ms": 260.9927500016056,
+        "first_token": 26972,
+        "peak_bytes": 52733168640
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "99d3c401d87782c125481d0888e0a1ad53d5f535f6062c8047154041feaab478",
+    "position_band": 1,
+    "source_tokens": 4042,
+    "target_tokens": 4096,
+    "arms": {
+      "transfer": {
+        "total_ms": 376.16548099322245,
+        "source_ms": 263.6724370531738,
+        "alignment_mapping_ms": 58.1821299274452,
+        "receiver_ms": 54.31091401260346,
+        "first_token": 17502,
+        "payload_bytes": 570703872,
+        "native_source_bytes": 662732800,
+        "pre_norm_sidecar_bytes": 331366400,
+        "peak_bytes": 53428194304,
+        "handoff_ms": 81.08655700925738
+      },
+      "source": {
+        "total_ms": 259.55285399686545,
+        "first_token": 11654,
+        "peak_bytes": 52735015936
+      },
+      "target": {
+        "total_ms": 168.46493596676737,
+        "first_token": 97257,
+        "peak_bytes": 52535594496
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "9eddedbe9210323f3865808468d74cf69ab0a0d184ee4995ad722aba67120372",
+    "position_band": 2,
+    "source_tokens": 4036,
+    "target_tokens": 4095,
+    "arms": {
+      "target": {
+        "total_ms": 138.03187903249636,
+        "first_token": 60390,
+        "peak_bytes": 50187887104
+      },
+      "source": {
+        "total_ms": 260.21351804956794,
+        "first_token": 32227,
+        "peak_bytes": 50387891712
+      },
+      "transfer": {
+        "total_ms": 345.64365702681243,
+        "source_ms": 233.73571800766513,
+        "alignment_mapping_ms": 58.80748498020694,
+        "receiver_ms": 53.10045403894037,
+        "first_token": 60390,
+        "payload_bytes": 570564608,
+        "native_source_bytes": 661749760,
+        "pre_norm_sidecar_bytes": 330874880,
+        "peak_bytes": 53427362816,
+        "handoff_ms": 78.7945439806208
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "df038ae307ddbdb5457e75b312a3a41f30ba3636979fdcd94867dceb8a6793db",
+    "position_band": 0,
+    "source_tokens": 4036,
+    "target_tokens": 4095,
+    "arms": {
+      "target": {
+        "total_ms": 168.23823103914037,
+        "first_token": 4753,
+        "peak_bytes": 50187630080
+      },
+      "transfer": {
+        "total_ms": 348.493174999021,
+        "source_ms": 232.90914803510532,
+        "alignment_mapping_ms": 58.31704998854548,
+        "receiver_ms": 57.2669769753702,
+        "first_token": 4753,
+        "payload_bytes": 570564608,
+        "native_source_bytes": 661749760,
+        "pre_norm_sidecar_bytes": 330874880,
+        "peak_bytes": 53427362816,
+        "handoff_ms": 81.1778120114468
+      },
+      "source": {
+        "total_ms": 231.9022620213218,
+        "first_token": 2753,
+        "peak_bytes": 52730908672
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "d175d9968ded9ca2ce73b8e00d00aa8cf78a688bf0ea7fa17ea37013b00cc12c",
+    "position_band": 1,
+    "source_tokens": 4037,
+    "target_tokens": 4096,
+    "arms": {
+      "target": {
+        "total_ms": 139.35094204498455,
+        "first_token": 118476,
+        "peak_bytes": 50187630080
+      },
+      "transfer": {
+        "total_ms": 374.14210103452206,
+        "source_ms": 260.85809303913265,
+        "alignment_mapping_ms": 59.102052997332066,
+        "receiver_ms": 54.181954998057336,
+        "first_token": 118476,
+        "payload_bytes": 570703872,
+        "native_source_bytes": 661913600,
+        "pre_norm_sidecar_bytes": 330956800,
+        "peak_bytes": 53427702784,
+        "handoff_ms": 81.18455996736884
+      },
+      "source": {
+        "total_ms": 231.4324919716455,
+        "first_token": 47586,
+        "peak_bytes": 52730619904
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "4770d7b7e90cb768d0121b2240a895d528eb136869f790a7d0ee6c61be6dac44",
+    "position_band": 2,
+    "source_tokens": 4036,
+    "target_tokens": 4095,
+    "arms": {
+      "transfer": {
+        "total_ms": 342.182733991649,
+        "source_ms": 231.29753296962008,
+        "alignment_mapping_ms": 58.28757502604276,
+        "receiver_ms": 52.597625995986164,
+        "first_token": 34895,
+        "payload_bytes": 570564608,
+        "native_source_bytes": 661749760,
+        "pre_norm_sidecar_bytes": 330874880,
+        "peak_bytes": 53427362816,
+        "handoff_ms": 78.60196602996439
+      },
+      "source": {
+        "total_ms": 231.4372550463304,
+        "first_token": 25018,
+        "peak_bytes": 52730434560
+      },
+      "target": {
+        "total_ms": 167.99696098314598,
+        "first_token": 34895,
+        "peak_bytes": 52531960832
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "8d84083d9e1ef59011d6450a692bd253a42384450283b32d3c6fc91f013e98e9",
+    "position_band": 0,
+    "source_tokens": 4038,
+    "target_tokens": 4096,
+    "arms": {
+      "source": {
+        "total_ms": 230.39388202596456,
+        "first_token": 53083,
+        "peak_bytes": 50387969536
+      },
+      "transfer": {
+        "total_ms": 314.67270595021546,
+        "source_ms": 232.13837703224272,
+        "alignment_mapping_ms": 59.59446495398879,
+        "receiver_ms": 22.939863963983953,
+        "first_token": 78403,
+        "payload_bytes": 570703872,
+        "native_source_bytes": 662077440,
+        "pre_norm_sidecar_bytes": 331038720,
+        "peak_bytes": 53427801088,
+        "handoff_ms": 79.06771299894899
+      },
+      "target": {
+        "total_ms": 138.4244469809346,
+        "first_token": 78403,
+        "peak_bytes": 52533101568
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "35c605632ed7c41e10b539b8967486e4c6288b30eafaa0f3da18f95007627573",
+    "position_band": 1,
+    "source_tokens": 4038,
+    "target_tokens": 4096,
+    "arms": {
+      "transfer": {
+        "total_ms": 344.372199033387,
+        "source_ms": 233.6067560245283,
+        "alignment_mapping_ms": 58.426804025657475,
+        "receiver_ms": 52.338638983201236,
+        "first_token": 62082,
+        "payload_bytes": 570703872,
+        "native_source_bytes": 662077440,
+        "pre_norm_sidecar_bytes": 331038720,
+        "peak_bytes": 53427801088,
+        "handoff_ms": 81.15183498011902
+      },
+      "target": {
+        "total_ms": 167.9788490291685,
+        "first_token": 62082,
+        "peak_bytes": 52534866944
+      },
+      "source": {
+        "total_ms": 261.2678299774416,
+        "first_token": 785,
+        "peak_bytes": 52732392448
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "1ab78975fa28049f124f60af8a893739a1f10d94f3d0656d667e3c0f060e1eb1",
+    "position_band": 2,
+    "source_tokens": 4040,
+    "target_tokens": 4096,
+    "arms": {
+      "source": {
+        "total_ms": 259.81018698075786,
+        "first_token": 16,
+        "peak_bytes": 50387656192
+      },
+      "target": {
+        "total_ms": 170.2900059754029,
+        "first_token": 1049,
+        "peak_bytes": 50186344960
+      },
+      "transfer": {
+        "total_ms": 372.19752301461995,
+        "source_ms": 262.6344329910353,
+        "alignment_mapping_ms": 58.441769040655345,
+        "receiver_ms": 51.12132098292932,
+        "first_token": 1049,
+        "payload_bytes": 570703872,
+        "native_source_bytes": 662405120,
+        "pre_norm_sidecar_bytes": 331202560,
+        "peak_bytes": 53427997696,
+        "handoff_ms": 78.32751498790458
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "1144e8e1d7fa0a0584f4be637862f321786f049b439fb7b9826301d2eff4d2d5",
+    "position_band": 0,
+    "source_tokens": 4037,
+    "target_tokens": 4094,
+    "arms": {
+      "transfer": {
+        "total_ms": 345.2358409995213,
+        "source_ms": 232.98953199991956,
+        "alignment_mapping_ms": 59.15622698375955,
+        "receiver_ms": 53.0900820158422,
+        "first_token": 4753,
+        "payload_bytes": 570425344,
+        "native_source_bytes": 661913600,
+        "pre_norm_sidecar_bytes": 330956800,
+        "peak_bytes": 53427219456,
+        "handoff_ms": 78.56173603795469
+      },
+      "source": {
+        "total_ms": 231.87170195160434,
+        "first_token": 2753,
+        "peak_bytes": 52731171840
+      },
+      "target": {
+        "total_ms": 167.11273498367518,
+        "first_token": 4753,
+        "peak_bytes": 52532512768
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "fbb1a37e39d83a48c37707f025e44ab47ff1d1738d6da3822b956440d47425b8",
+    "position_band": 1,
+    "source_tokens": 4039,
+    "target_tokens": 4096,
+    "arms": {
+      "target": {
+        "total_ms": 138.17139400634915,
+        "first_token": 1077,
+        "peak_bytes": 50188401152
+      },
+      "transfer": {
+        "total_ms": 314.7536500473507,
+        "source_ms": 232.6555580366403,
+        "alignment_mapping_ms": 59.147902007680386,
+        "receiver_ms": 22.950190003030002,
+        "first_token": 1077,
+        "payload_bytes": 570703872,
+        "native_source_bytes": 662241280,
+        "pre_norm_sidecar_bytes": 331120640,
+        "peak_bytes": 53427899392,
+        "handoff_ms": 78.81848199758679
+      },
+      "source": {
+        "total_ms": 261.97892101481557,
+        "first_token": 44,
+        "peak_bytes": 52731608064
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "case": "1b77f854af9a0f456338bfddd5fb7168e417a74bbf730a5ba434746ef4c4ec74",
+    "position_band": 2,
+    "source_tokens": 4034,
+    "target_tokens": 4095,
+    "arms": {
+      "source": {
+        "total_ms": 231.11804900690913,
+        "first_token": 785,
+        "peak_bytes": 50387969536
+      },
+      "transfer": {
+        "total_ms": 344.19061901280656,
+        "source_ms": 232.70063003292307,
+        "alignment_mapping_ms": 59.051241958513856,
+        "receiver_ms": 52.438747021369636,
+        "first_token": 1784,
+        "payload_bytes": 570564608,
+        "native_source_bytes": 661422080,
+        "pre_norm_sidecar_bytes": 330711040,
+        "peak_bytes": 53427166208,
+        "handoff_ms": 78.63481296226382
+      },
+      "target": {
+        "total_ms": 168.50723000243306,
+        "first_token": 1784,
+        "peak_bytes": 52533808128
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "d73f814d5adbb66eac4bba0e78e03a675b886218d45d7564e83ad83800a24cf3",
+    "position_band": 2,
+    "source_tokens": 8131,
+    "target_tokens": 8192,
+    "arms": {
+      "transfer": {
+        "total_ms": 657.2284249705262,
+        "source_ms": 510.728366964031,
+        "alignment_mapping_ms": 114.56358403665945,
+        "receiver_ms": 31.936473969835788,
+        "first_token": 34567,
+        "payload_bytes": 1141129216,
+        "native_source_bytes": 1332674560,
+        "pre_norm_sidecar_bytes": 666337280,
+        "peak_bytes": 57737347072,
+        "handoff_ms": 140.25386300636455
+      },
+      "source": {
+        "total_ms": 505.3236940293573,
+        "first_token": 33555,
+        "peak_bytes": 56349647360
+      },
+      "target": {
+        "total_ms": 286.45909897750244,
+        "first_token": 34567,
+        "peak_bytes": 55939586560
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "ca1c188d6700cffae9e94ed82f3807e4d10af58757d54404d92c662d8cdcd6ab",
+    "position_band": 0,
+    "source_tokens": 8128,
+    "target_tokens": 8192,
+    "arms": {
+      "transfer": {
+        "total_ms": 678.2146989717148,
+        "source_ms": 506.9284979836084,
+        "alignment_mapping_ms": 112.79598000692204,
+        "receiver_ms": 58.49022098118439,
+        "first_token": 94173,
+        "payload_bytes": 1141129216,
+        "native_source_bytes": 1332183040,
+        "pre_norm_sidecar_bytes": 666091520,
+        "peak_bytes": 57736947712,
+        "handoff_ms": 140.16881003044546
+      },
+      "source": {
+        "total_ms": 508.34405701607466,
+        "first_token": 36125,
+        "peak_bytes": 56348053504
+      },
+      "target": {
+        "total_ms": 313.65759804612026,
+        "first_token": 94173,
+        "peak_bytes": 55938297856
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "205f570a94ca63f624ffda0b9608f749a48003802fa96234d6c0902cd6a292e7",
+    "position_band": 1,
+    "source_tokens": 8130,
+    "target_tokens": 8191,
+    "arms": {
+      "target": {
+        "total_ms": 315.0703440187499,
+        "first_token": 31035,
+        "peak_bytes": 51244951040
+      },
+      "transfer": {
+        "total_ms": 681.8483459646814,
+        "source_ms": 509.0879329945892,
+        "alignment_mapping_ms": 113.50718699395657,
+        "receiver_ms": 59.25322597613558,
+        "first_token": 31035,
+        "payload_bytes": 1140989952,
+        "native_source_bytes": 1332510720,
+        "pre_norm_sidecar_bytes": 666255360,
+        "peak_bytes": 57734604800,
+        "handoff_ms": 142.18822499969974
+      },
+      "source": {
+        "total_ms": 502.6143839932047,
+        "first_token": 26972,
+        "peak_bytes": 56347419648
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "b816c2644597903b6498e6baaf75dd8c915ac9d3ae39845dd1573e037799157a",
+    "position_band": 2,
+    "source_tokens": 8130,
+    "target_tokens": 8192,
+    "arms": {
+      "target": {
+        "total_ms": 285.9308059560135,
+        "first_token": 60908,
+        "peak_bytes": 51244951040
+      },
+      "transfer": {
+        "total_ms": 652.9558130423538,
+        "source_ms": 479.619012970943,
+        "alignment_mapping_ms": 114.05880702659488,
+        "receiver_ms": 59.27799304481596,
+        "first_token": 60908,
+        "payload_bytes": 1141129216,
+        "native_source_bytes": 1332510720,
+        "pre_norm_sidecar_bytes": 666255360,
+        "peak_bytes": 57737213952,
+        "handoff_ms": 141.07249001972377
+      },
+      "source": {
+        "total_ms": 476.89537302358076,
+        "first_token": 41198,
+        "peak_bytes": 56348800000
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "23d749401c9e454a3ea6b7792203847be25cc0d3c043e996d50cb80aff654f13",
+    "position_band": 0,
+    "source_tokens": 8132,
+    "target_tokens": 8192,
+    "arms": {
+      "target": {
+        "total_ms": 313.62722301855683,
+        "first_token": 31035,
+        "peak_bytes": 51247536640
+      },
+      "transfer": {
+        "total_ms": 682.1474449825473,
+        "source_ms": 508.7951309978962,
+        "alignment_mapping_ms": 113.88790397904813,
+        "receiver_ms": 59.464410005602986,
+        "first_token": 31035,
+        "payload_bytes": 1141129216,
+        "native_source_bytes": 1332838400,
+        "pre_norm_sidecar_bytes": 666419200,
+        "peak_bytes": 57737480192,
+        "handoff_ms": 141.1289179814048
+      },
+      "source": {
+        "total_ms": 503.61494498793036,
+        "first_token": 26972,
+        "peak_bytes": 56350810112
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "99d3c401d87782c125481d0888e0a1ad53d5f535f6062c8047154041feaab478",
+    "position_band": 1,
+    "source_tokens": 8134,
+    "target_tokens": 8191,
+    "arms": {
+      "source": {
+        "total_ms": 504.0046449867077,
+        "first_token": 11654,
+        "peak_bytes": 51657537024
+      },
+      "target": {
+        "total_ms": 288.2407860015519,
+        "first_token": 97257,
+        "peak_bytes": 51247536640
+      },
+      "transfer": {
+        "total_ms": 687.3055740143172,
+        "source_ms": 512.3171519953758,
+        "alignment_mapping_ms": 114.54492900520563,
+        "receiver_ms": 60.44349301373586,
+        "first_token": 17502,
+        "payload_bytes": 1140989952,
+        "native_source_bytes": 1333166080,
+        "pre_norm_sidecar_bytes": 666583040,
+        "peak_bytes": 57735284736,
+        "handoff_ms": 141.7745880316943
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "9eddedbe9210323f3865808468d74cf69ab0a0d184ee4995ad722aba67120372",
+    "position_band": 2,
+    "source_tokens": 8130,
+    "target_tokens": 8192,
+    "arms": {
+      "transfer": {
+        "total_ms": 660.2642619982362,
+        "source_ms": 481.7606050055474,
+        "alignment_mapping_ms": 113.22220403235406,
+        "receiver_ms": 65.28145296033472,
+        "first_token": 60390,
+        "payload_bytes": 1141129216,
+        "native_source_bytes": 1332510720,
+        "pre_norm_sidecar_bytes": 666255360,
+        "peak_bytes": 57737213952,
+        "handoff_ms": 147.4576159962453
+      },
+      "target": {
+        "total_ms": 316.39042298775166,
+        "first_token": 60390,
+        "peak_bytes": 55938964992
+      },
+      "source": {
+        "total_ms": 504.05289605259895,
+        "first_token": 32227,
+        "peak_bytes": 56348958208
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "df038ae307ddbdb5457e75b312a3a41f30ba3636979fdcd94867dceb8a6793db",
+    "position_band": 0,
+    "source_tokens": 8128,
+    "target_tokens": 8192,
+    "arms": {
+      "target": {
+        "total_ms": 288.62745402147993,
+        "first_token": 4753,
+        "peak_bytes": 51244951040
+      },
+      "transfer": {
+        "total_ms": 626.410155033227,
+        "source_ms": 480.553632020019,
+        "alignment_mapping_ms": 114.22454996500164,
+        "receiver_ms": 31.63197304820642,
+        "first_token": 4753,
+        "payload_bytes": 1141129216,
+        "native_source_bytes": 1332183040,
+        "pre_norm_sidecar_bytes": 666091520,
+        "peak_bytes": 57736947712,
+        "handoff_ms": 141.2313199834898
+      },
+      "source": {
+        "total_ms": 504.9820550484583,
+        "first_token": 2753,
+        "peak_bytes": 56348369408
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "d175d9968ded9ca2ce73b8e00d00aa8cf78a688bf0ea7fa17ea37013b00cc12c",
+    "position_band": 1,
+    "source_tokens": 8130,
+    "target_tokens": 8192,
+    "arms": {
+      "transfer": {
+        "total_ms": 658.978360996116,
+        "source_ms": 480.84271798143163,
+        "alignment_mapping_ms": 113.87113202363253,
+        "receiver_ms": 64.2645109910518,
+        "first_token": 118476,
+        "payload_bytes": 1141129216,
+        "native_source_bytes": 1332510720,
+        "pre_norm_sidecar_bytes": 666255360,
+        "peak_bytes": 57737213952,
+        "handoff_ms": 146.82983298553154
+      },
+      "source": {
+        "total_ms": 474.7444420354441,
+        "first_token": 47586,
+        "peak_bytes": 56348642304
+      },
+      "target": {
+        "total_ms": 316.35334400925785,
+        "first_token": 118476,
+        "peak_bytes": 55938580480
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "4770d7b7e90cb768d0121b2240a895d528eb136869f790a7d0ee6c61be6dac44",
+    "position_band": 2,
+    "source_tokens": 8130,
+    "target_tokens": 8192,
+    "arms": {
+      "transfer": {
+        "total_ms": 659.3840140267275,
+        "source_ms": 481.88992199720815,
+        "alignment_mapping_ms": 113.35537501145154,
+        "receiver_ms": 64.13871701806784,
+        "first_token": 34895,
+        "payload_bytes": 1141129216,
+        "native_source_bytes": 1332510720,
+        "pre_norm_sidecar_bytes": 666255360,
+        "peak_bytes": 57737213952,
+        "handoff_ms": 146.37987496098503
+      },
+      "source": {
+        "total_ms": 502.87681800546125,
+        "first_token": 25018,
+        "peak_bytes": 56348326400
+      },
+      "target": {
+        "total_ms": 314.72356599988416,
+        "first_token": 34895,
+        "peak_bytes": 55938195968
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "8d84083d9e1ef59011d6450a692bd253a42384450283b32d3c6fc91f013e98e9",
+    "position_band": 0,
+    "source_tokens": 8130,
+    "target_tokens": 8192,
+    "arms": {
+      "target": {
+        "total_ms": 287.61766699608415,
+        "first_token": 78403,
+        "peak_bytes": 51244951040
+      },
+      "source": {
+        "total_ms": 475.3715620026924,
+        "first_token": 53083,
+        "peak_bytes": 51655996928
+      },
+      "transfer": {
+        "total_ms": 634.7065520239994,
+        "source_ms": 485.43671204242855,
+        "alignment_mapping_ms": 117.63403593795374,
+        "receiver_ms": 31.6358040436171,
+        "first_token": 78403,
+        "payload_bytes": 1141129216,
+        "native_source_bytes": 1332510720,
+        "pre_norm_sidecar_bytes": 666255360,
+        "peak_bytes": 57737213952,
+        "handoff_ms": 141.559538024012
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "35c605632ed7c41e10b539b8967486e4c6288b30eafaa0f3da18f95007627573",
+    "position_band": 1,
+    "source_tokens": 8128,
+    "target_tokens": 8192,
+    "arms": {
+      "source": {
+        "total_ms": 504.58860903745517,
+        "first_token": 785,
+        "peak_bytes": 51656574464
+      },
+      "target": {
+        "total_ms": 320.1276009785943,
+        "first_token": 62082,
+        "peak_bytes": 51247019520
+      },
+      "transfer": {
+        "total_ms": 661.1540919984691,
+        "source_ms": 483.94163500051945,
+        "alignment_mapping_ms": 113.14774898346514,
+        "receiver_ms": 64.0647080144845,
+        "first_token": 82275,
+        "payload_bytes": 1141129216,
+        "native_source_bytes": 1332183040,
+        "pre_norm_sidecar_bytes": 666091520,
+        "peak_bytes": 57736947712,
+        "handoff_ms": 141.2856529932469
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "1ab78975fa28049f124f60af8a893739a1f10d94f3d0656d667e3c0f060e1eb1",
+    "position_band": 2,
+    "source_tokens": 8129,
+    "target_tokens": 8191,
+    "arms": {
+      "source": {
+        "total_ms": 503.5950620076619,
+        "first_token": 16,
+        "peak_bytes": 51654104576
+      },
+      "transfer": {
+        "total_ms": 659.1157559887506,
+        "source_ms": 480.9629939845763,
+        "alignment_mapping_ms": 114.20584301231429,
+        "receiver_ms": 63.94691899186,
+        "first_token": 1049,
+        "payload_bytes": 1140989952,
+        "native_source_bytes": 1332346880,
+        "pre_norm_sidecar_bytes": 666173440,
+        "peak_bytes": 57734434816,
+        "handoff_ms": 145.81881096819416
+      },
+      "target": {
+        "total_ms": 311.4739559823647,
+        "first_token": 1049,
+        "peak_bytes": 55935690240
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "1144e8e1d7fa0a0584f4be637862f321786f049b439fb7b9826301d2eff4d2d5",
+    "position_band": 0,
+    "source_tokens": 8131,
+    "target_tokens": 8192,
+    "arms": {
+      "source": {
+        "total_ms": 475.90172599302605,
+        "first_token": 2753,
+        "peak_bytes": 51656093184
+      },
+      "target": {
+        "total_ms": 288.7472140137106,
+        "first_token": 4753,
+        "peak_bytes": 51244951040
+      },
+      "transfer": {
+        "total_ms": 628.1690999749117,
+        "source_ms": 482.02091100392863,
+        "alignment_mapping_ms": 114.53088000416756,
+        "receiver_ms": 31.61730896681547,
+        "first_token": 4753,
+        "payload_bytes": 1141129216,
+        "native_source_bytes": 1332674560,
+        "pre_norm_sidecar_bytes": 666337280,
+        "peak_bytes": 57737347072,
+        "handoff_ms": 143.4510630206205
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "fbb1a37e39d83a48c37707f025e44ab47ff1d1738d6da3822b956440d47425b8",
+    "position_band": 1,
+    "source_tokens": 8132,
+    "target_tokens": 8192,
+    "arms": {
+      "transfer": {
+        "total_ms": 627.328232047148,
+        "source_ms": 481.5252730040811,
+        "alignment_mapping_ms": 113.90806204872206,
+        "receiver_ms": 31.89489699434489,
+        "first_token": 1077,
+        "payload_bytes": 1141129216,
+        "native_source_bytes": 1332838400,
+        "pre_norm_sidecar_bytes": 666419200,
+        "peak_bytes": 57737480192,
+        "handoff_ms": 142.7906799945049
+      },
+      "source": {
+        "total_ms": 477.5877140345983,
+        "first_token": 44,
+        "peak_bytes": 56349546496
+      },
+      "target": {
+        "total_ms": 285.6141939992085,
+        "first_token": 1077,
+        "peak_bytes": 55939247104
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "case": "1b77f854af9a0f456338bfddd5fb7168e417a74bbf730a5ba434746ef4c4ec74",
+    "position_band": 2,
+    "source_tokens": 8128,
+    "target_tokens": 8192,
+    "arms": {
+      "transfer": {
+        "total_ms": 663.2532880175859,
+        "source_ms": 482.7046020072885,
+        "alignment_mapping_ms": 115.94354000408202,
+        "receiver_ms": 64.60514600621536,
+        "first_token": 1784,
+        "payload_bytes": 1141129216,
+        "native_source_bytes": 1332183040,
+        "pre_norm_sidecar_bytes": 666091520,
+        "peak_bytes": 57736947712,
+        "handoff_ms": 146.44020196283236
+      },
+      "source": {
+        "total_ms": 504.0033039986156,
+        "first_token": 785,
+        "peak_bytes": 56349001216
+      },
+      "target": {
+        "total_ms": 314.7922310163267,
+        "first_token": 1784,
+        "peak_bytes": 55939643904
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "d73f814d5adbb66eac4bba0e78e03a675b886218d45d7564e83ad83800a24cf3",
+    "position_band": 2,
+    "source_tokens": 16192,
+    "target_tokens": 16384,
+    "arms": {
+      "target": {
+        "total_ms": 620.5215249792673,
+        "first_token": 34567,
+        "peak_bytes": 53364239872
+      },
+      "source": {
+        "total_ms": 1076.5265520312823,
+        "first_token": 33555,
+        "peak_bytes": 54155374080
+      },
+      "transfer": {
+        "total_ms": 1354.5352119836025,
+        "source_ms": 1085.0199530250393,
+        "alignment_mapping_ms": 220.86199600016698,
+        "receiver_ms": 48.653262958396226,
+        "first_token": 34567,
+        "payload_bytes": 2281979904,
+        "native_source_bytes": 2653388800,
+        "pre_norm_sidecar_bytes": 1326694400,
+        "peak_bytes": 66322081792,
+        "handoff_ms": 266.302473959513
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "ca1c188d6700cffae9e94ed82f3807e4d10af58757d54404d92c662d8cdcd6ab",
+    "position_band": 0,
+    "source_tokens": 16188,
+    "target_tokens": 16383,
+    "arms": {
+      "target": {
+        "total_ms": 648.7641280400567,
+        "first_token": 94173,
+        "peak_bytes": 53362430464
+      },
+      "source": {
+        "total_ms": 1076.8952129874378,
+        "first_token": 36125,
+        "peak_bytes": 54152711680
+      },
+      "transfer": {
+        "total_ms": 1371.602294035256,
+        "source_ms": 1065.3354860260151,
+        "alignment_mapping_ms": 223.4568750136532,
+        "receiver_ms": 82.80993299558759,
+        "first_token": 94173,
+        "payload_bytes": 2281840640,
+        "native_source_bytes": 2652733440,
+        "pre_norm_sidecar_bytes": 1326366720,
+        "peak_bytes": 66320771072,
+        "handoff_ms": 276.7839299631305
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "205f570a94ca63f624ffda0b9608f749a48003802fa96234d6c0902cd6a292e7",
+    "position_band": 1,
+    "source_tokens": 16191,
+    "target_tokens": 16383,
+    "arms": {
+      "transfer": {
+        "total_ms": 1387.4772969866171,
+        "source_ms": 1087.178440997377,
+        "alignment_mapping_ms": 226.77776199998334,
+        "receiver_ms": 73.52109398925677,
+        "first_token": 31035,
+        "payload_bytes": 2281840640,
+        "native_source_bytes": 2653224960,
+        "pre_norm_sidecar_bytes": 1326612480,
+        "peak_bytes": 66321508352,
+        "handoff_ms": 268.26768199680373
+      },
+      "target": {
+        "total_ms": 647.4532429710962,
+        "first_token": 31035,
+        "peak_bytes": 62712480256
+      },
+      "source": {
+        "total_ms": 1071.4978100149892,
+        "first_token": 26972,
+        "peak_bytes": 63504848896
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "b816c2644597903b6498e6baaf75dd8c915ac9d3ae39845dd1573e037799157a",
+    "position_band": 2,
+    "source_tokens": 16190,
+    "target_tokens": 16383,
+    "arms": {
+      "transfer": {
+        "total_ms": 1364.9552540155128,
+        "source_ms": 1059.9905219860375,
+        "alignment_mapping_ms": 221.6069280402735,
+        "receiver_ms": 83.35780398920178,
+        "first_token": 60908,
+        "payload_bytes": 2281840640,
+        "native_source_bytes": 2653061120,
+        "pre_norm_sidecar_bytes": 1326530560,
+        "peak_bytes": 66321262592,
+        "handoff_ms": 274.9449739931151
+      },
+      "target": {
+        "total_ms": 649.5416309917346,
+        "first_token": 60908,
+        "peak_bytes": 62712009216
+      },
+      "source": {
+        "total_ms": 1050.2725429832935,
+        "first_token": 41198,
+        "peak_bytes": 63504351232
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "23d749401c9e454a3ea6b7792203847be25cc0d3c043e996d50cb80aff654f13",
+    "position_band": 0,
+    "source_tokens": 16193,
+    "target_tokens": 16384,
+    "arms": {
+      "target": {
+        "total_ms": 647.712902049534,
+        "first_token": 1052,
+        "peak_bytes": 53365791232
+      },
+      "transfer": {
+        "total_ms": 1376.7014349577948,
+        "source_ms": 1081.8938890006393,
+        "alignment_mapping_ms": 222.007684991695,
+        "receiver_ms": 72.79986096546054,
+        "first_token": 31035,
+        "payload_bytes": 2281979904,
+        "native_source_bytes": 2653552640,
+        "pre_norm_sidecar_bytes": 1326776320,
+        "peak_bytes": 66322327552,
+        "handoff_ms": 263.62018898362294
+      },
+      "source": {
+        "total_ms": 1074.0771960117854,
+        "first_token": 26972,
+        "peak_bytes": 63503230976
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "99d3c401d87782c125481d0888e0a1ad53d5f535f6062c8047154041feaab478",
+    "position_band": 1,
+    "source_tokens": 16195,
+    "target_tokens": 16383,
+    "arms": {
+      "source": {
+        "total_ms": 1070.9768459782936,
+        "first_token": 11654,
+        "peak_bytes": 54158302720
+      },
+      "target": {
+        "total_ms": 626.5563449705951,
+        "first_token": 97257,
+        "peak_bytes": 53365791232
+      },
+      "transfer": {
+        "total_ms": 1384.7796969930641,
+        "source_ms": 1087.5927419983782,
+        "alignment_mapping_ms": 223.7176459748298,
+        "receiver_ms": 73.46930901985615,
+        "first_token": 97257,
+        "payload_bytes": 2281840640,
+        "native_source_bytes": 2653880320,
+        "pre_norm_sidecar_bytes": 1326940160,
+        "peak_bytes": 66322491392,
+        "handoff_ms": 264.9049009778537
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "9eddedbe9210323f3865808468d74cf69ab0a0d184ee4995ad722aba67120372",
+    "position_band": 2,
+    "source_tokens": 16190,
+    "target_tokens": 16383,
+    "arms": {
+      "target": {
+        "total_ms": 621.6786479926668,
+        "first_token": 60390,
+        "peak_bytes": 53363205632
+      },
+      "source": {
+        "total_ms": 1046.1479279911146,
+        "first_token": 32227,
+        "peak_bytes": 54154042880
+      },
+      "transfer": {
+        "total_ms": 1336.5137220243923,
+        "source_ms": 1062.0023760129698,
+        "alignment_mapping_ms": 225.11134500382468,
+        "receiver_ms": 49.40000100759789,
+        "first_token": 60390,
+        "payload_bytes": 2281840640,
+        "native_source_bytes": 2653061120,
+        "pre_norm_sidecar_bytes": 1326530560,
+        "peak_bytes": 66321262592,
+        "handoff_ms": 264.89830698119476
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "df038ae307ddbdb5457e75b312a3a41f30ba3636979fdcd94867dceb8a6793db",
+    "position_band": 0,
+    "source_tokens": 16190,
+    "target_tokens": 16384,
+    "arms": {
+      "source": {
+        "total_ms": 1048.7571430276148,
+        "first_token": 2753,
+        "peak_bytes": 54153776640
+      },
+      "target": {
+        "total_ms": 620.3695710282773,
+        "first_token": 4753,
+        "peak_bytes": 53363205632
+      },
+      "transfer": {
+        "total_ms": 1358.4060320281424,
+        "source_ms": 1062.677395006176,
+        "alignment_mapping_ms": 222.17652900144458,
+        "receiver_ms": 73.5521080205217,
+        "first_token": 4753,
+        "payload_bytes": 2281979904,
+        "native_source_bytes": 2653061120,
+        "pre_norm_sidecar_bytes": 1326530560,
+        "peak_bytes": 66321590272,
+        "handoff_ms": 266.40585000859573
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "d175d9968ded9ca2ce73b8e00d00aa8cf78a688bf0ea7fa17ea37013b00cc12c",
+    "position_band": 1,
+    "source_tokens": 16189,
+    "target_tokens": 16383,
+    "arms": {
+      "transfer": {
+        "total_ms": 1401.7978620249778,
+        "source_ms": 1107.6457599992864,
+        "alignment_mapping_ms": 221.3039260241203,
+        "receiver_ms": 72.84817600157112,
+        "first_token": 118476,
+        "payload_bytes": 2281840640,
+        "native_source_bytes": 2652897280,
+        "pre_norm_sidecar_bytes": 1326448640,
+        "peak_bytes": 66321016832,
+        "handoff_ms": 264.3315140157938
+      },
+      "source": {
+        "total_ms": 1076.780683011748,
+        "first_token": 47586,
+        "peak_bytes": 63503601664
+      },
+      "target": {
+        "total_ms": 652.658024977427,
+        "first_token": 118476,
+        "peak_bytes": 62711537664
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "4770d7b7e90cb768d0121b2240a895d528eb136869f790a7d0ee6c61be6dac44",
+    "position_band": 2,
+    "source_tokens": 16190,
+    "target_tokens": 16383,
+    "arms": {
+      "transfer": {
+        "total_ms": 1358.5101820062846,
+        "source_ms": 1061.5528569906019,
+        "alignment_mapping_ms": 221.29061701707542,
+        "receiver_ms": 75.66670799860731,
+        "first_token": 34895,
+        "payload_bytes": 2281840640,
+        "native_source_bytes": 2653061120,
+        "pre_norm_sidecar_bytes": 1326530560,
+        "peak_bytes": 66321262592,
+        "handoff_ms": 264.9697120068595
+      },
+      "target": {
+        "total_ms": 647.0187489758246,
+        "first_token": 34895,
+        "peak_bytes": 62711252480
+      },
+      "source": {
+        "total_ms": 1078.9758100290783,
+        "first_token": 25018,
+        "peak_bytes": 63503595520
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "8d84083d9e1ef59011d6450a692bd253a42384450283b32d3c6fc91f013e98e9",
+    "position_band": 0,
+    "source_tokens": 16192,
+    "target_tokens": 16384,
+    "arms": {
+      "target": {
+        "total_ms": 622.5272000301629,
+        "first_token": 78403,
+        "peak_bytes": 53363205632
+      },
+      "source": {
+        "total_ms": 1068.5204770416021,
+        "first_token": 53083,
+        "peak_bytes": 54154309120
+      },
+      "transfer": {
+        "total_ms": 1328.2737610279582,
+        "source_ms": 1056.16574594751,
+        "alignment_mapping_ms": 222.90894103934988,
+        "receiver_ms": 49.199074041098356,
+        "first_token": 78403,
+        "payload_bytes": 2281979904,
+        "native_source_bytes": 2653388800,
+        "pre_norm_sidecar_bytes": 1326694400,
+        "peak_bytes": 66322081792,
+        "handoff_ms": 266.1299239844084
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "35c605632ed7c41e10b539b8967486e4c6288b30eafaa0f3da18f95007627573",
+    "position_band": 1,
+    "source_tokens": 16191,
+    "target_tokens": 16384,
+    "arms": {
+      "transfer": {
+        "total_ms": 1365.3251439682208,
+        "source_ms": 1065.6190339941531,
+        "alignment_mapping_ms": 225.5828679772094,
+        "receiver_ms": 74.12324199685827,
+        "first_token": 82275,
+        "payload_bytes": 2281979904,
+        "native_source_bytes": 2653224960,
+        "pre_norm_sidecar_bytes": 1326612480,
+        "peak_bytes": 66321836032,
+        "handoff_ms": 265.63815196277574
+      },
+      "source": {
+        "total_ms": 1072.7044709492475,
+        "first_token": 43403,
+        "peak_bytes": 63501584384
+      },
+      "target": {
+        "total_ms": 648.3013100223616,
+        "first_token": 62082,
+        "peak_bytes": 62714759680
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "1ab78975fa28049f124f60af8a893739a1f10d94f3d0656d667e3c0f060e1eb1",
+    "position_band": 2,
+    "source_tokens": 16193,
+    "target_tokens": 16384,
+    "arms": {
+      "source": {
+        "total_ms": 1052.8845200315118,
+        "first_token": 16,
+        "peak_bytes": 54152977920
+      },
+      "transfer": {
+        "total_ms": 1355.5094089824706,
+        "source_ms": 1056.9013460190035,
+        "alignment_mapping_ms": 225.76198895694688,
+        "receiver_ms": 72.84607400652021,
+        "first_token": 1049,
+        "payload_bytes": 2281979904,
+        "native_source_bytes": 2653552640,
+        "pre_norm_sidecar_bytes": 1326776320,
+        "peak_bytes": 66322327552,
+        "handoff_ms": 264.3185170018114
+      },
+      "target": {
+        "total_ms": 644.8881560354494,
+        "first_token": 1049,
+        "peak_bytes": 62711667712
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "1144e8e1d7fa0a0584f4be637862f321786f049b439fb7b9826301d2eff4d2d5",
+    "position_band": 0,
+    "source_tokens": 16192,
+    "target_tokens": 16384,
+    "arms": {
+      "transfer": {
+        "total_ms": 1329.5019259676337,
+        "source_ms": 1058.6242400459014,
+        "alignment_mapping_ms": 221.98519995436072,
+        "receiver_ms": 48.89248596737161,
+        "first_token": 4753,
+        "payload_bytes": 2281979904,
+        "native_source_bytes": 2653388800,
+        "pre_norm_sidecar_bytes": 1326694400,
+        "peak_bytes": 66322081792,
+        "handoff_ms": 267.3909069853835
+      },
+      "source": {
+        "total_ms": 1048.1172779691406,
+        "first_token": 2753,
+        "peak_bytes": 63499808768
+      },
+      "target": {
+        "total_ms": 624.3524280143902,
+        "first_token": 4753,
+        "peak_bytes": 62712961536
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "fbb1a37e39d83a48c37707f025e44ab47ff1d1738d6da3822b956440d47425b8",
+    "position_band": 1,
+    "source_tokens": 16191,
+    "target_tokens": 16382,
+    "arms": {
+      "transfer": {
+        "total_ms": 1359.6472100471146,
+        "source_ms": 1062.6918149646372,
+        "alignment_mapping_ms": 223.59927307115868,
+        "receiver_ms": 73.3561220113188,
+        "first_token": 1077,
+        "payload_bytes": 2281701376,
+        "native_source_bytes": 2653224960,
+        "pre_norm_sidecar_bytes": 1326612480,
+        "peak_bytes": 66321180672,
+        "handoff_ms": 263.97091400576755
+      },
+      "target": {
+        "total_ms": 625.9500859887339,
+        "first_token": 1077,
+        "peak_bytes": 62712218112
+      },
+      "source": {
+        "total_ms": 1074.293537007179,
+        "first_token": 44,
+        "peak_bytes": 63505065984
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "case": "1b77f854af9a0f456338bfddd5fb7168e417a74bbf730a5ba434746ef4c4ec74",
+    "position_band": 2,
+    "source_tokens": 16189,
+    "target_tokens": 16384,
+    "arms": {
+      "target": {
+        "total_ms": 648.1668379856274,
+        "first_token": 1784,
+        "peak_bytes": 53364498944
+      },
+      "transfer": {
+        "total_ms": 1392.7891259663738,
+        "source_ms": 1086.5758759900928,
+        "alignment_mapping_ms": 222.4549910170026,
+        "receiver_ms": 83.75825895927846,
+        "first_token": 1784,
+        "payload_bytes": 2281979904,
+        "native_source_bytes": 2652897280,
+        "pre_norm_sidecar_bytes": 1326448640,
+        "peak_bytes": 66321344512,
+        "handoff_ms": 275.14956396771595
+      },
+      "source": {
+        "total_ms": 1053.6866509937681,
+        "first_token": 785,
+        "peak_bytes": 63499360256
+      }
+    }
+  }
+]
