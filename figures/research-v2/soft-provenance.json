@@ -1,0 +1,14 @@
+{
+  "inputs": {
+    "evidence/soft-v3.json": "47899944addecf77c689d91a28275317afc7bf06491cafe18e66c2a5710dfa47",
+    "evidence/segmented-timing/forward.json": "e146eb97d7f8bb0415953f97699a8b5c7f168500db84ecccaa16ce3f9d5575dc",
+    "evidence/segmented-timing/reverse.json": "323a9ce3ffdee815a5a65e80c8da088b30500ea17400872b6ea37cc9c0342711"
+  },
+  "generator": "python -m research.plot_soft",
+  "soft_quality": "Document bootstrap, 3000 draws per task, seed 734, 95% percentile intervals.",
+  "soft_repair": "Median and range. Skipped windows count as zero tokens.",
+  "soft_training": "One observation per update, grouped by training schedule.",
+  "soft_prefix": "Median time, mean KL and observed ranges over four documents.",
+  "soft_kernel": "Ratio of median projection times and relative L2 error by shape.",
+  "segmented_ttft": "Separate joint adapter study. Median and interquartile range over 16 trials."
+}

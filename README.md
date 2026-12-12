@@ -8,6 +8,7 @@
   <a href="research/METHOD.md">Method</a> ·
   <a href="REPRODUCE.md#expanded-bidirectional-study">GPU setup</a> ·
   <a href="research/EXPERIMENTS.md">Results</a> ·
+  <a href="figures/README.md">All figures</a> ·
   <a href="research/LITERATURE.md">Papers</a>
 </p>
 
@@ -37,13 +38,17 @@ The same rule turned one correct HotpotQA answer into a wrong one. Across eight 
 
 ![Lookup accuracy and HotpotQA F1 before and after local repair in each direction](figures/research-v2/quick-anchor.png)
 
-Bars show 95% intervals from 3,000 document resamples. With all answers correct or all wrong, the interval collapses to a point even on a tiny sample. The later [identifier filter](research/identifier_repair.py) still needs an independent test.
+Bars show 95% intervals from 3,000 document resamples. With all answers correct or all wrong, the interval collapses to a point even on a tiny sample. The [new pilot](#experimental-adapter) tests a stricter identifier filter on a separate sample.
 
 [Paired scores](figures/research-v2/quick-anchor.json) · [Vector plot](figures/research-v2/quick-anchor.pdf) · [Sampling and scoring](research/EXPERIMENTS.md#local-repair-after-the-question-arrives)
 
 ## Time to first token
 
 At 16k tokens, the biggest savings came when the sender had already read the document. Starting from scratch, Qwen → Ministral took more than twice as long as running Ministral alone.
+
+![Time to first token from 256 to 16k tokens. Full transfer catches up to native Qwen near 8k. Cached transfer is faster than native Ministral at every measured length.](figures/research-v2/segmented-ttft.png)
+
+Lines show medians and shading covers the middle 50% of requests. Both axes use logarithmic scales. [PDF](figures/research-v2/segmented-ttft.pdf) · [SVG](figures/research-v2/segmented-ttft.svg)
 
 | Direction | Native | Full transfer | Cached sender |
 | --- | ---: | ---: | ---: |
@@ -71,11 +76,55 @@ In a development experiment, both methods recomputed the first document token an
 
 The methods tied on QuALITY. The joint adapter lost on several word-count tasks. Training mix, rank and update schedule also differed, so the scores reflect the whole training recipe. [All tasks](research/EXPERIMENTS.md#results-with-repair) · [Paired estimates](figures/research-v2/paired-repair.json)
 
+<details>
+<summary>Compare all 16 tasks in both directions</summary>
+
+![Joint and separate KV maps across QA, copying, variable tracing and word counting with fixed repair](figures/research-v2/paired-repair.png)
+
+[PDF](figures/research-v2/paired-repair.pdf) · [SVG](figures/research-v2/paired-repair.svg)
+
+</details>
+
 ## Experimental adapter
 
 We trained a [local cross-attention adapter](research/SOFT.md) on documents up to 17.8k tokens. It learns from the receiver’s attention patterns and uses a fused Triton projection. An optional repair step lets the receiver choose how much text to reread for each question.
 
-On eight new ID lookups per direction, adaptive repair and the simpler 128-token repair both scored **8/8**. Adaptive repair reread a median of 160 tokens. Without repair, the new adapter lost one forward lookup and gained none in reverse. The original adapter remains the default.
+On eight new ID lookups per direction, adaptive repair and the simpler 128-token repair both scored **8/8**. Adaptive repair reread a median of 160 tokens. Without repair, forward accuracy fell from 4/8 to 3/8 and reverse accuracy stayed at 1/8. The original adapter remains the default.
+
+![Four methods on the same 14 questions per direction. Both repairs recovered every ID. Reverse HotpotQA F1 fell from 25.0 to 19.4 with soft alignment.](figures/research-v2/soft-quality.png)
+
+Bars show 95% intervals from 3,000 document resamples. Each row covers only two to six questions. [PDF](figures/research-v2/soft-quality.pdf) · [SVG](figures/research-v2/soft-quality.svg)
+
+<details>
+<summary>Repair cost, training curves, prefix timings and GPU kernel results</summary>
+
+### What the receiver reread
+
+![Median and range of reread tokens and added time for adaptive repair](figures/research-v2/soft-repair.png)
+
+The router spent time examining each question even when it skipped repair. Bars show the observed range.
+
+### Training on longer documents
+
+![Attention divergence and readout error over 24 updates for natural text and two lengths of UUID registries](figures/research-v2/soft-training.png)
+
+Each point represents a different training document. The largest forward errors occurred on long UUID registries.
+
+### Building a prefix
+
+![Prefix latency and attention divergence for the joint map and two soft alignment implementations](figures/research-v2/soft-prefix.png)
+
+Four 16k+ documents per direction. Markers show median time and mean attention divergence. Bars span the observed range. Timing ends before question processing and repair. Each panel has its own scale.
+
+### Fused projection
+
+![Triton projection speedup over PyTorch and relative L2 error with and without key normalization](figures/research-v2/soft-kernel.png)
+
+Points right of the dashed line favor Triton. At 16k the fused layer was faster with key normalization and slightly slower without it.
+
+[Experimental figures and vector downloads](figures/README.md#soft-alignment) · [Methods and measurements](research/SOFT.md)
+
+</details>
 
 [Run the pilot](research/SOFT.md#run-the-pilot) · [Per-question results](evidence/soft-v3.json) · [Full evaluation plan (paused)](research/EXPERIMENTS.md#original-full-evaluation-plan-paused)
 
