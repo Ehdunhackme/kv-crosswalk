@@ -38,7 +38,7 @@ The same rule turned one correct HotpotQA answer into a wrong one. Across eight 
 
 ![Lookup accuracy and HotpotQA F1 before and after local repair in each direction](figures/research-v2/quick-anchor.png)
 
-Bars show 95% intervals from 3,000 document resamples. With all answers correct or all wrong, the interval collapses to a point even on a tiny sample. The [new pilot](#experimental-adapter) tests a stricter identifier filter on a separate sample.
+Bars show 95% intervals from 3,000 document resamples. With all answers correct or all wrong, the interval collapses to a point even on a tiny sample. A [separate pilot](research/SOFT.md) tests a stricter identifier filter.
 
 [Paired scores](figures/research-v2/quick-anchor.json) · [Vector plot](figures/research-v2/quick-anchor.pdf) · [Sampling and scoring](research/EXPERIMENTS.md#local-repair-after-the-question-arrives)
 
@@ -76,7 +76,7 @@ In a development experiment, both methods recomputed the first document token an
 
 The methods tied on QuALITY. The joint adapter lost on several word-count tasks. Training mix, rank and update schedule also differed, so the scores reflect the whole training recipe. [All tasks](research/EXPERIMENTS.md#results-with-repair) · [Paired estimates](figures/research-v2/paired-repair.json)
 
-<details>
+<details open>
 <summary>Compare all 16 tasks in both directions</summary>
 
 ![Joint and separate KV maps across QA, copying, variable tracing and word counting with fixed repair](figures/research-v2/paired-repair.png)
@@ -85,17 +85,7 @@ The methods tied on QuALITY. The joint adapter lost on several word-count tasks.
 
 </details>
 
-## Experimental adapter
-
-We trained a [local cross-attention adapter](research/SOFT.md) on documents up to 17.8k tokens. It learns from the receiver’s attention patterns and uses a fused Triton projection. An optional repair step lets the receiver choose how much text to reread for each question.
-
-On eight new ID lookups per direction, adaptive repair and the simpler 128-token repair both scored **8/8**. Adaptive repair reread a median of 160 tokens. Without repair, forward accuracy fell from 4/8 to 3/8 and reverse accuracy stayed at 1/8. The original adapter remains the default.
-
-![Four methods on the same 14 questions per direction. Both repairs recovered every ID. Reverse HotpotQA F1 fell from 25.0 to 19.4 with soft alignment.](figures/research-v2/soft-quality.png)
-
-Bars show 95% intervals from 3,000 document resamples. Each row covers only two to six questions. [PDF](figures/research-v2/soft-quality.pdf) · [SVG](figures/research-v2/soft-quality.svg)
-
-<details>
+<details open>
 <summary>Repair cost, training curves, prefix timings and GPU kernel results</summary>
 
 ### What the receiver reread
