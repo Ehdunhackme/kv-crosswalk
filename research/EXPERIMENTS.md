@@ -87,6 +87,14 @@ Both sender/receiver process controls passed. Each sender process loaded only it
 
 This is an independent adaptation, not OneTriangle's weights or serving system. Shared-boundary alignment, pre-normalization capture, three depth-nearest layers, calibration data, learning rate and warmup length are explicit project choices. The reference specification records these choices and its source hashes. Native sink/tail repair remains a separately charged inference option. A favorable result against this reference would not establish superiority to the company's unpublished implementation.
 
+### How much does a native tail help?
+
+OneTriangle [describes](https://onetriangle.ai/blog/cache-transfer) computing the first context token and a configurable tail on the larger model. We chose 128 tail tokens as a sensitivity test. This is a project setting. The receiver does the work in either direction, even when it is the smaller model.
+
+Run `bin/research-v2 repair_reference --direction forward` and repeat with `reverse` after exporting the described reference. The receiver computes the first document token with its own header, then recomputes up to 128 nonoverlapping final tokens against the earlier cache. This requires access to the document tokens. Documents of at most 129 tokens receive a fully native document cache. The report counts these cases and the native share of document tokens by task.
+
+The diagnostic uses direct group means, the 312 natural and 224 generated development questions, and paired timings with repair turned on and off. Each of four tasks has two warmups followed by eight measured pairs. Both arms pay for source prefill and translation. The cached-source path omits the former. This diagnostic is separate from the primary public comparison, where both maps run without repair.
+
 ## Final evaluation conditions
 
 Before fitting finished, we checked the complete retrieval manifest for answer placement. Of 3,072 retrieval questions, 782 have a single answer in the first third of the document, 796 in the middle and 726 in the final third. The other 768 require multiple answers. All requested answer markers occurred exactly once per corresponding document. The split uses UTF-8 byte position and keeps every case.

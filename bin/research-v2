@@ -8,6 +8,7 @@ command="$1"
 shift
 case "$command" in
   coverage) exec .venv/bin/python -u -m research.coverage "$@" ;;
+  repair_reference) exec flock .cache/experiment.lock .venv/bin/python -u -m research.repair_reference "$@" ;;
   workload_timing) exec flock .cache/experiment.lock .venv/bin/python -u -m research.workload_timing "$@" ;;
   segmented_evaluate) exec flock .cache/experiment.lock .venv/bin/python -u -m research.segmented evaluate "$@" ;;
   segmented_timing) exec flock .cache/experiment.lock .venv/bin/python -u -m research.segmented timing "$@" ;;
